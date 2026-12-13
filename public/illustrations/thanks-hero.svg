@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Inquiry received, confirmed with a check mark">
+<title>Inquiry received, confirmed with a check mark</title>
+<style>
+.f{animation:fl 6s ease-in-out infinite}.f2{animation:fl 7s ease-in-out -2s infinite}.f3{animation:fl 5s ease-in-out -1s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.p{transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ri 2.4s ease-out infinite}.ring.d2{animation-delay:.8s}.ring.d3{animation-delay:1.6s}
+@keyframes ri{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.draw{stroke-dasharray:var(--l);animation:dr 4s ease-in-out infinite}
+@keyframes dr{0%{stroke-dashoffset:var(--l)}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--l)*-1)}}
+.flow{stroke-dasharray:6 10;animation:fw 1.2s linear infinite}
+@keyframes fw{to{stroke-dashoffset:-32}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 4s ease-in-out infinite}
+@keyframes gr{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:po 4s ease-in-out infinite}
+@keyframes po{0%,12%{transform:scale(0);opacity:0}22%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+.slide{animation:sl 5s ease-in-out infinite}
+@keyframes sl{0%,10%{transform:translateY(-24px);opacity:0}22%,80%{transform:translateY(0);opacity:1}92%,100%{transform:translateY(-24px);opacity:0}}
+.blink{animation:bl 1.4s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 6s linear infinite}.spin.r{animation-direction:reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shake{transform-box:fill-box;transform-origin:center;animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-12deg)}10%,20%,30%{transform:rotate(12deg)}}
+.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}.d4{animation-delay:1.6s}.d5{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="8" y="8" width="624" height="464" rx="36" fill="#E2EFEF" /><circle cx="499" cy="106" r="144" fill="#FFFFFF" opacity=".55" />
+<g transform="rotate(-29 320 240)"><rect x="210" y="215" width="8" height="14" rx="3" fill="#43A047" class="pop d1" /></g><g transform="rotate(26 320 240)"><rect x="124" y="70" width="10" height="14" rx="3" fill="#FFC23D" class="pop d1" /></g><g transform="rotate(-13 320 240)"><rect x="364" y="244" width="10" height="8" rx="3" fill="#FFC23D" class="pop d2" /></g><g transform="rotate(-1 320 240)"><rect x="103" y="388" width="10" height="14" rx="3" fill="#1C8C8C" class="pop d1" /></g><g transform="rotate(3 320 240)"><rect x="238" y="381" width="12" height="14" rx="3" fill="#FFC23D" class="pop d4" /></g><g transform="rotate(20 320 240)"><rect x="433" y="258" width="12" height="8" rx="3" fill="#1C8C8C" class="pop d1" /></g><g transform="rotate(33 320 240)"><rect x="233" y="105" width="12" height="14" rx="3" fill="#FFC23D" class="pop d2" /></g><g transform="rotate(36 320 240)"><rect x="450" y="219" width="12" height="8" rx="3" fill="#43A047" class="pop d3" /></g><g transform="rotate(-7 320 240)"><rect x="237" y="280" width="10" height="8" rx="3" fill="#1C8C8C" class="pop d2" /></g><g transform="rotate(-5 320 240)"><rect x="506" y="82" width="8" height="8" rx="3" fill="#43A047" class="pop d5" /></g><g transform="rotate(-15 320 240)"><rect x="355" y="333" width="12" height="14" rx="3" fill="#0B4650" class="pop d1" /></g><g transform="rotate(5 320 240)"><rect x="124" y="271" width="8" height="14" rx="3" fill="#0B4650" class="pop d1" /></g><g transform="rotate(-33 320 240)"><rect x="313" y="361" width="10" height="8" rx="3" fill="#0B4650" class="pop d0" /></g><g transform="rotate(-18 320 240)"><rect x="452" y="177" width="10" height="8" rx="3" fill="#FFC23D" class="pop d2" /></g><g transform="rotate(-30 320 240)"><rect x="238" y="295" width="8" height="8" rx="3" fill="#0B4650" class="pop d5" /></g><g transform="rotate(-4 320 240)"><rect x="548" y="206" width="12" height="14" rx="3" fill="#FFC23D" class="pop d2" /></g><g transform="rotate(39 320 240)"><rect x="254" y="138" width="12" height="14" rx="3" fill="#FFC23D" class="pop d2" /></g><g transform="rotate(36 320 240)"><rect x="188" y="287" width="10" height="8" rx="3" fill="#0B4650" class="pop d3" /></g><g transform="rotate(18 320 240)"><rect x="171" y="229" width="12" height="8" rx="3" fill="#0B4650" class="pop d0" /></g><g transform="rotate(-14 320 240)"><rect x="176" y="246" width="10" height="14" rx="3" fill="#FFC23D" class="pop d3" /></g><g transform="rotate(-19 320 240)"><rect x="307" y="166" width="8" height="8" rx="3" fill="#FFC23D" class="pop d0" /></g><g transform="rotate(-9 320 240)"><rect x="394" y="406" width="8" height="8" rx="3" fill="#43A047" class="pop d4" /></g><g transform="rotate(-15 320 240)"><rect x="254" y="78" width="8" height="14" rx="3" fill="#43A047" class="pop d5" /></g><g transform="rotate(-36 320 240)"><rect x="334" y="163" width="8" height="14" rx="3" fill="#43A047" class="pop d3" /></g><g transform="rotate(23 320 240)"><rect x="202" y="275" width="10" height="8" rx="3" fill="#43A047" class="pop d1" /></g><g transform="rotate(27 320 240)"><rect x="186" y="76" width="8" height="14" rx="3" fill="#0B4650" class="pop d1" /></g><circle cx="320" cy="240" r="96" fill="#0B4650" opacity=".15" class="ring" />
+<circle cx="320" cy="240" r="96" fill="#0B4650" />
+<path d="M276 242l30 30 60-64" fill="none" stroke="#FFC23D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" class="draw" style="--l:150" />
+<g transform="translate(470 110) rotate(-12)"><g class="f2"><path d="M0 20L80 0 50 70 36 42z" fill="#FFFFFF" stroke="#1C8C8C" stroke-width="3" stroke-linejoin="round" /><path d="M36 42L80 0" stroke="#1C8C8C" stroke-width="3" /></g>
+</g></svg>

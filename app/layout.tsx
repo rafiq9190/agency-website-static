@@ -28,6 +28,10 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: site.seo.title,
   description: site.seo.description,
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

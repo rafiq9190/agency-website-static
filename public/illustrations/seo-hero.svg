@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Your business climbing to the top of Google Maps">
+<title>Your business climbing to the top of Google Maps</title>
+<style>
+.f{animation:fl 6s ease-in-out infinite}.f2{animation:fl 7s ease-in-out -2s infinite}.f3{animation:fl 5s ease-in-out -1s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.p{transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ri 2.4s ease-out infinite}.ring.d2{animation-delay:.8s}.ring.d3{animation-delay:1.6s}
+@keyframes ri{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.draw{stroke-dasharray:var(--l);animation:dr 4s ease-in-out infinite}
+@keyframes dr{0%{stroke-dashoffset:var(--l)}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--l)*-1)}}
+.flow{stroke-dasharray:6 10;animation:fw 1.2s linear infinite}
+@keyframes fw{to{stroke-dashoffset:-32}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 4s ease-in-out infinite}
+@keyframes gr{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:po 4s ease-in-out infinite}
+@keyframes po{0%,12%{transform:scale(0);opacity:0}22%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+.slide{animation:sl 5s ease-in-out infinite}
+@keyframes sl{0%,10%{transform:translateY(-24px);opacity:0}22%,80%{transform:translateY(0);opacity:1}92%,100%{transform:translateY(-24px);opacity:0}}
+.blink{animation:bl 1.4s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 6s linear infinite}.spin.r{animation-direction:reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shake{transform-box:fill-box;transform-origin:center;animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-12deg)}10%,20%,30%{transform:rotate(12deg)}}
+.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}.d4{animation-delay:1.6s}.d5{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="8" y="8" width="624" height="464" rx="36" fill="#E2EFEF" /><circle cx="499" cy="106" r="144" fill="#FFFFFF" opacity=".55" />
+<g class="f2"><rect x="60" y="120" width="380" height="290" rx="18" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" />
+<clipPath id="m"><rect x="60" y="120" width="380" height="290" rx="18" /></clipPath>
+<g clip-path="url(#m)"><path d="M60 230C160 200 220 290 440 250" stroke="#E2EFEF" stroke-width="26" fill="none" /><path d="M200 120C220 220 170 300 230 410" stroke="#E2EFEF" stroke-width="20" fill="none" />
+<path d="M330 120V410" stroke="#E2EFEF" stroke-width="14" /></g>
+<g transform="translate(140 280) scale(0.9)" class=""><path d="M0 0c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37C24 10 14 0 0 0z" fill="#1C8C8C" /><circle cy="23" r="8" fill="#FFFFFF" /></g><g transform="translate(370 300) scale(0.9)" class=""><path d="M0 0c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37C24 10 14 0 0 0z" fill="#1C8C8C" /><circle cy="23" r="8" fill="#FFFFFF" /></g><g transform="translate(290 170) scale(1.25)"><g class="f"><path d="M0 0c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37C24 10 14 0 0 0z" fill="#0B4650" /><circle cy="23" r="8" fill="#FFC23D" /></g>
+</g><circle cx="290" cy="234" r="18" fill="#FFC23D" opacity=".35" class="ring" /></g>
+<g transform="translate(90 60)"><g class="f"><rect width="340" height="44" rx="22" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><circle cx="26" cy="22" r="9" fill="none" stroke="#1C8C8C" stroke-width="3" /><path d="M33 29l7 7" stroke="#1C8C8C" stroke-width="3" />
+<rect x="50" y="18" width="150" height="8" rx="4" fill="#3A4A4E" /><rect x="206" y="14" width="3" height="16" fill="#0B4650" class="blink" /></g>
+</g><g transform="translate(470 140)"><g class="slide d0"><rect y="0" width="130" height="62" rx="14" fill="#0B4650" stroke="#C9DEDE" stroke-width="2" /><text x="18" y="40" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24" fill="#FFC23D">#1</text><rect x="62" y="20" width="50" height="8" rx="4" fill="#F7F4EC" /><rect x="62" y="36" width="36" height="8" rx="4" fill="#F7F4EC" opacity=".7" /></g><g class="slide d1"><rect y="76" width="130" height="62" rx="14" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><text x="18" y="116" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24" fill="#157575">#2</text><rect x="62" y="96" width="50" height="8" rx="4" fill="#C9DEDE" /><rect x="62" y="112" width="36" height="8" rx="4" fill="#C9DEDE" opacity=".7" /></g><g class="slide d2"><rect y="152" width="130" height="62" rx="14" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><text x="18" y="192" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24" fill="#157575">#3</text><rect x="62" y="172" width="50" height="8" rx="4" fill="#C9DEDE" /><rect x="62" y="188" width="36" height="8" rx="4" fill="#C9DEDE" opacity=".7" /></g></g>
+</svg>

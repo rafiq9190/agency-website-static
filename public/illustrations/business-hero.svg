@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="A local storefront getting found, calls and reviews">
+<title>A local storefront getting found, calls and reviews</title>
+<style>
+.f{animation:fl 6s ease-in-out infinite}.f2{animation:fl 7s ease-in-out -2s infinite}.f3{animation:fl 5s ease-in-out -1s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.p{transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ri 2.4s ease-out infinite}.ring.d2{animation-delay:.8s}.ring.d3{animation-delay:1.6s}
+@keyframes ri{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.draw{stroke-dasharray:var(--l);animation:dr 4s ease-in-out infinite}
+@keyframes dr{0%{stroke-dashoffset:var(--l)}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--l)*-1)}}
+.flow{stroke-dasharray:6 10;animation:fw 1.2s linear infinite}
+@keyframes fw{to{stroke-dashoffset:-32}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 4s ease-in-out infinite}
+@keyframes gr{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:po 4s ease-in-out infinite}
+@keyframes po{0%,12%{transform:scale(0);opacity:0}22%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+.slide{animation:sl 5s ease-in-out infinite}
+@keyframes sl{0%,10%{transform:translateY(-24px);opacity:0}22%,80%{transform:translateY(0);opacity:1}92%,100%{transform:translateY(-24px);opacity:0}}
+.blink{animation:bl 1.4s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 6s linear infinite}.spin.r{animation-direction:reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shake{transform-box:fill-box;transform-origin:center;animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-12deg)}10%,20%,30%{transform:rotate(12deg)}}
+.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}.d4{animation-delay:1.6s}.d5{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="8" y="8" width="624" height="464" rx="36" fill="#E2EFEF" /><circle cx="499" cy="106" r="144" fill="#FFFFFF" opacity=".55" />
+<g transform="translate(110 170)">
+<rect x="0" y="60" width="300" height="200" rx="8" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" />
+<path d="M-10 60h320l-20-60H10z" fill="#0B4650" />
+<path d="M-10 60a20 20 0 0 0 40 0z" fill="#0B4650" stroke="#0B4650" stroke-width="2" /><path d="M30 60a20 20 0 0 0 40 0z" fill="#F7F4EC" stroke="#0B4650" stroke-width="2" /><path d="M70 60a20 20 0 0 0 40 0z" fill="#0B4650" stroke="#0B4650" stroke-width="2" /><path d="M110 60a20 20 0 0 0 40 0z" fill="#F7F4EC" stroke="#0B4650" stroke-width="2" /><path d="M150 60a20 20 0 0 0 40 0z" fill="#0B4650" stroke="#0B4650" stroke-width="2" /><path d="M190 60a20 20 0 0 0 40 0z" fill="#F7F4EC" stroke="#0B4650" stroke-width="2" /><path d="M230 60a20 20 0 0 0 40 0z" fill="#0B4650" stroke="#0B4650" stroke-width="2" /><path d="M270 60a20 20 0 0 0 40 0z" fill="#F7F4EC" stroke="#0B4650" stroke-width="2" />
+<rect x="30" y="110" width="110" height="150" rx="6" fill="#E2EFEF" stroke="#C9DEDE" stroke-width="2" />
+<circle cx="125" cy="190" r="5" fill="#0B4650" />
+<rect x="170" y="110" width="100" height="80" rx="6" fill="#E2EFEF" stroke="#C9DEDE" stroke-width="2" />
+<g class="p"><rect x="185" y="128" width="70" height="30" rx="6" fill="#FFC23D" /><rect x="198" y="139" width="44" height="8" rx="4" fill="#0B4650" /></g>
+</g>
+<g transform="translate(260 60) scale(1.2)"><g class="f"><path d="M0 0c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37C24 10 14 0 0 0z" fill="#0B4650" /><circle cy="23" r="8" fill="#FFC23D" /></g>
+</g><g transform="translate(440 150)"><g class="f2">
+<rect width="120" height="220" rx="26" fill="#0B4650" />
+<rect x="8" y="8" width="104" height="204" rx="20" fill="#FFFFFF" />
+<rect x="38.0" y="14" width="44" height="7" rx="3.5" fill="#0B4650" />
+<circle cx="60" cy="80" r="26" fill="#1C8C8C" /><g transform="translate(60 80)"><path d="M-9-13c2-2 5-1 6 1l3 6c1 2 0 4-1 5l-2 2c2 4 5 7 9 9l2-2c1-1 3-2 5-1l6 3c2 1 3 4 1 6l-3 3c-3 3-9 2-16-4S-15-4-12-9z" fill="#FFFFFF" transform="scale(.85)" /></g>
+<rect x="30" y="122" width="60" height="8" rx="4" fill="#3A4A4E" /><rect x="38" y="138" width="44" height="6" rx="3" fill="#C9DEDE" />
+<circle cx="36" cy="178" r="13" fill="#D9534F" /><circle cx="84" cy="178" r="13" fill="#43A047" class="p" /></g>
+</g><circle cx="500" cy="230" r="40" fill="none" stroke="#1C8C8C" stroke-width="3" class="ring" /><circle cx="500" cy="230" r="40" fill="none" stroke="#1C8C8C" stroke-width="3" class="ring d2" />
+<g class="f3"><rect x="430" y="80" width="150" height="48" rx="14" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><path transform="translate(452.0 104) scale(0.75)" d="M0-12 3.5-4 12-3.7 5.4 1.8 7.6 10 0 5.4-7.6 10-5.4 1.8-12-3.7-3.5-4z" fill="#FFC23D" /><path transform="translate(469.1 104) scale(0.75)" d="M0-12 3.5-4 12-3.7 5.4 1.8 7.6 10 0 5.4-7.6 10-5.4 1.8-12-3.7-3.5-4z" fill="#FFC23D" /><path transform="translate(486.2 104) scale(0.75)" d="M0-12 3.5-4 12-3.7 5.4 1.8 7.6 10 0 5.4-7.6 10-5.4 1.8-12-3.7-3.5-4z" fill="#FFC23D" /><path transform="translate(503.3 104) scale(0.75)" d="M0-12 3.5-4 12-3.7 5.4 1.8 7.6 10 0 5.4-7.6 10-5.4 1.8-12-3.7-3.5-4z" fill="#FFC23D" /><path transform="translate(520.4 104) scale(0.75)" d="M0-12 3.5-4 12-3.7 5.4 1.8 7.6 10 0 5.4-7.6 10-5.4 1.8-12-3.7-3.5-4z" fill="#FFC23D" /></g>
+</svg>

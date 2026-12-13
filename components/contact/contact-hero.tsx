@@ -459,7 +459,16 @@ export function ContactHero() {
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
 
         <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28">
+          <Reveal className="relative flex flex-col gap-6 lg:sticky lg:top-28">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/illustrations/contact-hero.svg"
+              alt=""
+              width={640}
+              height={480}
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-16 -right-10 -z-10 hidden w-64 opacity-25 md:block"
+            />
             <Eyebrow>{contactHero.eyebrow}</Eyebrow>
             <Heading variant="display" className="max-w-[480px]">
               {headingText({ title: contactHero.title, accent: contactHero.titleAccent })}

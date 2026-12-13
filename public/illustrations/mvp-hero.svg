@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="From idea to a launched first version">
+<title>From idea to a launched first version</title>
+<style>
+.f{animation:fl 6s ease-in-out infinite}.f2{animation:fl 7s ease-in-out -2s infinite}.f3{animation:fl 5s ease-in-out -1s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.p{transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ri 2.4s ease-out infinite}.ring.d2{animation-delay:.8s}.ring.d3{animation-delay:1.6s}
+@keyframes ri{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.draw{stroke-dasharray:var(--l);animation:dr 4s ease-in-out infinite}
+@keyframes dr{0%{stroke-dashoffset:var(--l)}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--l)*-1)}}
+.flow{stroke-dasharray:6 10;animation:fw 1.2s linear infinite}
+@keyframes fw{to{stroke-dashoffset:-32}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 4s ease-in-out infinite}
+@keyframes gr{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:po 4s ease-in-out infinite}
+@keyframes po{0%,12%{transform:scale(0);opacity:0}22%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+.slide{animation:sl 5s ease-in-out infinite}
+@keyframes sl{0%,10%{transform:translateY(-24px);opacity:0}22%,80%{transform:translateY(0);opacity:1}92%,100%{transform:translateY(-24px);opacity:0}}
+.blink{animation:bl 1.4s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 6s linear infinite}.spin.r{animation-direction:reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shake{transform-box:fill-box;transform-origin:center;animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-12deg)}10%,20%,30%{transform:rotate(12deg)}}
+.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}.d4{animation-delay:1.6s}.d5{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="8" y="8" width="624" height="464" rx="36" fill="#E2EFEF" /><circle cx="499" cy="106" r="144" fill="#FFFFFF" opacity=".55" />
+<path d="M110 330 L250 260 L390 200 L530 120" fill="none" stroke="#C9DEDE" stroke-width="8" stroke-linecap="round" />
+<path d="M110 330 L250 260 L390 200 L530 120" fill="none" stroke="#1C8C8C" stroke-width="8" stroke-linecap="round" class="draw" style="--l:520" />
+<g transform="translate(110 330)"><g class="pop"><circle r="34" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><path d="M0-16a12 12 0 0 1 7 22v5h-14v-5A12 12 0 0 1 0-16z" fill="#FFC23D" /><rect x="-6" y="14" width="12" height="4" rx="2" fill="#3A4A4E" /></g>
+</g><g transform="translate(250 260)"><g class="pop d1"><circle r="34" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><rect x="-14" y="-12" width="28" height="24" rx="4" fill="none" stroke="#1C8C8C" stroke-width="3" /><path d="M-8-2h16M-8 5h10" stroke="#1C8C8C" stroke-width="3" /></g>
+</g><g transform="translate(390 200)"><g class="pop d2"><circle r="34" fill="#FFFFFF" stroke="#C9DEDE" stroke-width="2" /><rect x="-10" y="-16" width="20" height="32" rx="5" fill="#0B4650" /><rect x="-6" y="-10" width="12" height="16" rx="2" fill="#F7F4EC" /></g>
+</g><g transform="translate(530 120)"><g class="f"><circle r="44" fill="#0B4650" /><path d="M0-26c10 8 14 20 12 34h-24C-14-6-10-18 0-26z" fill="#F7F4EC" /><circle cy="-6" r="5" fill="#0B4650" /><path d="M-12 8l-8 10h8zM12 8l8 10h-8z" fill="#1C8C8C" /><path d="M-5 12h10l-5 14z" fill="#FFC23D" class="p" /></g>
+</g><g transform="translate(70 400)"><rect x="0" width="110" height="10" rx="5" fill="#1C8C8C" opacity=".85" /><rect x="140" width="110" height="10" rx="5" fill="#1C8C8C" opacity=".85" /><rect x="280" width="110" height="10" rx="5" fill="#1C8C8C" opacity=".85" /><rect x="420" width="110" height="10" rx="5" fill="#FFC23D" opacity=".85" /></g>
+</svg>

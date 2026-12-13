@@ -29,7 +29,16 @@ export function ServicesHero() {
             </div>
           </Reveal>
 
-          <Reveal delay={120}>
+          <Reveal delay={120} className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/illustrations/services-hero.svg"
+              alt=""
+              width={640}
+              height={480}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full scale-110 object-contain opacity-30 md:block"
+            />
             <ServiceHub services={serviceDetails} />
           </Reveal>
         </div>
