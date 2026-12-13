@@ -4,7 +4,7 @@ import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { ParticleSlot } from "@/components/particles/particle-field";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { Icon, Stars } from "@/components/ui/icons";
+import { Icon } from "@/components/ui/icons";
 import { Heading } from "@/components/ui/heading";
 import { Chip } from "@/components/ui/lists";
 import { SerifAccent } from "@/components/ui/typography";
@@ -120,11 +120,7 @@ export function Hero() {
               key={item.strong}
               className="flex items-center gap-3 rounded-[14px] border border-sand-200 bg-white px-4 py-3.5 text-[15px] text-muted"
             >
-              {item.kind === "rating" ? (
-                <Stars />
-              ) : (
-                <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-success-700" />
-              )}
+              <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-success-700" />
               <span>
                 <strong className="text-brand-900">{item.strong}</strong> {item.text}
               </span>
