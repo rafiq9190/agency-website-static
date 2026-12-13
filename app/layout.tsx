@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { AuditDrawerProvider } from "@/components/audit/audit-drawer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -42,10 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${jakarta.variable} ${instrumentSerif.variable} antialiased`}
     >
       <body className="bg-cream font-sans text-brand-900">
-        <AnnouncementBar />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <AuditDrawerProvider>
+          <AnnouncementBar />
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </AuditDrawerProvider>
       </body>
     </html>
   );

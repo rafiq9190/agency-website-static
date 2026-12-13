@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { selector, type SelectorQuestion } from "@/content/ecommerce";
 import { cn } from "@/lib/cn";
+import { withQuery } from "@/lib/url";
 
 type Answers = {
   type: string | null;
@@ -81,7 +82,7 @@ export function SelectorSection() {
     return params.toString();
   }, [answers]);
 
-  const href = `${selector.cta.href}?${query}`;
+  const href = withQuery(selector.cta.href, query);
 
   return (
     <Section id="selector" containerClassName="flex flex-col gap-11">

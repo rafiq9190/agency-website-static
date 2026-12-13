@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { ParticleSlot } from "@/components/particles/particle-field";
 import { CheckItem } from "@/components/ui/lists";
 import { Reveal } from "@/components/ui/reveal";
@@ -29,7 +29,9 @@ export function AuditSection({ visual }: { visual?: ReactNode }) {
           </ul>
         </Reveal>
         <Reveal className="min-w-0 flex-[1_1_420px]" delay={120}>
-          <AuditForm form={audit.form} />
+          <Suspense fallback={null}>
+            <AuditForm form={audit.form} />
+          </Suspense>
         </Reveal>
       </div>
     </Section>

@@ -24,7 +24,7 @@ export default function HomePage() {
       <ReportSection />
       <IndustriesSection />
       <ResultsSection />
-      <PricingSection />
+      {/* <PricingSection /> */}
       <FaqSection />
       <AuditSection />
     </HomeParticles>

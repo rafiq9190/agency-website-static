@@ -1,5 +1,5 @@
 import { ParticleSlot } from "@/components/particles/particle-field";
-import { ButtonLink } from "@/components/ui/button";
+import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
 import { BulletList } from "@/components/ui/lists";
@@ -32,9 +32,9 @@ function PlanCard({ plan }: { plan: Plan }) {
         <span className={cn("text-base font-medium", featured ? "text-brand-200" : "text-muted")}>{plan.period}</span>
       </p>
       <BulletList items={plan.features} tone={featured ? "dark" : "light"} className="flex-1" />
-      <ButtonLink href={plan.cta.href} variant={featured ? "accent" : "outline"} fullWidth className="mt-auto">
+      <AuditDrawerButton href={plan.cta.href} variant={featured ? "accent" : "outline"} fullWidth className="mt-auto">
         {plan.cta.label}
-      </ButtonLink>
+      </AuditDrawerButton>
     </Card>
   );
 }

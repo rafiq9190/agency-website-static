@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { scope, type ScopeStatus } from "@/content/mvp";
 import { cn } from "@/lib/cn";
+import { withQuery } from "@/lib/url";
 
 function defaultsFor(categoryKey: string): Record<string, ScopeStatus> {
   const category = scope.categories.find((c) => c.key === categoryKey);
@@ -52,7 +53,7 @@ export function ScopeSection() {
     return params.toString();
   }, [activeKey, v1]);
 
-  const href = `${scope.cta.href}?${query}`;
+  const href = withQuery(scope.cta.href, query);
 
   return (
     <Section id="scope" containerClassName="flex flex-col gap-9">

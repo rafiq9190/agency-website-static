@@ -19,7 +19,7 @@ export function PainSection() {
           </Heading>
           <PainCarousel points={pain.points} />
         </Reveal>
-        <ParticleSlot id="pain" className="h-[240px] flex-[1_1_420px] md:h-[400px]" />
+        <ParticleSlot id="pain" className="h-[240px] flex-[1_1_420px] md:h-[260px]" />
       </div>
 
       <Reveal className="flex flex-col gap-6">

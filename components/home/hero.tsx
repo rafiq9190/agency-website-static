@@ -1,3 +1,6 @@
+"use client";
+
+import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { ParticleSlot } from "@/components/particles/particle-field";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -5,16 +8,25 @@ import { Icon, Stars } from "@/components/ui/icons";
 import { Heading } from "@/components/ui/heading";
 import { Chip } from "@/components/ui/lists";
 import { SerifAccent } from "@/components/ui/typography";
+import { cn } from "@/lib/cn";
 import { hero } from "@/content/home";
+import { usePageReady } from "./use-page-ready";
 
 const WORD_DELAY_MS = 50;
 
-/** Splits text into words that rise in one after another. */
-function RisingWords({ text, startDelay = 0 }: { text: string; startDelay?: number }) {
+/**
+ * Splits text into words that rise in one after another once `play` is true.
+ * Before that, words sit invisible in place so the layout never shifts when
+ * the entrance kicks in.
+ */
+function RisingWords({ text, startDelay = 0, play }: { text: string; startDelay?: number; play: boolean }) {
   const words = text.split(" ");
   return words.map((word, i) => (
     <span key={`${word}-${i}`}>
-      <span className="inline-block animate-rise" style={{ animationDelay: `${startDelay + i * WORD_DELAY_MS}ms` }}>
+      <span
+        className={cn("inline-block", play ? "animate-rise" : "opacity-0")}
+        style={play ? { animationDelay: `${startDelay + i * WORD_DELAY_MS}ms` } : undefined}
+      >
         {word}
       </span>{" "}
     </span>
@@ -22,15 +34,15 @@ function RisingWords({ text, startDelay = 0 }: { text: string; startDelay?: numb
 }
 
 /** Last phrase of the headline, with a hand-drawn underline under its final word. */
-function UnderlinedAccent({ text, startDelay }: { text: string; startDelay: number }) {
+function UnderlinedAccent({ text, startDelay, play }: { text: string; startDelay: number; play: boolean }) {
   const words = text.split(" ");
   const lastWord = words.pop() ?? "";
   return (
     <SerifAccent className="block text-[1.08em] tracking-[-0.01em] text-brand-400">
-      <RisingWords text={words.join(" ")} startDelay={startDelay} />
+      <RisingWords text={words.join(" ")} startDelay={startDelay} play={play} />
       <span
-        className="relative inline-block animate-rise"
-        style={{ animationDelay: `${startDelay + words.length * WORD_DELAY_MS}ms` }}
+        className={cn("relative inline-block", play ? "animate-rise" : "opacity-0")}
+        style={play ? { animationDelay: `${startDelay + words.length * WORD_DELAY_MS}ms` } : undefined}
       >
         {lastWord}
         <svg
@@ -45,7 +57,10 @@ function UnderlinedAccent({ text, startDelay }: { text: string; startDelay: numb
             fill="none"
             strokeWidth={4}
             strokeLinecap="round"
-            className="animate-draw stroke-gold-400 [stroke-dasharray:1] [stroke-dashoffset:1]"
+            className={cn(
+              "stroke-gold-400 [stroke-dasharray:1]",
+              play ? "animate-draw" : "[stroke-dashoffset:1] opacity-0",
+            )}
           />
         </svg>
       </span>
@@ -55,6 +70,7 @@ function UnderlinedAccent({ text, startDelay }: { text: string; startDelay: numb
 
 export function Hero() {
   const headlineWords = hero.headline.split(" ").length;
+  const ready = usePageReady();
 
   return (
     <section id="top" className="pb-16 pt-10">
@@ -67,8 +83,12 @@ export function Hero() {
         </span>
 
         <Heading variant="display" className="max-w-[1000px]">
-          <RisingWords text={hero.headline} startDelay={50} />
-          <UnderlinedAccent text={hero.headlineAccent} startDelay={50 + headlineWords * WORD_DELAY_MS + 100} />
+          <RisingWords text={hero.headline} startDelay={50} play={ready} />
+          <UnderlinedAccent
+            text={hero.headlineAccent}
+            startDelay={50 + headlineWords * WORD_DELAY_MS + 100}
+            play={ready}
+          />
         </Heading>
 
         <div className="flex flex-wrap items-end justify-between gap-8 border-t border-sand-300 pt-7">
@@ -83,9 +103,9 @@ export function Hero() {
 
           <div className="flex flex-col items-start gap-3">
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={hero.primaryCta.href} size="lg" pulse arrow className="font-bold">
+              <AuditDrawerButton href={hero.primaryCta.href} size="lg" pulse arrow className="font-bold">
                 {hero.primaryCta.label}
-              </ButtonLink>
+              </AuditDrawerButton>
               <ButtonLink href={hero.secondaryCta.href} variant="outline" size="lg">
                 {hero.secondaryCta.label}
               </ButtonLink>

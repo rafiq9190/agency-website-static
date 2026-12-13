@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { recommend } from "@/content/headless-cms";
 import { cn } from "@/lib/cn";
+import { withQuery } from "@/lib/url";
 
 type Key = "editors" | "current" | "channels" | "size" | "priority";
 type Answers = Record<Key, string | null>;
@@ -135,7 +136,7 @@ export function RecommendSection() {
     return params.toString();
   }, [answers, recs]);
 
-  const href = `${recommend.cta.href}?${query}`;
+  const href = withQuery(recommend.cta.href, query);
 
   return (
     <Section id="recommend" containerClassName="flex flex-col gap-11">

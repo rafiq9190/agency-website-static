@@ -5,18 +5,22 @@
 export type ShapeSource = (g: CanvasRenderingContext2D, W: number, H: number) => void;
 
 /** A word drawn as large display type, sized to fit the slot. */
+/** Caps how large any shape can render, so a bigger slot doesn't balloon the particle cluster. */
+const MAX_SHAPE_SPAN = 190;
+
 export function textShape(word: string): ShapeSource {
   return (g, W, H) => {
-    const fs = Math.min(H * 0.95, W / (Math.max(word.length, 1.6) * 0.58));
+    const fs = Math.min(H * 0.95, W / (Math.max(word.length, 1.6) * 0.58), MAX_SHAPE_SPAN);
     const family = getComputedStyle(document.documentElement).getPropertyValue("--font-jakarta").trim() || "sans-serif";
-    g.font = `800 ${fs}px ${family}, sans-serif`;
+    // Bold rather than extra-bold: thinner letters read cleaner as dots.
+    g.font = `700 ${fs}px ${family}, sans-serif`;
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText(word, W / 2, H / 2 + fs * 0.03);
   };
 }
 
-const geo = (W: number, H: number) => ({ cx: W / 2, cy: H / 2, r: Math.min(W, H) * 0.4 });
+const geo = (W: number, H: number) => ({ cx: W / 2, cy: H / 2, r: Math.min(Math.min(W, H) * 0.4, MAX_SHAPE_SPAN * 0.55) });
 
 const circle = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => {
   g.beginPath();

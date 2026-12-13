@@ -1,42 +1,39 @@
 /**
- * Scroll-linked particle field.
+ * Section particle scene.
  *
- * One fixed full-screen canvas holds ~7,000 particles. The page marks "slots"
- * with `data-particle-slot="<id>"`; the particles form the shape for the slot
- * nearest the middle of the viewport and stream to the next slot as you scroll.
- * Over elements marked `data-particle-dark` the particles switch to a light
- * palette. Pointer movement pushes nearby particles away.
+ * Each `<ParticleSlot>` gets its own small canvas that sits inside its section
+ * and scrolls with it. The dots form the slot's shape, morph between its shapes
+ * on a timer (or when told to, for `sync` slots), and are pushed away by the
+ * pointer. Nothing travels between sections, and a scene only animates while it
+ * is on screen.
  */
 import type { ShapeSource } from "./shapes";
 
 export type SlotConfig = {
   /** Shapes this slot cycles through. */
   sources: ShapeSource[];
-  /** Milliseconds between shape changes while the slot is in focus. */
+  /** Milliseconds between shape changes while the slot is visible. */
   interval?: number;
   /** If true, the shape index is driven from outside (see `getIndex`). */
   sync?: boolean;
 };
 
-export type SceneOptions = {
+export type SlotSceneOptions = {
   canvas: HTMLCanvasElement;
-  root: HTMLElement;
-  slots: Record<string, SlotConfig>;
+  /** The slot element; the shape fills its box. */
+  host: HTMLElement;
+  config: SlotConfig;
   /** Current index for `sync` slots. */
-  getIndex: (id: string) => number;
+  getIndex: () => number;
   /** Called when an interval slot changes shape. */
-  onMorph?: (id: string, index: number) => void;
+  onMorph?: (index: number) => void;
 };
 
 type Point = [number, number];
 
-type SlotState = SlotConfig & { wi: number; last: number; morph: number; lastSi: number };
-
 type Particle = {
   x: number;
   y: number;
-  px: number;
-  py: number;
   vx: number;
   vy: number;
   tone: number;
@@ -54,14 +51,25 @@ const PALETTE: [number, number, number][][] = [
     [224, 160, 20],
   ],
   [
-    [247, 244, 236],
     [143, 211, 208],
+    [247, 244, 236],
     [255, 194, 61],
   ],
 ];
-const ALPHA = [1, 0.5];
-const MAX_PARTICLES = 7000;
-const POINTER_RADIUS = 90;
+/**
+ * Dots are drawn in two layers: a crisp front layer and a smaller, fainter
+ * back layer, which gives shapes texture and depth without looking heavy.
+ */
+const DOT_SIZE = [2, 1.4];
+const ALPHA = [1, 0.7];
+/**
+ * Extra room around the slot so dots can scatter past its edges while morphing.
+ * The canvas is offset by the same amount in ParticleSlot (-left-12 / -top-12).
+ */
+const BLEED = 48;
+const MIN_PARTICLES = 1200;
+const MAX_PARTICLES = 6000;
+const POINTER_RADIUS = 80;
 const MORPH_MS = 1100;
 
 const gauss = () => {
@@ -80,8 +88,8 @@ const shuffle = <T,>(a: T[]) => {
   return a;
 };
 
-/** Rasterises a shape and returns up to MAX_PARTICLES points inside it. */
-function samplePoints(src: ShapeSource, w: number, h: number): Point[] {
+/** Rasterises a shape and returns up to `max` points inside it. */
+function samplePoints(src: ShapeSource, w: number, h: number, max: number): Point[] {
   const off = document.createElement("canvas");
   off.width = w;
   off.height = h;
@@ -100,167 +108,128 @@ function samplePoints(src: ShapeSource, w: number, h: number): Point[] {
     }
   }
   shuffle(pts);
-  if (pts.length > MAX_PARTICLES) pts.length = MAX_PARTICLES;
+  if (pts.length > max) pts.length = max;
   return pts.length ? pts : [[w / 2, h / 2]];
 }
 
-/** Starts the scene and returns a cleanup function. */
-export function createParticleScene({ canvas, root, slots: slotConfig, getIndex, onMorph }: SceneOptions): () => void {
+/** Starts a slot's scene and returns a cleanup function. */
+export function createSlotScene({ canvas, host, config, getIndex, onMorph }: SlotSceneOptions): () => void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return () => {};
 
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  const dark = host.closest("[data-particle-dark]") ? 1 : 0;
 
-  const cfg: Record<string, SlotState> = {};
-  for (const [id, c] of Object.entries(slotConfig)) cfg[id] = { ...c, wi: 0, last: 0, morph: -1e9, lastSi: -1 };
-
-  let slots: { id: string; el: Element; k: SlotState }[] = [];
-  let darkEls: Element[] = [];
-  const cache: Record<string, { w: number; h: number; pts: Point[][] }> = {};
+  let w = 0;
+  let h = 0;
+  let shapes: Point[][] = [];
   const parts: Particle[] = [];
-  let vw = 0;
-  let vh = 0;
-  let raf = 0;
-  let dominant: number | null = null;
-  let disposed = false;
+  const buckets: number[][] = Array.from({ length: 6 }, () => []);
   const mouse = { x: -9999, y: -9999 };
-  const buckets: number[][] = Array.from({ length: 12 }, () => []);
+
+  let index = 0;
+  let lastIndex = -1;
+  let lastSwitch = 0;
+  let morphAt = -1e9;
+  let raf = 0;
+  let visible = false;
+  let disposed = false;
+  let ready = false;
 
   const prep = () => {
-    vw = window.innerWidth;
-    vh = window.innerHeight;
-    const dpr = vh > 1400 ? 1 : Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(vw * dpr);
-    canvas.height = Math.round(vh * dpr);
+    const nw = Math.round(host.clientWidth);
+    const nh = Math.round(host.clientHeight);
+    if (!nw || !nh) return;
+    const first = !ready;
+    const resized = nw !== w || nh !== h;
+    w = nw;
+    h = nh;
+
+    const cw = w + BLEED * 2;
+    const ch = h + BLEED * 2;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    canvas.style.width = `${cw}px`;
+    canvas.style.height = `${ch}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = "round";
 
-    darkEls = Array.from(root.querySelectorAll("[data-particle-dark]"));
-    slots = [];
-    root.querySelectorAll<HTMLElement>("[data-particle-slot]").forEach((el) => {
-      const id = el.dataset.particleSlot ?? "";
-      const k = cfg[id];
-      const w = Math.round(el.clientWidth);
-      const h = Math.round(el.clientHeight);
-      if (!k || !w || !h) return;
-      const cur = cache[id];
-      if (!cur || cur.w !== w || cur.h !== h) cache[id] = { w, h, pts: k.sources.map((s) => samplePoints(s, w, h)) };
-      slots.push({ id, el, k });
-    });
+    const count = Math.round(Math.min(MAX_PARTICLES, Math.max(MIN_PARTICLES, (w * h) / 40)));
+    if (resized || first) shapes = config.sources.map((s) => samplePoints(s, w, h, count));
 
-    while (parts.length < MAX_PARTICLES) {
+    while (parts.length < count) {
       const r = Math.random();
       parts.push({
-        x: Math.random() * vw,
-        y: Math.random() * vh,
-        px: 0,
-        py: 0,
+        // Start as loose dust across the area, then gather into the shape.
+        x: Math.random() * cw,
+        y: Math.random() * ch,
         vx: 0,
         vy: 0,
-        tone: r < 0.7 ? 0 : r < 0.92 ? 1 : 2,
-        al: Math.random() < 0.5 ? 0 : 1,
+        // Mostly the main colour, a little sea teal, and a few gold accents.
+        tone: r < 0.8 ? 0 : r < 0.93 ? 1 : 2,
+        al: Math.random() < 0.65 ? 0 : 1,
         seed: Math.random() * 6.283,
         gx: gauss(),
         gy: gauss(),
       });
     }
-    parts.forEach((p) => {
-      p.px = p.x;
-      p.py = p.y;
-    });
+    parts.length = count;
+    ready = true;
   };
 
-  const targetsFor = (slot: (typeof slots)[number], r: DOMRect, time: number, isDominant: boolean) => {
-    const k = slot.k;
-    const cc = cache[slot.id];
-    let si: number;
-    if (k.sync) {
-      si = getIndex(slot.id) % k.sources.length;
-    } else {
-      if (isDominant && !reduce && time - k.last > (k.interval ?? 3600)) {
-        k.wi = (k.wi + 1) % k.sources.length;
-        k.last = time;
-        onMorph?.(slot.id, k.wi);
-      }
-      si = k.wi;
-    }
-    if (si !== k.lastSi) {
-      if (k.lastSi !== -1) k.morph = time;
-      k.lastSi = si;
-    }
-    const m = Math.min(1, Math.max(0, (time - k.morph) / MORPH_MS));
-    const flow = m < 1 ? Math.sin(Math.PI * m) : 0;
-    return { pts: cc.pts[si], ox: r.left, oy: r.top, flow };
-  };
+  /** Noise grows with the slot, so small shapes don't explode while morphing. */
+  const noiseScale = () => Math.min(1, Math.max(0.3, Math.min(w, h) / 320));
 
   const frame = (time: number) => {
+    raf = 0;
+    if (!visible || disposed) return;
     raf = requestAnimationFrame(frame);
-    if (!slots.length) return;
+    if (!ready) return;
 
-    const rects = slots.map((s) => s.el.getBoundingClientRect());
-    const darks: DOMRect[] = [];
-    for (const el of darkEls) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) darks.push(r);
-    }
-
-    // Find the two slots either side of the viewport centre and blend between them.
-    const focus = vh * 0.5;
-    const centres = rects.map((r) => (r.top + r.bottom) / 2);
-    const last = slots.length - 1;
-    let ia = 0;
-    let ib = 0;
-    let s = 0;
-    if (focus >= centres[last]) {
-      ia = ib = last;
-    } else if (focus > centres[0]) {
-      for (let i = 0; i < last; i++) {
-        if (centres[i] <= focus && focus <= centres[i + 1]) {
-          ia = i;
-          ib = i + 1;
-          const t = (focus - centres[i]) / Math.max(1, centres[i + 1] - centres[i]);
-          const u = Math.min(1, Math.max(0, (t - 0.22) / 0.56));
-          s = u * u * (3 - 2 * u);
-          break;
-        }
+    // Pick the shape to show.
+    if (config.sync) {
+      index = getIndex() % config.sources.length;
+    } else if (!reduce && config.sources.length > 1 && time - lastSwitch > (config.interval ?? 3600)) {
+      if (lastIndex !== -1) {
+        index = (index + 1) % config.sources.length;
+        onMorph?.(index);
       }
+      lastSwitch = time;
+    }
+    if (index !== lastIndex) {
+      if (lastIndex !== -1) morphAt = time;
+      lastIndex = index;
     }
 
-    const domIdx = s < 0.5 ? ia : ib;
-    if (dominant !== domIdx) {
-      slots[domIdx].k.last = time;
-      dominant = domIdx;
-    }
-    const A = targetsFor(slots[ia], rects[ia], time, domIdx === ia);
-    const B = ib === ia ? A : targetsFor(slots[ib], rects[ib], time, domIdx === ib);
-    const travel = Math.sin(Math.PI * s);
-    const morphAmp = (A.flow * (1 - s) + B.flow * s) * 0.45;
-    const amp = reduce ? 0 : Math.max(travel, morphAmp);
-    const lenA = A.pts.length;
-    const lenB = B.pts.length;
+    const pts = shapes[index];
+    const len = pts.length;
+    const m = Math.min(1, Math.max(0, (time - morphAt) / MORPH_MS));
+    const amp = reduce ? 0 : (m < 1 ? Math.sin(Math.PI * m) : 0) * 0.3 * noiseScale();
+
+    // Pointer position relative to this canvas.
+    const rect = canvas.getBoundingClientRect();
+    const mx = mouse.x - rect.left;
+    const my = mouse.y - rect.top;
     const R2 = POINTER_RADIUS * POINTER_RADIUS;
     for (const bk of buckets) bk.length = 0;
 
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
-      const a = A.pts[i % lenA];
-      const b = B.pts[i % lenB];
-      let tx = (A.ox + a[0]) * (1 - s) + (B.ox + b[0]) * s;
-      let ty = (A.oy + a[1]) * (1 - s) + (B.oy + b[1]) * s;
+      const t = pts[i % len];
+      let tx = t[0] + BLEED;
+      let ty = t[1] + BLEED;
       if (amp > 0.002) {
         tx += (Math.sin(ty * 0.006 + time * 0.0009 + p.seed) * 170 + p.gx * 70) * amp;
         ty += (Math.cos(tx * 0.005 + time * 0.0007 + p.seed) * 120 + p.gy * 60) * amp;
       }
-      p.px = p.x;
-      p.py = p.y;
       if (reduce) {
         p.x = tx;
         p.y = ty;
       } else {
         p.vx += (tx - p.x) * 0.07;
         p.vy += (ty - p.y) * 0.07;
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
+        const dx = p.x - mx;
+        const dy = p.y - my;
         const d2 = dx * dx + dy * dy;
         if (d2 < R2 && d2 > 0.01) {
           const dd = Math.sqrt(d2);
@@ -270,49 +239,31 @@ export function createParticleScene({ canvas, root, slots: slotConfig, getIndex,
         }
         p.vx *= 0.76;
         p.vy *= 0.76;
-        p.x += p.vx + Math.sin(time * 0.0021 + p.seed) * 0.22;
-        p.y += p.vy + Math.cos(time * 0.0017 + p.seed) * 0.22;
+        p.x += p.vx + Math.sin(time * 0.0021 + p.seed) * 0.15;
+        p.y += p.vy + Math.cos(time * 0.0017 + p.seed) * 0.15;
       }
-      if (p.x < -40 || p.y < -40 || p.x > vw + 40 || p.y > vh + 40) continue;
-
-      let dark = 0;
-      for (const r of darks) {
-        if (p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom) {
-          dark = 1;
-          break;
-        }
-      }
-      let x0 = p.px;
-      let y0 = p.py;
-      const sx = p.x - x0;
-      const sy = p.y - y0;
-      const sl = sx * sx + sy * sy;
-      if (sl > 1600) {
-        const k = 40 / Math.sqrt(sl);
-        x0 = p.x - sx * k;
-        y0 = p.y - sy * k;
-      }
-      buckets[dark * 6 + p.tone * 2 + p.al].push(x0, y0, p.x + 0.01, p.y);
+      buckets[p.tone * 2 + p.al].push(p.x, p.y);
     }
 
-    // Draw each colour bucket as one path, which is far cheaper than per-particle strokes.
-    ctx.clearRect(0, 0, vw, vh);
-    ctx.lineWidth = 1.6;
-    for (let b = 0; b < 12; b++) {
-      const seg = buckets[b];
-      if (!seg.length) continue;
-      const dark = (b / 6) | 0;
-      const tone = ((b % 6) / 2) | 0;
+    // Draw each colour bucket as one path of dots, far cheaper than one fill per dot.
+    ctx.clearRect(0, 0, w + BLEED * 2, h + BLEED * 2);
+    for (let b = 0; b < 6; b++) {
+      const list = buckets[b];
+      if (!list.length) continue;
+      const tone = (b / 2) | 0;
       const al = b % 2;
       const [r, g, bl] = PALETTE[dark][tone];
-      ctx.strokeStyle = `rgba(${r},${g},${bl},${ALPHA[al]})`;
+      const size = DOT_SIZE[al];
+      const half = size / 2;
+      ctx.fillStyle = `rgba(${r},${g},${bl},${ALPHA[al]})`;
       ctx.beginPath();
-      for (let j = 0; j < seg.length; j += 4) {
-        ctx.moveTo(seg[j], seg[j + 1]);
-        ctx.lineTo(seg[j + 2], seg[j + 3]);
-      }
-      ctx.stroke();
+      for (let j = 0; j < list.length; j += 2) ctx.rect(list[j] - half, list[j + 1] - half, size, size);
+      ctx.fill();
     }
+  };
+
+  const start = () => {
+    if (!raf && visible && !disposed) raf = requestAnimationFrame(frame);
   };
 
   const onMove = (e: PointerEvent) => {
@@ -323,33 +274,41 @@ export function createParticleScene({ canvas, root, slots: slotConfig, getIndex,
     mouse.x = -9999;
     mouse.y = -9999;
   };
+
+  // Only animate while the slot is on screen.
+  const io = new IntersectionObserver(
+    (entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      if (visible) start();
+    },
+    { rootMargin: "100px 0px" },
+  );
   let resizeTimer: ReturnType<typeof setTimeout> | undefined;
-  const onResize = () => {
+  const ro = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(prep, 150);
-  };
+    resizeTimer = setTimeout(prep, 120);
+  });
 
   window.addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("pointerleave", onLeave);
-  window.addEventListener("resize", onResize);
-  const ro = "ResizeObserver" in window ? new ResizeObserver(onResize) : null;
-  ro?.observe(root);
 
-  const start = () => {
+  const boot = () => {
     if (disposed) return;
     prep();
-    raf = requestAnimationFrame(frame);
+    io.observe(host);
+    ro.observe(host);
   };
-  if (document.fonts?.ready) document.fonts.ready.then(start);
-  else start();
+  // Text shapes need the web font, so wait for fonts before sampling them.
+  if (document.fonts?.ready) document.fonts.ready.then(boot);
+  else boot();
 
   return () => {
     disposed = true;
-    cancelAnimationFrame(raf);
+    if (raf) cancelAnimationFrame(raf);
     clearTimeout(resizeTimer);
+    io.disconnect();
+    ro.disconnect();
     window.removeEventListener("pointermove", onMove);
     document.removeEventListener("pointerleave", onLeave);
-    window.removeEventListener("resize", onResize);
-    ro?.disconnect();
   };
 }

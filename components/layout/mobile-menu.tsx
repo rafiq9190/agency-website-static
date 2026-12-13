@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ButtonLink } from "@/components/ui/button";
+import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { Icon } from "@/components/ui/icons";
 import { servicesMenu, solutionsMenu, type NavLink } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -196,9 +196,9 @@ export function MobileMenu({ links, cta }: { links: readonly NavLink[]; cta: Nav
             </nav>
 
             <div className="sticky bottom-0 flex flex-col gap-2 border-t border-brand-700/60 bg-brand-950 px-6 py-5">
-              <ButtonLink href={cta.href} onClick={close} variant="accent" arrow fullWidth>
+              <AuditDrawerButton href={cta.href} onClick={close} variant="accent" arrow fullWidth>
                 {cta.label}
-              </ButtonLink>
+              </AuditDrawerButton>
             </div>
           </div>,
           document.body,

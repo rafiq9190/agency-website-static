@@ -1,5 +1,5 @@
 import { ParticleSlot } from "@/components/particles/particle-field";
-import { ButtonLink } from "@/components/ui/button";
+import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { Card, CardTag } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
 import { Stars } from "@/components/ui/icons";
@@ -36,9 +36,9 @@ function PromoCard() {
         {promo.title}
       </Heading>
       <p className="m-0 flex-1 text-base leading-relaxed text-brand-200">{promo.text}</p>
-      <ButtonLink href={promo.cta.href} variant="accent" arrow className="self-start">
+      <AuditDrawerButton href={promo.cta.href} variant="accent" arrow className="self-start">
         {promo.cta.label}
-      </ButtonLink>
+      </AuditDrawerButton>
     </Card>
   );
 }

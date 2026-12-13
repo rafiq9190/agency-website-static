@@ -188,7 +188,13 @@ export const alternatives = {
   } satisfies SectionIntro,
   items: [
     { icon: "◷", title: "Book a discovery call", text: "A short video call to talk through your project.", value: "[Scheduling link]" },
-    { icon: "✉", title: "Email us", text: "For anything that doesn't fit the form.", value: "[hello@rivoratech.example]" },
+    {
+      icon: "✉",
+      title: "Email us",
+      text: "For anything that doesn't fit the form.",
+      value: "sales@rivorasolutions.net",
+      href: "mailto:sales@rivorasolutions.net",
+    },
     { icon: "⇄", title: "Agency partnerships", text: "White-label, overflow and specialist support.", value: "[partners@rivoratech.example]", href: "/agency-partnerships" },
     { icon: "in", title: "LinkedIn", text: "Follow our work and get in touch there.", value: "[LinkedIn company page]" },
   ] satisfies AlternativeItem[],

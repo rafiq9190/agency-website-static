@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/ui/button";
+import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { footer } from "@/content/home";
@@ -26,9 +26,9 @@ export function SiteFooter() {
           <div className="flex min-w-0 flex-col gap-3 sm:col-span-2">
             <Logo tone="dark" className="text-[26px]" />
             <p className="m-0 max-w-[340px] leading-relaxed">{footer.tagline}</p>
-            <ButtonLink href={site.primaryCta.href} variant="accent" size="sm" arrow className="mt-2 self-start">
+            <AuditDrawerButton href={site.primaryCta.href} variant="accent" size="sm" arrow className="mt-2 self-start">
               {site.primaryCta.label}
-            </ButtonLink>
+            </AuditDrawerButton>
           </div>
 
           {footer.columns.map((col) => (

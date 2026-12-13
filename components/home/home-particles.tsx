@@ -7,7 +7,7 @@ import { shapes, textShape as t } from "@/lib/particles/shapes";
 
 /** Which shapes appear in each home-page slot, top to bottom. */
 const homeSlots = (): Record<string, SlotConfig> => ({
-  hero: { sources: ["found.", "calls.", "booked."].map(t), interval: 3600 },
+  hero: { sources: ["found.", "calls.", "booked."].map(t), interval: 4800 },
   pain: { sources: [t("$?"), shapes.pin, shapes.chat, shapes.monitor], sync: true },
   services: { sources: [shapes.pin, shapes.monitor, shapes.target, shapes.chat, shapes.phone], interval: 3000 },
   how: { sources: [t("1 · 2 · 3"), t("easy.")], interval: 3600 },

@@ -366,7 +366,7 @@ export const agencies = {
   eyebrow: "For agencies",
   title: "Sell headless without hiring a headless team.",
   description: "Your clients ask for faster sites, better editing and more channels. We build the headless part under your brand, while you keep the client relationship.",
-  cta: { label: "Discuss an Agency Partnership", href: "/#audit" },
+  cta: { label: "Discuss an Agency Partnership", href: "/?service=headless-cms-agency#audit" },
   items: [
     { number: "01", title: "White-label builds", text: "Next.js front-ends and CMS setup from your designs, delivered as your team's work." },
     { number: "02", title: "WordPress to headless", text: "Keep WordPress as the editor your clients know, with a fast front-end." },

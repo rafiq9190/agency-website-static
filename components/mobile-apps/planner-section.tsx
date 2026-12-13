@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { planner, type PlannerQuestion } from "@/content/mobile-apps";
 import { cn } from "@/lib/cn";
+import { withQuery } from "@/lib/url";
 
 type Answers = {
   type: string | null;
@@ -81,7 +82,7 @@ export function PlannerSection() {
     return params.toString();
   }, [answers.type, answers.platforms, answers.backend, answers.features]);
 
-  const href = `${planner.cta.href}?${query}`;
+  const href = withQuery(planner.cta.href, query);
 
   return (
     <Section id="planner" containerClassName="flex flex-col gap-11">

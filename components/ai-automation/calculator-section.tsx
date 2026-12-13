@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { calculator } from "@/content/ai-automation";
 import { cn } from "@/lib/cn";
+import { withQuery } from "@/lib/url";
 
 export function CalculatorSection() {
   const [procs, setProcs] = useState<string[]>([]);
@@ -188,7 +189,7 @@ export function CalculatorSection() {
             </div>
           )}
 
-          <ButtonLink href={`${calculator.cta.href}?${query}`} variant="primary" arrow className="justify-center">
+          <ButtonLink href={withQuery(calculator.cta.href, query)} variant="primary" arrow className="justify-center">
             {calculator.cta.label}
           </ButtonLink>
 

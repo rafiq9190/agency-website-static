@@ -77,14 +77,19 @@ Tailwind v4 `@theme`, then consumed as plain utility classes (`bg-brand-900`, `f
 `app/layout.tsx` (Inter, Plus Jakarta Sans, Instrument Serif) and exposed as the CSS variables
 `globals.css` maps to `--font-sans`/`--font-display`/`--font-serif`.
 
-**Particle field.** `components/particles/particle-field.tsx` + `lib/particles/engine.ts` run one
-fixed full-screen canvas (~7,000 particles) shared across the whole page. Sections mark a
-`<ParticleSlot id="...">`; the particle system morphs into that slot's configured shape
-(`lib/particles/shapes.ts`) when it's nearest the viewport center, and streams to the next slot on
-scroll. A page wraps its content in a `*Particles` client component (see
-`components/home/home-particles.tsx`) that declares the ordered `slots` map — this is the one
-place that defines which shapes appear where. Sections tagged `data-particle-dark` (set
-automatically by `<Section tone="dark">`) make the particles switch to their light palette.
+**Particle field.** `components/particles/particle-field.tsx` + `lib/particles/engine.ts`. Each
+`<ParticleSlot id="...">` draws its own small canvas inside its own section: the dots form that
+slot's shape (`lib/particles/shapes.ts`), morph between its shapes on a timer, and scroll with the
+section. Particles never travel between sections, and a slot only animates while it's on screen. A
+page wraps its content in a `*Particles` client component (see `components/home/home-particles.tsx`)
+that declares the `slots` map — this is the one place that defines which shapes appear where. A slot
+inside a `data-particle-dark` element (set automatically by `<Section tone="dark">`) uses the light
+palette. Outside a `*Particles` wrapper, a `ParticleSlot` is just an empty box.
+
+**Free-audit drawer.** `components/audit/audit-drawer.tsx` slides a free-audit form in from the
+right. `AuditDrawerProvider` wraps the site in `app/layout.tsx`; use `<AuditDrawerButton href="…">`
+(same props as `ButtonLink`, `href` is the no-JavaScript fallback) for any "free audit" button, or
+`useAuditDrawer().open()` from a client component.
 
 **Path alias:** `@/*` maps to the project root (`tsconfig.json`), e.g. `@/content/home`,
 `@/components/ui/button`.

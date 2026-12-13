@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/button";
+import { AuditDrawerButton } from "@/components/audit/audit-drawer";
 import { Container } from "@/components/ui/container";
 import { site } from "@/content/site";
 import { Logo } from "./logo";
@@ -17,9 +17,9 @@ export function SiteHeader() {
         <NavLinks />
 
         <div className="flex items-center gap-2">
-          <ButtonLink href={site.primaryCta.href} size="sm" arrow className="hidden sm:inline-flex">
+          <AuditDrawerButton href={site.primaryCta.href} size="sm" arrow className="hidden sm:inline-flex">
             {site.primaryCta.label}
-          </ButtonLink>
+          </AuditDrawerButton>
           <MobileMenu links={site.nav} cta={site.primaryCta} />
         </div>
       </Container>

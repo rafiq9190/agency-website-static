@@ -127,6 +127,8 @@ function GuidedWizard() {
   const [step, setStep] = useState(0);
   const [state, setState] = useState<WizardState>(empty);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   function set<K extends keyof WizardState>(key: K, value: WizardState[K]) {
     setState((prev) => ({ ...prev, [key]: value }));
@@ -154,17 +156,50 @@ function GuidedWizard() {
     if (step > 0) setStep(step - 1);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!canAdvance) return;
-    setSent(true);
-  }
-
   const serviceNameById = useMemo(() => {
     const map = new Map<string, string>();
     serviceGroups.forEach((group) => group.items.forEach((item) => map.set(item.id, item.name)));
     return map;
   }, []);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!canAdvance || submitting) return;
+
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "guided",
+          name,
+          email,
+          org: String(data.get("org") ?? "") || undefined,
+          website: String(data.get("website") ?? "") || undefined,
+          audience: audiences.find((a) => a.id === state.audience)?.name,
+          stage: state.stage ?? undefined,
+          services: state.unsure ? undefined : state.services.map((id) => serviceNameById.get(id) ?? id),
+          unsure: state.unsure,
+          description: state.description || undefined,
+          budget: budgetQuestion.options.find((o) => o.value === state.budget)?.label,
+          start: startQuestion.options.find((o) => o.value === state.start)?.label,
+        }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setState((prev) => ({ ...prev, name, email }));
+      setSent(true);
+    } catch {
+      setError("Something went wrong sending your inquiry. Please try again, or email us directly.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   if (sent) {
     return (
@@ -355,6 +390,8 @@ function GuidedWizard() {
         </div>
       )}
 
+      {error && <p className="m-0 rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-700">{error}</p>}
+
       <div className="flex items-center justify-between gap-3">
         <Button type="button" variant="outline" onClick={back} className={step === 0 ? "invisible" : undefined}>
           Back
@@ -364,8 +401,8 @@ function GuidedWizard() {
             Continue
           </Button>
         ) : (
-          <Button type="submit" variant="accent" pulse disabled={!canAdvance} arrow>
-            {detailsStep.submit}
+          <Button type="submit" variant="accent" pulse disabled={!canAdvance || submitting} arrow>
+            {submitting ? "Sending..." : detailsStep.submit}
           </Button>
         )}
       </div>
@@ -376,12 +413,34 @@ function GuidedWizard() {
 function SimpleForm() {
   const [sent, setSent] = useState(false);
   const [name, setName] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
+
     const data = new FormData(event.currentTarget);
-    setName(String(data.get("name") ?? ""));
-    setSent(true);
+    const submittedName = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "simple", name: submittedName, email, message }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setName(submittedName);
+      setSent(true);
+    } catch {
+      setError("Something went wrong sending your message. Please try again, or email us directly.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (sent) {
@@ -428,8 +487,9 @@ function SimpleForm() {
           className="box-border min-h-28 w-full resize-y rounded-xl border-[1.5px] border-sand-300 bg-cream px-3.5 py-2.5 font-[inherit] text-base font-normal text-brand-900 focus:border-brand-400 focus:outline-2 focus:outline-offset-1 focus:outline-brand-400"
         />
       </label>
-      <Button type="submit" variant="accent" size="xl" pulse fullWidth arrow>
-        {simpleForm.submit}
+      {error && <p className="m-0 rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-700">{error}</p>}
+      <Button type="submit" variant="accent" size="xl" pulse fullWidth arrow disabled={submitting}>
+        {submitting ? "Sending..." : simpleForm.submit}
       </Button>
     </form>
   );

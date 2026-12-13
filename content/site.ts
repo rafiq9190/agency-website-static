@@ -12,7 +12,7 @@ export const site = {
   },
   contact: {
     phone: "[PHONE]",
-    email: "[EMAIL]",
+    email: "sales@rivorasolutions.net",
     hours: "Mon–Fri · 9am to 5pm ET",
   },
   primaryCta: { label: "Free local audit", href: "/contact" },

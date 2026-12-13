@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { builder } from "@/content/custom-software";
 import { cn } from "@/lib/cn";
+import { withQuery } from "@/lib/url";
 
 export function BuilderSection() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -27,7 +28,7 @@ export function BuilderSection() {
     return params.toString();
   }, [selected]);
 
-  const href = `${builder.cta.href}?${query}`;
+  const href = withQuery(builder.cta.href, query);
 
   return (
     <Section id="builder" tone="wash" containerClassName="flex flex-col gap-11">
