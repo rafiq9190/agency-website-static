@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens for the Rivora site.
+ * Every colour, font and animation used by the components is defined here once,
+ * so the components only ever use Tailwind utilities (bg-brand-900, font-display,
+ * animate-marquee, ...). Change a value here and it updates everywhere.
+ */
+@theme {
+  /* Brand teal scale */
+  --color-brand-950: #06333b;
+  --color-brand-900: #0b4650;
+  --color-brand-800: #0f5560;
+  --color-brand-700: #1e6470;
+  --color-brand-600: #2e6c76;
+  --color-brand-500: #157575;
+  --color-brand-400: #1c8c8c;
+  --color-brand-300: #8fd3d0;
+  --color-brand-250: #9fd3d3;
+  --color-brand-200: #d3e6e6;
+  --color-brand-100: #e2efef;
+  --color-brand-50: #eaf4f3;
+  --color-brand-subtle: #9dbcbd;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Warm neutrals */
+  --color-cream: #f7f4ec;
+  --color-sand-300: #e2ded5;
+  --color-sand-200: #e8e3d9;
+  --color-sand-100: #eeebe4;
+  --color-muted: #3a4a4e;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Accents */
+  --color-gold-400: #ffc23d;
+  --color-gold-600: #c98a00;
+  --color-success-700: #2a7530;
+  --color-success-500: #43a047;
+  --color-success-300: #7ed98a;
+  --color-success-200: #a5d6a7;
+  --color-success-100: #e3f4ea;
+
+  /* Fonts (CSS variables are set by next/font in app/layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  /* Animations */
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-draw: draw 1s cubic-bezier(0.6, 0, 0.2, 1) 1.5s both;
+  --animate-dot-pulse: dot-pulse 1.8s ease-in-out infinite;
+  --animate-cta-pulse: cta-pulse 2.4s ease-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-fade-in-up: fade-in-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes dot-pulse {
+    50% {
+      opacity: 0.35;
+      transform: scale(0.7);
+    }
+  }
+
+  @keyframes cta-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 194 61 / 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 16px rgb(255 194 61 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(255 194 61 / 0);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RivoraTech · Business Solutions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F4EC}
+a{color:#157575}a:hover{color:#0B4650}
+.rt{background:#F7F4EC;color:#0B4650;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1320px;margin:0 auto;padding:0 72px;box-sizing:border-box}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.label{display:inline-flex;align-items:center;gap:10px;color:#3A4A4E}
+.label::before{content:"";width:28px;height:1px;background:#0B4650}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(32px,4.2vw,60px);line-height:1.03;letter-spacing:-.03em}
+.lead{margin:0;font-size:19px;line-height:1.6;color:#3A4A4E}
+.sec{padding:130px 0;position:relative}
+.alt{background:#E2EFEF;border-top:1px solid #E2DED5;border-bottom:1px solid #E2DED5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box;transition:transform .25s ease,background .25s ease,box-shadow .25s ease,border-color .25s ease;cursor:pointer;font-family:inherit}
+.btn-pri{background:#0B4650;color:#F7F4EC;border:0}
+.btn-pri:hover{color:#F7F4EC;transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,194,61,.45)}
+.btn-sec{background:transparent;color:#0B4650;border:1px solid #C8D3D1}
+.btn-sec:hover{color:#0B4650;border-color:#0B4650;background:rgba(255,194,61,.08)}
+.btn-blue{background:#0B4650;color:#F7F4EC;border:0}
+.btn-blue:hover{color:#F7F4EC;transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,194,61,.45)}
+.arr{display:inline-block;transition:transform .25s ease}
+a:hover .arr,button:hover .arr{transform:translateX(5px)}
+.chip{display:inline-flex;align-items:center;font-size:14px;color:#3A4A4E;border:1px solid #C8D3D1;border-radius:999px;padding:7px 14px;background:#E2EFEF}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#3A4A4E;background:rgba(247,244,236,.82);border:1px solid #C8D3D1;border-radius:999px;padding:6px 12px}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.g-drift{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.1)}100%{transform:translate(-50px,30px) scale(.95)}}
+/* nav (from homepage) */
+.nav{position:sticky;top:0;z-index:30;background:rgba(247,244,236,.72);backdrop-filter:blur(14px);border-bottom:1px solid #E2DED5}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;color:#0B4650;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo:hover{color:#0B4650}
+.logo-mark{width:26px;height:26px;border-radius:8px;background:#FFFFFF;border:1px solid #C8D3D1;display:inline-flex;align-items:center;justify-content:center}
+.navlinks{display:flex;align-items:center;gap:4px}
+.nl{color:#3A4A4E;text-decoration:none;font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px;background:transparent;border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.nl:hover{color:#0B4650;background:#FFFFFF}
+.nl.cur{color:#0B4650;background:#FFFFFF}
+.dd{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;background:#FFFFFF;border:1px solid #C8D3D1;border-radius:18px;padding:8px;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(11,70,80,.18)}
+.dd a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;color:#0B4650;text-decoration:none}
+.dd a:hover{background:#FFFFFF;color:#0B4650}
+.dd small{color:#3A4A4E;font-size:14px}
+.menu-btn{display:none}
+.mob-menu{display:none}
+/* motion */
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln-in{display:block;transform:translateY(108%);animation:lnup 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lnup{to{transform:none}}
+.fu{opacity:0;transform:translateY(22px);animation:fu .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fu{to{opacity:1;transform:none}}
+.swap{animation:fu .6s cubic-bezier(.2,.8,.2,1) forwards;opacity:0}
+/* mockups */
+.browser{background:#0B4650;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(11,70,80,.18)}
+.b-bar{height:32px;background:#157575;display:flex;align-items:center;gap:6px;padding:0 12px}
+.b-dot{width:9px;height:9px;border-radius:50%;background:#3A4A4E}
+.b-url{margin-left:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5F6E70;background:#0B4650;border-radius:6px;padding:3px 10px}
+.phone{position:absolute;border-radius:26px;background:#E2EFEF;padding:7px;box-shadow:0 30px 70px rgba(11,70,80,.195);box-sizing:border-box}
+.phone-in{width:100%;height:100%;border-radius:20px;overflow:hidden}
+.ui-bar{border-radius:3px;display:block}
+/* challenges */
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #E2DED5;border-radius:28px;overflow:hidden}
+.ch{padding:36px;display:flex;flex-direction:column;gap:16px;border-right:1px solid #E2DED5;position:relative;background:#E2EFEF}
+.ch:last-child{border-right:0}
+.ch-vis{height:150px;border-radius:14px;background:#FFFFFF;border:1px solid #E2DED5;position:relative;overflow:hidden}
+.ch-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.ch-p{margin:0;font-size:16px;line-height:1.6;color:#3A4A4E}
+.ch-go{margin-top:auto;padding-top:16px;border-top:1px solid #E2DED5;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:#0B4650;text-decoration:none}
+.ch-go:hover{color:#157575}
+/* solutions */
+.sol-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.stab{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #C8D3D1;background:transparent;color:#3A4A4E;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.stab:hover{border-color:#0B4650;color:#0B4650}
+.stab.on{background:#0B4650;color:#F7F4EC;border-color:#0B4650}
+.stab .n{font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:.6}
+.sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;background:#FFFFFF;border:1px solid #E2DED5;border-radius:32px;padding:48px;overflow:hidden}
+.sol-off{display:none}
+.sol-k{margin:0;font-size:14px;color:#3A4A4E}
+.sol-v{margin:4px 0 0;font-size:18px;line-height:1.5;color:#0B4650}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;font-size:15px;color:#3A4A4E}
+.dl li{display:flex;gap:10px;align-items:flex-start}
+.dl li::before{content:"";flex:0 0 7px;height:7px;margin-top:7px;border-radius:2px;background:#0B4650;transform:rotate(45deg)}
+.sol-vis{position:relative;height:420px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.tile{background:#FFFFFF;border:1px solid #E2DED5;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative;transition:border-color .4s ease,transform .4s ease}
+.tile:hover{border-color:#8FD3D0;transform:translateY(-4px)}
+.t-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.t-p{margin:0;font-size:16px;line-height:1.55;color:#3A4A4E;max-width:440px}
+.t-b{font-size:14px;color:#157575;font-weight:600}
+.t-vis{margin-top:auto;border-radius:16px;position:relative;overflow:hidden}
+/* work */
+.works{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.work{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:#0B4650}
+.work:hover{color:#0B4650}
+.w-img{border-radius:24px;overflow:hidden;position:relative;background:#FFFFFF;border:1px solid #E2DED5}
+.w-img-in{position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.work:hover .w-img-in{transform:scale(1.035)}
+.w-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.w-meta{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin:0;font-size:15px;line-height:1.5}
+.w-meta dt{color:#3A4A4E}.w-meta dd{margin:0;color:#157575}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #E2DED5}
+.step{padding:32px 28px 0 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:2px;background:#0B4650}
+.step-n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#157575}
+.step-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.02em}
+.step-p{margin:0;font-size:16px;line-height:1.6;color:#3A4A4E}
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.pr{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;padding:28px 0;border-top:1px solid #E2DED5}
+.pr-n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#0B4650;padding-top:6px}
+.pr-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600}
+.pr-p{grid-column:2;margin:0;font-size:16px;line-height:1.6;color:#3A4A4E}
+/* faq */
+.faq{border-top:1px solid #E2DED5}
+.faq:last-child{border-bottom:1px solid #E2DED5}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#157575}
+.faq .pl{flex:0 0 36px;height:36px;border-radius:50%;border:1px solid #C8D3D1;display:flex;align-items:center;justify-content:center;color:#157575;transition:transform .3s ease}
+.faq[open] .pl{transform:rotate(45deg)}
+.faq p{margin:0 0 26px;max-width:760px;font-size:17px;line-height:1.65;color:#3A4A4E}
+/* form */
+.form{background:#FFFFFF;border:1px solid #C8D3D1;border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:20px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fl{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#157575}
+.fl .opt{font-weight:400;color:#3A4A4E}
+.in{font:inherit;font-weight:400;font-size:16px;color:#0B4650;background:#E2EFEF;border:1px solid #C8D3D1;border-radius:14px;min-height:52px;padding:0 16px;box-sizing:border-box;width:100%}
+textarea.in{padding:14px 16px;min-height:120px;resize:vertical}
+.in::placeholder{color:#5F6E70}
+.in:focus{outline:2px solid #0B4650;outline-offset:1px;border-color:#0B4650}
+.in.err{border-color:#B3403A}
+.ferr{font-size:13px;font-weight:500;color:#B3403A}
+.needs{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.needs legend{font-size:14px;font-weight:600;color:#157575;margin-bottom:10px;padding:0}
+.need{position:relative}
+.need input{position:absolute;opacity:0;width:1px;height:1px}
+.need span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C8D3D1;color:#3A4A4E;font-size:15px;cursor:pointer;transition:all .2s ease}
+.need input:checked + span{background:#0B4650;border-color:#0B4650;color:#F7F4EC;font-weight:600}
+.need input:focus-visible + span{outline:2px solid #157575;outline-offset:2px}
+.ok{background:#FFFFFF;border:1px solid #8FD3D0;border-radius:32px;padding:48px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+/* footer */
+.fcol{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.fcol a{color:#3A4A4E;text-decoration:none}
+.fcol a:hover{color:#0B4650}
+.fh{margin:0 0 6px;color:#0B4650}
+/* reveals */
+@supports (animation-timeline: view()){
+.rv{animation:rvup linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+.clip{animation:clipin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.par{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+}
+@keyframes rvup{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes clipin{from{clip-path:inset(14% 8% 14% 8% round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}
+@keyframes par{from{transform:translateY(30px)}to{transform:translateY(-30px)}}
+/* tablet */
+@media (max-width:1100px){
+.wrap{padding:0 32px}
+.hero-grid{grid-template-columns:1fr!important}
+.hero-vis{height:460px!important}
+.prog{grid-template-columns:1fr}
+.ch{border-right:0;border-bottom:1px solid #E2DED5}
+.ch:last-child{border-bottom:0}
+.sol{grid-template-columns:1fr;padding:36px}
+.sol-vis{height:360px}
+.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bento .tile{grid-column:span 1!important}
+.bento .tile.wide{grid-column:span 2!important}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}
+.g-drift{animation:none}
+.par{animation:none}
+.side-slot{display:none}
+}
+/* mobile */
+@media (max-width:760px){
+.wrap{padding:0 20px}
+.sec{padding:84px 0}
+.navlinks,.nav-cta{display:none}
+.menu-btn{display:inline-flex}
+.mob-menu{display:flex}
+.hero-vis{height:330px!important}
+.sol-tabs{display:none}
+.sol-off{display:grid}
+.sol{padding:26px;gap:28px;margin-bottom:16px}
+.sol-vis{height:280px}
+.dl{grid-template-columns:1fr}
+.bento{grid-template-columns:1fr}
+.bento .tile.wide{grid-column:span 1!important}
+.works{grid-template-columns:1fr}
+.w-meta{grid-template-columns:1fr;gap:2px}
+.w-meta dd{margin-bottom:8px}
+.steps{grid-template-columns:1fr}
+.step{padding-right:0}
+.princ{grid-template-columns:1fr}
+.fgrid{grid-template-columns:1fr}
+.form{padding:24px}
+.faq summary{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.ln-in{transform:none}.fu,.swap{opacity:1;transform:none}
+}
+/* services mega menu (RT global) */
+.mega-w{position:relative}
+.mega-w>.nl{display:inline-flex;align-items:center;gap:6px}
+.mega{position:absolute;left:-60px;top:calc(100% + 14px);width:960px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 18px;padding:22px;background:#E2EFEF;border:1px solid #C8D3D1;border-radius:22px;box-shadow:0 40px 90px rgba(11,70,80,.195);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s;z-index:60}
+.mega::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.mega-w:hover .mega,.mega-w:focus-within .mega{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
+.mg-col{display:flex;flex-direction:column;gap:2px}
+.mg-h{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#157575;padding:6px 12px 10px;border-bottom:1px solid #E2DED5;margin-bottom:6px}
+.mg-col a{display:flex;flex-direction:column;gap:3px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#0B4650;font-size:15px;font-weight:600;min-height:44px;box-sizing:border-box}
+.mg-col a small{font-size:13px;font-weight:400;color:#3A4A4E;line-height:1.4}
+.mg-col a:hover,.mg-col a:focus-visible{background:#FFFFFF}
+.mg-col a.here{background:#FFFFFF;box-shadow:inset 2px 0 0 #0B4650}
+.mg-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #E2DED5;margin-top:10px;padding:14px 12px 0;font-size:14px;color:#3A4A4E}
+.mg-foot a{color:#0B4650;font-weight:600;text-decoration:none}
+.mg-foot a:hover{color:#157575}
+.mob-svc{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:0 0 8px 14px;border-left:1px solid #E2DED5;margin:0 0 6px 10px}
+.mob-svc span{grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5F6E70;padding-top:8px}
+.mob-svc a{font-size:14px;color:#3A4A4E;text-decoration:none;min-height:40px;display:flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.mega{transition:none}}
+
+/* Cogent-style colour use: orange only as a small accent, navy bands with cream type, monochrome particles */
+.label::before{background:#FFC23D!important}
+.glow{display:none!important}
+.btn-violet{background:transparent!important;color:#0B4650!important;border:1px solid #0B4650!important;box-shadow:none!important}
+.btn-violet:hover{background:#0B4650!important;color:#F7F4EC!important}
+.navy{background:#0B4650!important;color:#F7F4EC;border-color:transparent!important}
+.navy .btn-violet{color:#F7F4EC!important;border-color:#F7F4EC!important}
+.navy .btn-violet:hover{background:#F7F4EC!important;color:#0B4650!important}
+.navy .label::before{background:#FFC23D!important}
+.navy a{color:rgba(247,244,236,.62)}
+.navy a:hover{color:#F7F4EC}
+.navy .rt{background:#0B4650;color:#F7F4EC}
+.navy .label{color:rgba(247,244,236,.66)}
+.navy .label::before{background:#F7F4EC}
+.navy .lead{color:rgba(247,244,236,.66)}
+.navy .alt{background:rgba(247,244,236,.05);border-top:1px solid rgba(247,244,236,.14);border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .btn-pri{background:#F7F4EC;color:#0B4650}
+.navy .btn-pri:hover{color:#0B4650}
+.navy .btn-sec{color:#F7F4EC;border:1px solid rgba(247,244,236,.22)}
+.navy .btn-sec:hover{color:#F7F4EC;border-color:#F7F4EC;background:rgba(255,194,61,.08)}
+.navy .btn-blue{background:#F7F4EC;color:#0B4650}
+.navy .btn-blue:hover{color:#0B4650}
+.navy .chip{color:rgba(247,244,236,.85);border:1px solid rgba(247,244,236,.22);background:rgba(247,244,236,.05)}
+.navy .tag{color:rgba(247,244,236,.85);background:rgba(11,70,80,.82);border:1px solid rgba(247,244,236,.22)}
+.navy /* nav (from homepage) */
+.nav{background:rgba(11,70,80,.72);border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .logo{color:#F7F4EC}
+.navy .logo:hover{color:#F7F4EC}
+.navy .logo-mark{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.22)}
+.navy .nl{color:rgba(247,244,236,.85)}
+.navy .nl:hover{color:#F7F4EC;background:rgba(247,244,236,.06)}
+.navy .nl.cur{color:#F7F4EC;background:rgba(247,244,236,.06)}
+.navy .dd{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.22)}
+.navy .dd a{color:#F7F4EC}
+.navy .dd a:hover{background:rgba(247,244,236,.06);color:#F7F4EC}
+.navy .dd small{color:rgba(247,244,236,.66)}
+.navy /* mockups */
+.browser{background:#F7F4EC}
+.navy .b-bar{background:rgba(247,244,236,.62)}
+.navy .b-dot{background:rgba(247,244,236,.85)}
+.navy .b-url{color:rgba(247,244,236,.62);background:#F7F4EC}
+.navy .phone{background:rgba(247,244,236,.05)}
+.navy /* challenges */
+.prog{border:1px solid rgba(247,244,236,.14)}
+.navy .ch{border-right:1px solid rgba(247,244,236,.14);background:rgba(247,244,236,.05)}
+.navy .ch-vis{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.14)}
+.navy .ch-p{color:rgba(247,244,236,.85)}
+.navy .ch-go{border-top:1px solid rgba(247,244,236,.14);color:#F7F4EC}
+.navy .ch-go:hover{color:rgba(247,244,236,.62)}
+.navy .stab{border:1px solid rgba(247,244,236,.22);color:rgba(247,244,236,.85)}
+.navy .stab:hover{border-color:#F7F4EC;color:#F7F4EC}
+.navy .stab.on{background:#F7F4EC;color:#0B4650;border-color:#F7F4EC}
+.navy .sol{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.14)}
+.navy .sol-k{color:rgba(247,244,236,.66)}
+.navy .sol-v{color:#F7F4EC}
+.navy .dl{color:rgba(247,244,236,.85)}
+.navy .dl li::before{background:#F7F4EC}
+.navy .tile{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.14)}
+.navy .t-p{color:rgba(247,244,236,.66)}
+.navy .t-b{color:rgba(247,244,236,.62)}
+.navy .work{color:#F7F4EC}
+.navy .work:hover{color:#F7F4EC}
+.navy .w-img{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.14)}
+.navy .w-meta dt{color:rgba(247,244,236,.66)}
+.navy .w-meta dd{color:rgba(247,244,236,.62)}
+.navy /* steps */
+.steps{border-top:1px solid rgba(247,244,236,.14)}
+.navy .step::before{background:#F7F4EC}
+.navy .step-n{color:rgba(247,244,236,.62)}
+.navy .step-p{color:rgba(247,244,236,.66)}
+.navy .pr{border-top:1px solid rgba(247,244,236,.14)}
+.navy .pr-n{color:#F7F4EC}
+.navy .pr-p{color:rgba(247,244,236,.66)}
+.navy /* faq */
+.faq{border-top:1px solid rgba(247,244,236,.14)}
+.navy .faq:last-child{border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .faq summary:hover{color:rgba(247,244,236,.62)}
+.navy .faq .pl{border:1px solid rgba(247,244,236,.22);color:rgba(247,244,236,.62)}
+.navy .faq p{color:rgba(247,244,236,.66)}
+.navy /* form */
+.form{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.22)}
+.navy .fl{color:rgba(247,244,236,.62)}
+.navy .fl .opt{color:rgba(247,244,236,.66)}
+.navy .in{color:#F7F4EC;background:rgba(247,244,236,.05);border:1px solid rgba(247,244,236,.22)}
+.navy .in::placeholder{color:rgba(247,244,236,.62)}
+.navy .in:focus{outline:2px solid #F7F4EC;border-color:#F7F4EC}
+.navy .needs legend{color:rgba(247,244,236,.62)}
+.navy .need span{border:1px solid rgba(247,244,236,.22);color:rgba(247,244,236,.85)}
+.navy .need input:checked + span{background:#F7F4EC;border-color:#F7F4EC;color:#0B4650}
+.navy .need input:focus-visible + span{outline:2px solid rgba(247,244,236,.62)}
+.navy .ok{background:rgba(247,244,236,.06);border:1px solid #8FD3D0}
+.navy .fcol a{color:rgba(247,244,236,.66)}
+.navy .fcol a:hover{color:#F7F4EC}
+.navy .fh{color:#F7F4EC}
+.navy /* tablet */
+@media (max-width:1100px){border-bottom:1px solid rgba(247,244,236,.14)}
+.ch:last-child{border-bottom:0}
+.sol{grid-template-columns:1fr}
+.navy .mega{background:rgba(247,244,236,.05);border:1px solid rgba(247,244,236,.22)}
+.navy .mg-h{color:rgba(247,244,236,.62);border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .mg-col a{color:#F7F4EC}
+.navy .mg-col a small{color:rgba(247,244,236,.66)}
+.navy .mg-col a:hover,.navy .mg-col a:focus-visible{background:rgba(247,244,236,.06)}
+.navy .mg-col a.here{background:rgba(247,244,236,.06)}
+.navy .mg-foot{border-top:1px solid rgba(247,244,236,.14);color:rgba(247,244,236,.66)}
+.navy .mg-foot a{color:#F7F4EC}
+.navy .mg-foot a:hover{color:rgba(247,244,236,.62)}
+.navy .mob-svc{border-left:1px solid rgba(247,244,236,.14)}
+.navy .mob-svc span{color:rgba(247,244,236,.62)}
+.navy .mob-svc a{color:rgba(247,244,236,.85)}
+
+/* Section rhythm: neighbouring sections never share a background (cream, sand, navy) */
+.bg-cream{background:#F7F4EC!important}
+.bg-sand{background:#E2EFEF!important}
+/* buttons matched to the homepage */
+.btn-pri,.btn-blue{background:#0B4650!important;color:#FFFFFF!important;border:0!important;font-weight:700}
+.btn-pri:hover,.btn-blue:hover{background:#FFC23D!important;color:#0B4650!important;box-shadow:0 10px 24px rgba(255,194,61,.35)!important}
+.btn-sec{background:transparent!important;color:#0B4650!important;border:1.5px solid #0B4650!important}
+.btn-sec:hover{background:#0B4650!important;color:#FFFFFF!important}
+.navy .btn-pri,.navy .btn-blue{background:#FFC23D!important;color:#0B4650!important}
+.navy .btn-pri:hover,.navy .btn-blue:hover{background:#FFC23D!important;color:#0B4650!important}
+.navy .btn-sec{color:#F7F4EC!important;border-color:#F7F4EC!important}
+.navy .btn-sec:hover{background:#F7F4EC!important;color:#0B4650!important}
+</style>
+</helmet>
+<div class="rt" ref="{{ setRoot }}">
+  <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 6; display: block"></canvas>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="Home.dc.html" class="logo" aria-label="RivoraTech home"><span class="logo-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B4650" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V5h8a4.5 4.5 0 0 1 0 9H8l9 6"></path></svg></span>RivoraTech</a>
+      <nav class="navlinks" aria-label="Main">
+        <div class="mega-w"><a href="Home.dc.html" class="nl" aria-haspopup="true">Services <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></a><div class="mega" role="group" aria-label="Services"><div class="mg-col"><span class="mg-h">Web &amp; Commerce</span><a href="LocWeb.dc.html">Web Development<small>Websites that turn visitors into inquiries</small></a><a href="LocCommerce.dc.html">E-commerce<small>Stores that are easy to shop and easy to run</small></a></div><div class="mg-col"><span class="mg-h">Software &amp; Products</span><a href="LocSoftware.dc.html">Custom Software<small>Portals, dashboards and tools that fit your process</small></a><a href="LocMobileApp.dc.html">Mobile App Development<small>iOS and Android apps for customers and teams</small></a><a href="LocMvp.dc.html">MVP Development<small>Turn a product idea into a working first version</small></a></div><div class="mg-col"><span class="mg-h">Intelligence &amp; Architecture</span><a href="LocAutomation.dc.html">AI &amp; Automation<small>Less repetitive work, connected systems</small></a><a href="LocCms.dc.html">Headless CMS<small>Edit once, publish to web and apps</small></a></div><div class="mg-col"><span class="mg-h">Digital Growth</span><a href="LocSeo.dc.html">SEO &amp; Digital Growth<small>Get found, measure, keep improving</small></a></div><div class="mg-foot"><a href="Services.dc.html">View all eight services <span aria-hidden="true">→</span></a><span>Not sure where to start? <a href="LocBusiness.dc.html">For businesses</a> · <a href="LocAgency.dc.html">For agencies</a></span></div></div></div>
+        <div style="position: relative">
+          <button type="button" class="nl cur" aria-expanded="{{ navOpenStr }}" aria-controls="sol-menu" onClick="{{ toggleNav }}">Solutions <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+            <div id="sol-menu" class="dd">
+              <a href="#top" aria-current="page"><span style="font-weight: 600">For Businesses</span><small>Websites, redesigns, e-commerce and more</small></a>
+              <a href="Home.dc.html"><span style="font-weight: 600">For Agencies</span><small>White-label and overflow development</small></a>
+            </div>
+          </sc-if>
+        </div>
+        <a href="LocWork.dc.html" class="nl">Work</a>
+        <a href="Home.dc.html" class="nl">About</a>
+        <a href="LocInsights.dc.html" class="nl">Insights</a>
+      </nav>
+      <a href="LocContact.dc.html" class="btn btn-pri nav-cta" style="min-height: 46px; padding: 0 22px; font-size: 15px">Let's Talk <span class="arr" aria-hidden="true">→</span></a>
+      <button type="button" class="nl menu-btn" aria-expanded="{{ menuOpenStr }}" aria-controls="mob-menu" onClick="{{ toggleMenu }}" style="border: 1px solid #C8D3D1">Menu</button>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <nav id="mob-menu" class="mob-menu wrap" aria-label="Mobile" style="flex-direction: column; gap: 4px; padding-top: 8px; padding-bottom: 20px">
+        <a href="Home.dc.html" class="nl">Home</a>
+        <a href="Services.dc.html" class="nl">Services</a>
+        <div class="mob-svc"><span>Web &amp; Commerce</span><a href="LocWeb.dc.html">Web Development</a><a href="LocCommerce.dc.html">E-commerce</a><span>Software &amp; Products</span><a href="LocSoftware.dc.html">Custom Software</a><a href="LocMobileApp.dc.html">Mobile Apps</a><a href="LocMvp.dc.html">MVP Development</a><span>Intelligence &amp; Architecture</span><a href="LocAutomation.dc.html">AI &amp; Automation</a><a href="LocCms.dc.html">Headless CMS</a><span>Digital Growth</span><a href="LocSeo.dc.html">SEO &amp; Digital Growth</a></div>
+        <a href="#top" class="nl cur" aria-current="page">For Businesses</a>
+        <a href="Home.dc.html" class="nl">For Agencies</a>
+        <a href="LocWork.dc.html" class="nl">Work</a>
+        <a href="#faq" class="nl">FAQ</a>
+        <a href="#start" class="btn btn-pri" style="margin-top: 8px">Start Your Project</a>
+      </nav>
+    </sc-if>
+  </header>
+  <section id="top" style="position: relative; padding: 56px 0 110px; overflow: hidden" class="bg-cream">
+    <div class="glow g-drift" aria-hidden="true" style="width: 700px; height: 700px; left: -180px; top: 20px; background: rgba(255,194,61,.16)"></div>
+    <div class="glow g-drift" aria-hidden="true" style="width: 620px; height: 620px; right: -200px; top: 220px; background: rgba(255,194,61,.14); animation-delay: -9s"></div>
+    <div class="wrap" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 28px">
+      <nav aria-label="Breadcrumb" class="mono fu" style="font-size: 12px; color: #5F6E70; animation-delay: .05s"><a href="Home.dc.html" style="color: #3A4A4E; text-decoration: none">Home</a> <span aria-hidden="true">/</span> Solutions <span aria-hidden="true">/</span> <span style="color: #0B4650" aria-current="page">For Businesses</span></nav>
+      <div class="hero-grid" style="display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 48px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 26px">
+          <span class="mono label fu" style="animation-delay: .1s">Business Solutions</span>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 78px); line-height: 1.01; letter-spacing: -0.035em">
+            <span class="ln"><span class="ln-in" style="animation-delay: .2s">A stronger digital</span></span>
+            <span class="ln"><span class="ln-in" style="animation-delay: .32s">presence starts with</span></span>
+            <span class="ln"><span class="ln-in" style="animation-delay: .44s; color: #157575; text-decoration: underline; text-decoration-color: #FFC23D; text-decoration-thickness: .07em; text-underline-offset: .08em">the right solution.</span></span>
+          </h1>
+          <p class="lead fu" style="animation-delay: .7s; max-width: 540px">Whether you're launching your first website or improving an established one, RivoraTech helps you create digital experiences that support your business goals.</p>
+          <div class="fu" style="animation-delay: .9s; display: flex; gap: 12px; flex-wrap: wrap">
+            <a href="#start" class="btn btn-pri">Start Your Project <span class="arr" aria-hidden="true">→</span></a>
+            <a href="#work" class="btn btn-sec">Explore Our Work</a>
+          </div>
+          <div class="fu" style="animation-delay: 1.1s; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <span style="font-size: 14px; color: #3A4A4E; margin-right: 4px">Jump to:</span>
+            <a href="#solutions" class="chip" style="text-decoration: none">Launch</a>
+            <a href="#solutions" class="chip" style="text-decoration: none">Redesign</a>
+            <a href="#solutions" class="chip" style="text-decoration: none">Expand</a>
+          </div>
+        </div>
+
+        <div class="hero-vis fu" aria-hidden="true" style="animation-delay: .5s; position: relative; height: 560px">
+          <div class="browser par" style="position: absolute; left: 0; right: 60px; top: 20px">
+            <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">oaklinehome.com</span></div>
+            <div style="background: #FFFFFF; height: 400px; display: flex; flex-direction: column">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid #157575">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #14321F; font-size: 16px">Oakline<span style="color: #2E8B57">.</span></span>
+                <span style="display: flex; gap: 14px; font-size: 11px; color: #5A6B60; align-items: center">Services · Areas · Reviews <span style="background: #14321F; color: #FFFFFF; padding: 6px 12px; border-radius: 99px">Get a quote</span></span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; padding: 22px; flex: 1">
+                <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center">
+                  <span style="font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #2E8B57; font-weight: 600">Heating · Cooling · Plumbing</span>
+                  <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.02; color: #14321F; letter-spacing: -.02em">Comfort at home, fixed the same day.</span>
+                  <span class="ui-bar" style="height: 7px; width: 88%; background: #E3E8E4"></span>
+                  <span class="ui-bar" style="height: 7px; width: 70%; background: #E3E8E4"></span>
+                  <div style="display: flex; gap: 8px; margin-top: 6px"><span style="background: #2E8B57; color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 8px 14px; border-radius: 99px">Book a visit</span><span style="border: 1px solid #C9D3CC; color: #14321F; font-size: 11px; padding: 8px 14px; border-radius: 99px">Call now</span></div>
+                </div>
+                <div style="border-radius: 14px; background: #2E8B57; position: relative; overflow: hidden">
+                  <div style="position: absolute; inset: 22% -20% -30% 18%; border-radius: 50%; background: #48A872"></div>
+                  <div style="position: absolute; left: 12%; top: 14%; width: 30%; height: 30%; border-radius: 50%; background: #CFE8D8"></div>
+                  <div style="position: absolute; left: 14px; bottom: 14px; background: #FFFFFF; border-radius: 10px; padding: 8px 10px; font-size: 10px; color: #14321F; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 8px 20px rgba(11,70,80,.045)"><strong>Next available</strong><span style="color: #5A6B60">Today · 2:30 PM</span></div>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 22px 22px">
+                <div style="background: #F4F7F5; border-radius: 10px; height: 54px"></div><div style="background: #F4F7F5; border-radius: 10px; height: 54px"></div><div style="background: #F4F7F5; border-radius: 10px; height: 54px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone" style="right: 0; bottom: 0; width: 170px; height: 340px">
+            <div class="phone-in" style="background: #FFFFFF; display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; box-sizing: border-box">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #14321F; font-size: 12px">Oakline<span style="color: #2E8B57">.</span></span>
+              <div style="height: 96px; border-radius: 10px; background: #2E8B57"></div>
+              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; line-height: 1.05; color: #14321F">Comfort at home, fixed the same day.</span>
+              <span class="ui-bar" style="height: 5px; width: 90%; background: #E3E8E4"></span>
+              <span class="ui-bar" style="height: 5px; width: 70%; background: #E3E8E4"></span>
+              <div style="margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><span style="background: #2E8B57; color: #FFFFFF; font-size: 10px; text-align: center; padding: 8px 0; border-radius: 99px">Book</span><span style="background: #14321F; color: #FFFFFF; font-size: 10px; text-align: center; padding: 8px 0; border-radius: 99px">Call</span></div>
+            </div>
+          </div>
+          <span class="tag" style="position: absolute; left: 14px; bottom: 6px">Illustrative preview</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="challenges" class="navy sec alt" data-dark>
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+        <div class="rv" style="display: flex; flex-direction: column; gap: 20px; max-width: 820px; flex: 1 1 520px">
+          <span class="mono label">Where you are today</span>
+          <h2 class="h2">Wherever your business is today, we can help you move forward.</h2>
+        </div>
+      </div>
+      <div class="prog">
+        <article class="ch rv">
+          <div class="ch-vis" aria-hidden="true">
+            <div style="position: absolute; inset: 20px 24px; border: 1.5px dashed rgba(247,244,236,.22); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+              <span class="mono" style="font-size: 11px; color: rgba(247,244,236,.62)">yourbusiness.com</span>
+              <span style="font-size: 13px; color: rgba(247,244,236,.66)">This page doesn't exist yet</span>
+            </div>
+          </div>
+          <span class="mono" style="color: rgba(247,244,236,.62)">Situation 01</span>
+          <h3 class="ch-h">Starting from scratch</h3>
+          <p class="ch-p">Customers look you up online, but there's nowhere for them to land. A professional website helps people trust you, understand what you offer and get in touch.</p>
+          <a href="#solutions" class="ch-go">Usually a fit for: Launch <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="ch rv">
+          <div class="ch-vis" aria-hidden="true" style="display: grid; grid-template-columns: 1fr 1fr">
+            <div style="padding: 18px; display: flex; flex-direction: column; gap: 7px; border-right: 1px solid rgba(247,244,236,.14); opacity: .5; filter: grayscale(1)"><span class="ui-bar" style="height: 10px; width: 70%; background: rgba(247,244,236,.35)"></span><span class="ui-bar" style="height: 44px; background: rgba(247,244,236,.22)"></span><span class="ui-bar" style="height: 6px; width: 90%; background: rgba(247,244,236,.22)"></span><span class="ui-bar" style="height: 6px; width: 60%; background: rgba(247,244,236,.22)"></span></div>
+            <div style="padding: 18px; display: flex; flex-direction: column; gap: 7px"><span class="ui-bar" style="height: 10px; width: 50%; background: #F7F4EC"></span><span class="ui-bar" style="height: 44px; border-radius: 6px; background: #F7F4EC"></span><span class="ui-bar" style="height: 6px; width: 80%; background: rgba(247,244,236,.66)"></span><span style="align-self: flex-start; height: 14px; width: 54px; border-radius: 99px; background: #F7F4EC"></span></div>
+          </div>
+          <span class="mono" style="color: rgba(247,244,236,.62)">Situation 02</span>
+          <h3 class="ch-h">Ready for a redesign</h3>
+          <p class="ch-p">Your business has grown, but your website hasn't kept up. It may be hard to update, slow on phones, or no longer reflect the quality of your work. That's normal, and fixable.</p>
+          <a href="#solutions" class="ch-go">Usually a fit for: Redesign <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="ch rv">
+          <div class="ch-vis" aria-hidden="true" style="padding: 18px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px; align-content: center; justify-content: center">
+            <span class="chip" style="font-size: 12px">Take orders</span><span class="chip" style="font-size: 12px; border-color: #F7F4EC; color: #F7F4EC">Online booking</span><span class="chip" style="font-size: 12px">Connect your CRM</span><span class="chip" style="font-size: 12px">Customer accounts</span><span class="chip" style="font-size: 12px; border-color: #FFC23D; color: #F7F4EC">Automate follow-ups</span>
+          </div>
+          <span class="mono" style="color: rgba(247,244,236,.62)">Situation 03</span>
+          <h3 class="ch-h">Need more from your website</h3>
+          <p class="ch-p">Your site looks fine, but you need it to do more: sell online, take bookings, connect to the tools you use or save your team time on repetitive tasks.</p>
+          <a href="#solutions" class="ch-go">Usually a fit for: Expand <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="solutions" class="bg-cream sec">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+      <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px">
+          <span class="mono label">Our solutions</span>
+          <h2 class="h2">The right solution for your next stage.</h2>
+        </div>
+        <div class="sol-tabs" role="tablist" aria-label="Solutions">
+          <sc-for list="{{ sols }}" as="t" hint-placeholder-count="3">
+            <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="true" class="stab on" onClick="{{ t.pick }}"><span class="n">{{ t.n }}</span>{{ t.name }}</button></sc-if>
+            <sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="false" class="stab" onClick="{{ t.pick }}"><span class="n">{{ t.n }}</span>{{ t.name }}</button></sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <sc-for list="{{ sols }}" as="s" hint-placeholder-count="1">
+          <article class="{{ s.cls }}" role="tabpanel" aria-label="{{ s.name }}">
+            <div style="display: flex; flex-direction: column; gap: 22px">
+              <div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="color: #157575">{{ s.n }}</span><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -.03em">{{ s.name }}</h3></div>
+              <div><p class="sol-k">Who it's for</p><p class="sol-v">{{ s.who }}</p></div>
+              <div><p class="sol-k">The outcome</p><p class="sol-v">{{ s.outcome }}</p></div>
+              <div style="display: flex; flex-direction: column; gap: 12px"><p class="sol-k">What's typically included</p>
+                <ul class="dl"><sc-for list="{{ s.items }}" as="d" hint-placeholder-count="4"><li>{{ d }}</li></sc-for></ul>
+              </div>
+              <a href="#start" class="btn btn-blue" style="align-self: flex-start; margin-top: 6px">{{ s.cta }} <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+            <div class="sol-vis" aria-hidden="true">
+              <sc-if value="{{ s.isLaunch }}" hint-placeholder-val="{{ true }}">
+                <div class="browser swap" style="position: absolute; inset: 10px 40px 40px 0">
+                  <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">yourbusiness.com</span></div>
+                  <div style="background: #FFFFFF; height: 100%; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+                    <div style="display: flex; justify-content: space-between"><span class="ui-bar" style="height: 12px; width: 90px; background: #FFFFFF"></span><span style="display: flex; gap: 10px"><span class="ui-bar" style="height: 8px; width: 40px; background: #3A4A4E"></span><span class="ui-bar" style="height: 8px; width: 40px; background: #3A4A4E"></span><span class="ui-bar" style="height: 8px; width: 40px; background: #3A4A4E"></span></span></div>
+                    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; color: #FFFFFF; line-height: 1.05; max-width: 70%">Your business, clearly explained.</span>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px"><div style="height: 70px; border-radius: 10px; background: #EEF2FF"></div><div style="height: 70px; border-radius: 10px; background: #EEF2FF"></div><div style="height: 70px; border-radius: 10px; background: #EEF2FF"></div></div>
+                    <div style="border: 1px solid #157575; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; max-width: 60%"><span style="font-size: 12px; font-weight: 600; color: #FFFFFF">Contact us</span><span class="ui-bar" style="height: 24px; background: #0B4650; border-radius: 6px"></span><span class="ui-bar" style="height: 24px; background: #0B4650; border-radius: 6px"></span><span style="align-self: flex-start; background: #0B4650; color: #FFFFFF; font-size: 11px; padding: 6px 12px; border-radius: 99px">Send</span></div>
+                  </div>
+                </div>
+                <div class="phone swap" style="right: 0; bottom: 0; width: 140px; height: 280px"><div class="phone-in" style="background: #FFFFFF; padding: 14px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px"><span class="ui-bar" style="height: 10px; width: 60%; background: #FFFFFF"></span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; color: #FFFFFF; line-height: 1.1">Your business, clearly explained.</span><div style="height: 60px; border-radius: 8px; background: #EEF2FF"></div><div style="height: 60px; border-radius: 8px; background: #EEF2FF"></div><span style="margin-top: auto; background: #0B4650; color: #FFFFFF; font-size: 10px; text-align: center; padding: 7px; border-radius: 99px">Get in touch</span></div></div>
+              </sc-if>
+              <sc-if value="{{ s.isRedesign }}" hint-placeholder-val="{{ false }}">
+                <div class="browser swap" style="position: absolute; left: 0; top: 30px; width: 48%; height: 300px; filter: grayscale(1); opacity: .55">
+                  <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span></div>
+                  <div style="background: #E9E9E9; height: 100%; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px"><span class="ui-bar" style="height: 16px; background: #9A9A9A"></span><span class="ui-bar" style="height: 80px; background: #BDBDBD"></span><span class="ui-bar" style="height: 6px; width: 90%; background: #9A9A9A"></span><span class="ui-bar" style="height: 6px; width: 80%; background: #9A9A9A"></span><span class="ui-bar" style="height: 6px; width: 85%; background: #9A9A9A"></span><span class="ui-bar" style="height: 6px; width: 60%; background: #9A9A9A"></span></div>
+                </div>
+                <span class="tag" style="position: absolute; left: 10px; top: 0">Before</span>
+                <div class="browser swap" style="position: absolute; right: 0; top: 60px; width: 62%; height: 340px; animation-delay: .15s">
+                  <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">yourbusiness.com</span></div>
+                  <div style="background: #0F172A; height: 100%; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+                    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; color: #FFFFFF; line-height: 1.05">Same business. A sharper first impression.</span>
+                    <span class="ui-bar" style="height: 7px; width: 80%; background: #334155"></span>
+                    <span style="align-self: flex-start; background: #0B4650; color: #0F172A; font-size: 11px; font-weight: 600; padding: 7px 14px; border-radius: 99px">Book a consultation</span>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto"><div style="height: 90px; border-radius: 10px; background: #0B4650"></div><div style="height: 90px; border-radius: 10px; background: #FFC23D"></div></div>
+                  </div>
+                </div>
+                <span class="tag" style="position: absolute; right: 10px; top: 30px">After</span>
+              </sc-if>
+              <sc-if value="{{ s.isExpand }}" hint-placeholder-val="{{ false }}">
+                <div class="browser swap" style="position: absolute; inset: 10px 0 60px 0">
+                  <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">yourbusiness.com/shop</span></div>
+                  <div style="background: #FFFFFF; height: 100%; padding: 20px; box-sizing: border-box; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start">
+                      <div style="border: 1px solid #157575; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><div style="height: 70px; border-radius: 8px; background: #EEF2FF"></div><span class="ui-bar" style="height: 6px; width: 70%; background: #3A4A4E"></span><span style="font-size: 11px; font-weight: 600; color: #FFFFFF">$[XX]</span></div>
+                      <div style="border: 1px solid #157575; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><div style="height: 70px; border-radius: 8px; background: #F3EEFF"></div><span class="ui-bar" style="height: 6px; width: 60%; background: #3A4A4E"></span><span style="font-size: 11px; font-weight: 600; color: #FFFFFF">$[XX]</span></div>
+                      <div style="border: 1px solid #157575; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><div style="height: 70px; border-radius: 8px; background: #F3EEFF"></div><span class="ui-bar" style="height: 6px; width: 75%; background: #3A4A4E"></span><span style="font-size: 11px; font-weight: 600; color: #FFFFFF">$[XX]</span></div>
+                      <div style="border: 1px solid #157575; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><div style="height: 70px; border-radius: 8px; background: #EEF2FF"></div><span class="ui-bar" style="height: 6px; width: 55%; background: #3A4A4E"></span><span style="font-size: 11px; font-weight: 600; color: #FFFFFF">$[XX]</span></div>
+                    </div>
+                    <div style="background: #F7F8FA; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: #FFFFFF">Book an appointment</span><div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px"><span style="height: 22px; border-radius: 5px; background: #157575"></span><span style="height: 22px; border-radius: 5px; background: #0B4650"></span><span style="height: 22px; border-radius: 5px; background: #157575"></span><span style="height: 22px; border-radius: 5px; background: #157575"></span><span style="height: 22px; border-radius: 5px; background: #157575"></span></div><span class="ui-bar" style="height: 22px; background: #FFFFFF; border-radius: 6px; border: 1px solid #157575"></span><span style="margin-top: auto; background: #FFFFFF; color: #FFFFFF; font-size: 11px; text-align: center; padding: 7px; border-radius: 99px">Confirm booking</span></div>
+                  </div>
+                </div>
+                <div class="swap" style="position: absolute; left: 24px; bottom: 0; display: flex; gap: 8px; flex-wrap: wrap; animation-delay: .2s"><span class="chip" style="font-size: 12px">↔ CRM</span><span class="chip" style="font-size: 12px">↔ Payments</span><span class="chip" style="font-size: 12px">↔ Email</span><span class="chip" style="font-size: 12px">↔ Inventory</span></div>
+              </sc-if>
+              <span class="tag" style="position: absolute; right: 10px; bottom: 6px">Illustrative preview</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <p class="rv" style="margin: 0; font-size: 15px; color: #3A4A4E">Every project is quoted after a short conversation about your goals. We don't publish fixed prices, because scope varies from business to business.</p>
+    </div>
+  </section>
+  <section id="build" class="bg-sand sec alt">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+      <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px">
+          <span class="mono label">What we can build</span>
+          <h2 class="h2">Everything your business needs to work better online.</h2>
+        </div>
+        <p class="lead" style="max-width: 380px; font-size: 17px">A focused set of things we build most often, each tied to what it does for your business.</p>
+      </div>
+      <div class="bento">
+        <article class="tile wide rv" style="grid-column: span 4; min-height: 440px">
+          <span class="mono" style="color: #157575">01 · Business websites</span>
+          <h3 class="t-h">Look credible and turn visitors into inquiries.</h3>
+          <p class="t-p">Clear pages, strong first impressions and obvious next steps: call, book or get a quote.</p>
+          <div class="t-vis" aria-hidden="true" style="height: 240px">
+            <div class="browser clip" style="position: absolute; left: 0; right: 0; top: 10px; bottom: -40px">
+              <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">harborandpine.com</span></div>
+              <div style="background: #F7F4EC; height: 100%; padding: 18px 22px; box-sizing: border-box; display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px">
+                <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center"><span style="font-family: Georgia, serif; font-weight: 700; color: #2B2420; font-size: 14px">Harbor &amp; Pine</span><span style="font-family: Georgia, serif; font-size: 26px; line-height: 1.05; color: #2B2420">Coastal food, cooked slowly.</span><span style="align-self: flex-start; background: #C8794A; color: #FFFFFF; font-size: 11px; padding: 7px 14px; border-radius: 99px">Book a table</span></div>
+                <div style="border-radius: 12px; background: #C8794A; position: relative; overflow: hidden"><div style="position: absolute; inset: 30% -10% -20% 20%; border-radius: 50%; background: #FFC23D"></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="tile rv" style="grid-column: span 2">
+          <span class="mono" style="color: #157575">02 · E-commerce</span>
+          <h3 class="t-h">Sell online, day and night.</h3>
+          <p class="t-p">Stores with simple checkout, secure payments and stock you can manage.</p>
+          <div class="t-vis" aria-hidden="true" style="height: 170px; background: #FFFFFF; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; gap: 10px; align-items: center"><div style="width: 54px; height: 54px; border-radius: 10px; background: #F3EEFF"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="ui-bar" style="height: 7px; width: 70%; background: #3A4A4E"></span><span style="font-size: 12px; font-weight: 600; color: #FFFFFF">$[XX] · Qty 1</span></div></div>
+            <div style="display: flex; gap: 10px; align-items: center"><div style="width: 54px; height: 54px; border-radius: 10px; background: #EEF2FF"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="ui-bar" style="height: 7px; width: 55%; background: #3A4A4E"></span><span style="font-size: 12px; font-weight: 600; color: #FFFFFF">$[XX] · Qty 2</span></div></div>
+            <span style="margin-top: auto; background: #FFFFFF; color: #FFFFFF; font-size: 12px; text-align: center; padding: 8px; border-radius: 99px">Checkout</span>
+          </div>
+        </article>
+        <article class="tile rv" style="grid-column: span 2">
+          <span class="mono" style="color: #157575">03 · Booking &amp; lead capture</span>
+          <h3 class="t-h">Let customers book or ask anytime.</h3>
+          <p class="t-p">Appointment booking and quote forms that send leads straight to you.</p>
+          <div class="t-vis" aria-hidden="true" style="height: 170px; background: #FFFFFF; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 600; color: #FFFFFF">Choose a time</span>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px">
+              <span style="font-size: 11px; text-align: center; padding: 8px 0; border-radius: 8px; background: #0B4650; color: #FFFFFF">9:00</span><span style="font-size: 11px; text-align: center; padding: 8px 0; border-radius: 8px; background: #0B4650; color: #FFFFFF">10:30</span><span style="font-size: 11px; text-align: center; padding: 8px 0; border-radius: 8px; background: #0B4650; color: #FFFFFF">1:00</span><span style="font-size: 11px; text-align: center; padding: 8px 0; border-radius: 8px; background: #0B4650; color: #FFFFFF">3:30</span>
+            </div>
+            <span class="ui-bar" style="height: 26px; border-radius: 8px; background: #0B4650"></span>
+            <span style="margin-top: auto; background: #0B4650; color: #FFFFFF; font-size: 12px; text-align: center; padding: 8px; border-radius: 99px">Confirm</span>
+          </div>
+        </article>
+        <article class="tile rv" style="grid-column: span 2">
+          <span class="mono" style="color: #157575">04 · Custom features &amp; integrations</span>
+          <h3 class="t-h">Connect your tools. Cut manual work.</h3>
+          <p class="t-p">Link your site to your CRM, payments, email and more, or build the exact feature you need.</p>
+          <div class="t-vis" aria-hidden="true" style="height: 170px; background: #E2EFEF; border: 1px solid #E2DED5; display: flex; align-items: center; justify-content: center; gap: 10px">
+            <span class="chip" style="font-size: 12px">Website</span><span style="width: 24px; height: 1px; background: #0B4650"></span><span class="chip" style="font-size: 12px; border-color: #0B4650; color: #0B4650">Your CRM</span><span style="width: 24px; height: 1px; background: #FFC23D"></span><span class="chip" style="font-size: 12px">Email</span>
+          </div>
+        </article>
+        <article class="tile rv" style="grid-column: span 2">
+          <span class="mono" style="color: #157575">05 · Performance &amp; SEO</span>
+          <h3 class="t-h">Load fast. Get found.</h3>
+          <p class="t-p">Speed, mobile and search improvements so more customers find you and stay.</p>
+          <div class="t-vis" aria-hidden="true" style="height: 170px; background: #E2EFEF; border: 1px solid #E2DED5; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #3A4A4E"><span>Page speed</span><span style="color: #2A7530">Improved</span></div>
+            <div style="height: 6px; border-radius: 3px; background: #E2DED5"><div style="height: 100%; width: 88%; border-radius: 3px; background: linear-gradient(90deg,#0B4650,#FFC23D)"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #3A4A4E"><span>Mobile friendly</span><span style="color: #2A7530">Yes</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #3A4A4E"><span>Search-ready pages</span><span style="color: #2A7530">Yes</span></div>
+          </div>
+        </article>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5F6E70">Interface previews on this page are illustrative and not client work.</p>
+    </div>
+  </section>
+  <section id="work" class="bg-cream sec">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px">
+          <span class="mono label">Selected work</span>
+          <h2 class="h2">Built around real business needs.</h2>
+        </div>
+        <a href="Home.dc.html" class="btn btn-sec">View All Work <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="works">
+        <a href="#work" class="work rv">
+          <div class="w-img clip" style="height: 460px">
+            <span class="tag" style="position: absolute; top: 16px; left: 16px; z-index: 2">Concept</span>
+            <div class="w-img-in" aria-hidden="true" style="background: #1B1512">
+              <div class="browser" style="position: absolute; inset: 60px 50px -20px 50px; border-radius: 12px 12px 0 0">
+                <div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">harborandpine.com</span></div>
+                <div style="background: #F7F4EC; height: 100%; padding: 24px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+                  <div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: Georgia, serif; font-weight: 700; color: #2B2420; font-size: 15px">Harbor &amp; Pine</span><span style="font-family: Georgia, serif; font-size: 32px; line-height: 1.02; color: #2B2420">Coastal food, cooked slowly.</span><span class="ui-bar" style="height: 7px; width: 80%; background: #E6DCD2"></span><span style="align-self: flex-start; background: #C8794A; color: #FFFFFF; font-size: 11px; padding: 7px 14px; border-radius: 99px">Book a table</span></div>
+                  <div style="border-radius: 12px; background: #C8794A"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap"><h3 class="w-h">Harbor &amp; Pine</h3><span class="mono" style="color: #3A4A4E; font-size: 12px">Restaurant website · Launch</span></div>
+          <dl class="w-meta"><dt>Challenge</dt><dd>Guests need to find the menu and book a table quickly on their phones.</dd><dt>Approach</dt><dd>Mobile-first layout, online reservations and map directions up front.</dd><dt>Outcome</dt><dd style="color: #157575">Concept project. No client results.</dd></dl>
+        </a>
+        <div style="display: flex; flex-direction: column; gap: 24px">
+          <a href="#work" class="work rv">
+            <div class="w-img clip" style="height: 220px">
+              <span class="tag" style="position: absolute; top: 14px; left: 14px; z-index: 2">Concept</span>
+              <div class="w-img-in" aria-hidden="true" style="background: #0F2418">
+                <div class="browser" style="position: absolute; inset: 50px 30px -20px 30px; border-radius: 12px 12px 0 0"><div class="b-bar"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span><span class="b-url">oaklinehome.com</span></div><div style="background: #FFFFFF; height: 100%; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; color: #14321F">Comfort at home, fixed the same day.</span><span style="align-self: flex-start; background: #2E8B57; color: #FFFFFF; font-size: 10px; padding: 6px 12px; border-radius: 99px">Book a visit</span></div></div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap"><h3 class="w-h" style="font-size: 22px">Oakline Home Services</h3><span class="mono" style="color: #3A4A4E; font-size: 12px">Home services · Redesign</span></div>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4A4E">A clearer service menu and booking flow for a home-service business. Concept project.</p>
+          </a>
+          <div class="work rv" style="border: 1.5px dashed #C8D3D1; border-radius: 24px; padding: 28px; gap: 10px">
+            <span class="mono" style="color: #3A4A4E; font-size: 12px">Reserved for client work</span>
+            <h3 class="w-h" style="font-size: 22px">[Real client project]</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4A4E">Add a genuine screenshot, the type of work, the challenge and a verified outcome when available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="process" class="bg-sand sec alt">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+        <div class="rv" style="display: flex; flex-direction: column; gap: 20px; max-width: 760px; flex: 1 1 520px">
+          <span class="mono label">How it works</span>
+          <h2 class="h2">A clear process from first conversation to launch.</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step rv"><span class="step-n">01</span><h3 class="step-h">Discover</h3><p class="step-p">We get to know your business, your customers, your goals and what you need the website to do.</p></li>
+        <li class="step rv"><span class="step-n">02</span><h3 class="step-h">Plan</h3><p class="step-p">We agree on scope, page structure, content needs, design direction and a delivery plan before work begins.</p></li>
+        <li class="step rv"><span class="step-n">03</span><h3 class="step-h">Build</h3><p class="step-p">We design and develop your solution, with feedback checkpoints so you can review progress along the way.</p></li>
+        <li class="step rv"><span class="step-n">04</span><h3 class="step-h">Deliver</h3><p class="step-p">We test, launch and hand over the finished work. Ongoing support is available if you need it.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="why" class="navy sec" data-dark>
+    <div class="wrap" style="display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); gap: 64px; align-items: start" >
+      <div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+        <span class="mono label">Why RivoraTech</span>
+        <h2 class="h2">A thoughtful partner for your digital growth.</h2>
+        <p class="lead" style="font-size: 17px">No inflated claims. These are the working principles you can expect on every project.</p>
+      </div>
+      <div class="princ">
+        <div class="pr rv"><span class="pr-n">01</span><h3 class="pr-h">Clear communication</h3><p class="pr-p">Plain-English updates, and one point of contact who knows your project.</p></div>
+        <div class="pr rv"><span class="pr-n">02</span><h3 class="pr-h">Thoughtful UX</h3><p class="pr-p">Pages designed around what your customers need to find and do.</p></div>
+        <div class="pr rv"><span class="pr-n">03</span><h3 class="pr-h">Reliable development</h3><p class="pr-p">Clean, maintainable builds on proven platforms that are easy to update.</p></div>
+        <div class="pr rv"><span class="pr-n">04</span><h3 class="pr-h">Responsive by default</h3><p class="pr-p">Every page is built and checked for phones, tablets and desktops.</p></div>
+        <div class="pr rv"><span class="pr-n">05</span><h3 class="pr-h">Quality checks</h3><p class="pr-p">Testing across devices and browsers before anything goes live.</p></div>
+        <div class="pr rv"><span class="pr-n">06</span><h3 class="pr-h">Practical problem-solving</h3><p class="pr-p">We recommend what your business actually needs, not the most complex option.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="bg-cream sec alt">
+    <div class="wrap" style="display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 64px; align-items: start">
+      <div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+        <span class="mono label">FAQs</span>
+        <h2 class="h2">A few things you may want to know.</h2>
+        <a href="#start" class="btn btn-sec" style="align-self: flex-start">Ask us something else</a>
+      </div>
+      <div class="rv">
+        <details class="faq"><summary>What do I need before starting?<span class="pl" aria-hidden="true">+</span></summary><p>Just an idea of what you want to achieve. If you have a logo, photos or existing content, great. If not, we'll tell you what's needed and help you plan it.</p></details>
+        <details class="faq"><summary>Can you redesign my existing website?<span class="pl" aria-hidden="true">+</span></summary><p>Yes. We review what works today, keep what's worth keeping and improve the design, structure and performance. We also take care to protect your existing search visibility.</p></details>
+        <details class="faq"><summary>Can you add e-commerce or custom features?<span class="pl" aria-hidden="true">+</span></summary><p>Yes. We can add online stores, booking, integrations with your existing tools, or custom functionality built around how your business works.</p></details>
+        <details class="faq"><summary>Will the website work on mobile?<span class="pl" aria-hidden="true">+</span></summary><p>Yes. Every website we build is designed and tested for phones, tablets and desktops.</p></details>
+        <details class="faq"><summary>Can you help after launch?<span class="pl" aria-hidden="true">+</span></summary><p>Yes. We can discuss ongoing support for updates, fixes, improvements and new features, depending on what your business needs.</p></details>
+        <details class="faq"><summary>How do we get a project estimate?<span class="pl" aria-hidden="true">+</span></summary><p>Tell us about your project using the form below. After a short conversation to understand your goals and scope, we'll send a clear proposal. We don't quote fixed prices or timelines before we understand the project.</p></details>
+      </div>
+    </div>
+  </section>
+  <section id="start" class="bg-sand sec" style="overflow: hidden; padding: 150px 0">
+    <div class="glow g-drift" aria-hidden="true" style="width: 700px; height: 700px; left: -160px; top: 40px; background: rgba(255,194,61,.18)"></div>
+    <div class="glow g-drift" aria-hidden="true" style="width: 640px; height: 640px; right: -180px; top: 240px; background: rgba(255,194,61,.16); animation-delay: -9s"></div>
+    <div class="wrap" style="position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start" >
+      <div class="rv" style="display: flex; flex-direction: column; gap: 24px">
+        <span class="mono label">Start your project</span>
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.04em">Let's build what your business needs <span style="color: #157575; text-decoration: underline; text-decoration-color: #FFC23D; text-decoration-thickness: .08em; text-underline-offset: .14em">next.</span></h2>
+        <p class="lead">Tell us where your business is today and what you want your website or digital solution to achieve.</p>
+        <ol style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 16px; color: #3A4A4E">
+          <li style="display: flex; gap: 14px"><span class="mono" style="color: #157575; font-size: 12px; padding-top: 3px">01</span>Send a short inquiry. It takes about 2 minutes.</li>
+          <li style="display: flex; gap: 14px"><span class="mono" style="color: #157575; font-size: 12px; padding-top: 3px">02</span>We reply to arrange a short call about your goals.</li>
+          <li style="display: flex; gap: 14px"><span class="mono" style="color: #157575; font-size: 12px; padding-top: 3px">03</span>You receive a clear proposal with scope and next steps.</li>
+        </ol>
+      </div>
+      <div class="rv">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div class="ok" role="status">
+            <span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255,194,61,.16); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#157575" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+            <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">Thanks, {{ sentName }}. We've got it.</h3>
+            <p class="lead" style="font-size: 17px">We'll reply by email within [1 business day] to arrange a short call about your project.</p>
+            <button type="button" class="btn btn-sec" onClick="{{ reset }}">Send another inquiry</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form class="form" onSubmit="{{ submit }}" aria-label="Project inquiry">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Tell us about your project</h3><span class="mono" style="font-size: 11px; color: #5F6E70">* required</span></div>
+            <div class="fgrid">
+              <label class="fl">Name *<input class="{{ errName }}" name="name" type="text" autocomplete="name" aria-invalid="{{ invName }}"><sc-if value="{{ eName }}" hint-placeholder-val="{{ false }}"><span class="ferr">Please enter your name.</span></sc-if></label>
+              <label class="fl">Business name *<input class="{{ errBiz }}" name="business" type="text" autocomplete="organization" aria-invalid="{{ invBiz }}"><sc-if value="{{ eBiz }}" hint-placeholder-val="{{ false }}"><span class="ferr">Please enter your business name.</span></sc-if></label>
+              <label class="fl">Email *<input class="{{ errEmail }}" name="email" type="text" inputmode="email" autocomplete="email" aria-invalid="{{ invEmail }}"><sc-if value="{{ eEmail }}" hint-placeholder-val="{{ false }}"><span class="ferr">Please enter a valid email address.</span></sc-if></label>
+              <label class="fl">Website URL <span class="opt">(optional)</span><input class="in" name="website" type="text" inputmode="url" placeholder="https://"></label>
+            </div>
+            <fieldset class="needs">
+              <legend>What do you need? *</legend>
+              <label class="need"><input type="radio" name="need" value="New website"><span>New website</span></label>
+              <label class="need"><input type="radio" name="need" value="Redesign"><span>Redesign</span></label>
+              <label class="need"><input type="radio" name="need" value="E-commerce"><span>E-commerce</span></label>
+              <label class="need"><input type="radio" name="need" value="Mobile app"><span>Mobile app</span></label>
+              <label class="need"><input type="radio" name="need" value="AI and automation"><span>AI &amp; automation</span></label>
+              <label class="need"><input type="radio" name="need" value="Custom functionality"><span>Custom functionality</span></label>
+              <label class="need"><input type="radio" name="need" value="New product (MVP)"><span>New product (MVP)</span></label>
+              <label class="need"><input type="radio" name="need" value="Other"><span>Other</span></label>
+            </fieldset>
+            <sc-if value="{{ eNeed }}" hint-placeholder-val="{{ false }}"><span class="ferr" style="margin-top: -10px">Please choose what you need.</span></sc-if>
+            <label class="fl">Brief project description <span class="opt">(optional)</span><textarea class="in" name="desc" placeholder="A few sentences about your business and what you'd like to achieve."></textarea></label>
+            <button type="submit" class="btn btn-pri" style="align-self: flex-start">Start Your Project <span class="arr" aria-hidden="true">→</span></button>
+            <p style="margin: 0; font-size: 13px; color: #5F6E70">We only use your details to reply to this inquiry.</p>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer" style="background: rgba(247,244,236,.05); border-top: 1px solid rgba(247,244,236,.14); padding: 80px 0 40px" class="navy" data-dark>
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 36px">
+        <div style="display: flex; flex-direction: column; gap: 14px; grid-column: span 2; min-width: 0">
+          <a href="Home.dc.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F7F4EC" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V5h8a4.5 4.5 0 0 1 0 9H8l9 6"></path></svg></span>RivoraTech</a>
+          <p style="margin: 0; color: rgba(247,244,236,.66); line-height: 1.6; max-width: 360px">Digital solutions and development for businesses and agencies. We build digital solutions that move businesses forward.</p>
+        </div>
+        <nav class="fcol" aria-label="Services"><h4 class="fh">Services</h4><a href="LocWeb.dc.html">Web Development</a><a href="LocCommerce.dc.html">E-commerce</a><a href="LocAutomation.dc.html">AI &amp; Automation</a><a href="LocSoftware.dc.html">Custom Software</a><a href="LocSeo.dc.html">SEO &amp; Digital Growth</a><a href="LocCms.dc.html">Headless CMS</a><a href="LocMobileApp.dc.html">Mobile App Development</a><a href="LocMvp.dc.html">MVP Development</a></nav>
+        <nav class="fcol" aria-label="Solutions"><h4 class="fh">Solutions</h4><a href="#top">Business Solutions</a><a href="Home.dc.html">Agency Partnerships</a><a href="LocWork.dc.html">Work</a><a href="Home.dc.html">About</a><a href="LocInsights.dc.html">Insights</a></nav>
+        <div class="fcol"><h4 class="fh">Contact</h4><a href="LocContact.dc.html">Start an inquiry</a><a href="mailto:[EMAIL]">[EMAIL]</a><a href="#footer">[LinkedIn]</a><a href="#footer">[GitHub / Upwork]</a></div>
+      </div>
+      <div style="border-top: 1px solid rgba(247,244,236,.14); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between" class="mono">
+        <span style="color: rgba(247,244,236,.62); font-size: 12px">© 2026 RivoraTech</span>
+        <span style="display: flex; gap: 20px; font-size: 12px"><a href="#footer" style="color: rgba(247,244,236,.62)">Privacy</a><a href="#footer" style="color: rgba(247,244,236,.62)">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sol: 0, navOpen: false, menuOpen: false, errors: {}, sent: false, sentName: '' };
+    this.solData = [
+      { name: 'Launch', who: 'Businesses that need a professional online presence for the first time.', outcome: 'A professional website that helps customers understand what you do and how to reach you.', items: ['Business website with essential pages', 'Contact and lead forms', 'Responsive layouts for every screen', 'Search-ready setup and analytics'], cta: 'Plan my new website', key: 'isLaunch' },
+      { name: 'Redesign', who: 'Businesses whose current website no longer reflects who they are.', outcome: 'A clearer message, a better experience for visitors and a site that’s easier to manage.', items: ['UX and UI refresh', 'Responsive improvements', 'Clearer content structure', 'Performance improvements', 'Search visibility protected during the move'], cta: 'Discuss a redesign', key: 'isRedesign' },
+      { name: 'Expand', who: 'Businesses ready to add new capabilities to their website.', outcome: 'A website that does more of the work: selling, booking and connecting your tools.', items: ['E-commerce and online payments', 'Booking and scheduling', 'A mobile app for your customers or team', 'Integrations with your existing tools', 'Custom functionality', 'Automation of repetitive tasks'], cta: 'Explore what’s possible', key: 'isExpand' }
+    ];
+    this.cleanups = [];
+    this.setCanvas = (el) => { this.canvas = el; };
+    this.setRoot = (el) => { this.rootEl = el; };
+  }
+
+  componentDidMount() {
+    this.startScene();
+  }
+
+  componentWillUnmount() {
+    this.cleanups.forEach((fn) => fn());
+  }
+
+  textSrc(word) {
+    return (g, W, H) => {
+      const fs = Math.min(H * 0.92, W / (Math.max(word.length, 1.6) * 0.6));
+      g.font = '600 ' + fs + 'px "Space Grotesk", sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(word, W / 2, H / 2 + fs * 0.03);
+    };
+  }
+
+  shapeSrcs() {
+    const geo = (W, H) => ({ cx: W / 2, cy: H / 2, r: Math.min(W, H) * 0.4 });
+    const circle = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+    const ring = (g, x, y, r, t) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.lineWidth = t; g.stroke(); };
+    const rr = (g, x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); };
+    const cut = (g, fn) => { g.globalCompositeOperation = 'destination-out'; fn(); g.globalCompositeOperation = 'source-over'; };
+    const monitor = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const w = r * 2.3, h = r * 1.45, x = cx - w / 2, y = cy - r * 0.95;
+      rr(g, x, y, w, h, r * 0.1);
+      cut(g, () => rr(g, x + r * 0.12, y + r * 0.12, w - r * 0.24, h - r * 0.24, r * 0.04));
+      rr(g, x + r * 0.32, y + r * 0.34, w * 0.5, r * 0.14, r * 0.05);
+      rr(g, x + r * 0.32, y + r * 0.6, w * 0.34, r * 0.1, r * 0.04);
+      rr(g, x + r * 0.32, y + r * 0.86, r * 0.5, r * 0.2, r * 0.08);
+      rr(g, cx - r * 0.12, y + h, r * 0.24, r * 0.3, 0);
+      rr(g, cx - r * 0.5, y + h + r * 0.3, r, r * 0.12, r * 0.06);
+    };
+    const bag = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const w = r * 1.8, h = r * 1.5, x = cx - w / 2, y = cy - r * 0.45;
+      rr(g, x, y, w, h, r * 0.16);
+      g.strokeStyle = '#000';
+      g.beginPath(); g.arc(cx, y, r * 0.5, Math.PI, 0); g.lineWidth = r * 0.16; g.stroke();
+      cut(g, () => { circle(g, cx - r * 0.5, y + r * 0.35, r * 0.1); circle(g, cx + r * 0.5, y + r * 0.35, r * 0.1); });
+    };
+    const nodes = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const pts = [[0, 0], [-0.95, -0.55], [0.95, -0.55], [-0.95, 0.6], [0.95, 0.6], [0, -1.05], [0, 1.05]];
+      g.strokeStyle = '#000'; g.lineWidth = r * 0.07;
+      const links = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 5], [3, 6], [4, 6], [1, 3], [2, 4]];
+      links.forEach((l) => { g.beginPath(); g.moveTo(cx + pts[l[0]][0] * r, cy + pts[l[0]][1] * r); g.lineTo(cx + pts[l[1]][0] * r, cy + pts[l[1]][1] * r); g.stroke(); });
+      pts.forEach((p, i) => circle(g, cx + p[0] * r, cy + p[1] * r, r * (i === 0 ? 0.26 : 0.16)));
+    };
+    const braces = (g, W, H) => {
+      const fs = Math.min(H * 0.9, W * 0.5);
+      g.font = '600 ' + fs + 'px "Space Grotesk", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('{ }', W / 2, H / 2);
+    };
+    const magnifier = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      g.strokeStyle = '#000';
+      ring(g, cx - r * 0.2, cy - r * 0.2, r * 0.62, r * 0.2);
+      g.beginPath(); g.moveTo(cx + r * 0.25, cy + r * 0.25); g.lineTo(cx + r * 0.85, cy + r * 0.85); g.lineWidth = r * 0.26; g.lineCap = 'round'; g.stroke();
+    };
+    const layers = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const dia = (dy) => { g.beginPath(); g.moveTo(cx, cy + dy - r * 0.55); g.lineTo(cx + r * 1.05, cy + dy); g.lineTo(cx, cy + dy + r * 0.55); g.lineTo(cx - r * 1.05, cy + dy); g.closePath(); g.fill(); };
+      dia(r * 0.55); cut(g, () => dia(r * 0.25));
+      dia(r * 0.25); cut(g, () => dia(-r * 0.05));
+      dia(-r * 0.35);
+    };
+    const venn = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      g.strokeStyle = '#000';
+      ring(g, cx - r * 0.55, cy, r * 0.8, r * 0.14);
+      ring(g, cx + r * 0.55, cy, r * 0.8, r * 0.14);
+    };
+    const grid = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const s = r * 0.8, gp = r * 0.18;
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
+        const x = cx - (s * 3 + gp * 2) / 2 + i * (s + gp), y = cy - (s * 2 + gp) / 2 + j * (s + gp);
+        rr(g, x, y, s, s * 0.9, s * 0.12);
+        cut(g, () => rr(g, x + s * 0.1, y + s * 0.1, s * 0.8, s * 0.7, s * 0.06));
+      }
+    };
+    const frame = (g, x, y, w, h, lw) => {
+      g.lineWidth = lw; g.strokeStyle = '#000';
+      g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, lw * 3); else g.rect(x, y, w, h); g.stroke();
+      g.beginPath(); g.moveTo(x, y + h * 0.1); g.lineTo(x + w, y + h * 0.1); g.stroke();
+      for (let i = 0; i < 3; i++) circle(g, x + lw * 5 + i * lw * 4.5, y + h * 0.05, lw * 1.3);
+    };
+    const bar = (g, x, y, w, h) => rr(g, x, y, w, h, h / 2);
+    const outline = (g, x, y, w, h, lw, rad) => { g.lineWidth = lw; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, rad); else g.rect(x, y, w, h); g.stroke(); };
+    const phoneAt = (g, W, H, lw, body) => {
+      const pw = W * 0.21, ph = H * 0.66, px = W * 0.75, py = H * 0.3;
+      cut(g, () => rr(g, px - lw * 4, py - lw * 4, pw + lw * 8, ph + lw * 8, lw * 6));
+      outline(g, px, py, pw, ph, lw, lw * 5);
+      bar(g, px + pw * 0.38, py + lw * 3, pw * 0.24, lw * 1.2);
+      body(px + pw * 0.12, py + ph * 0.1, pw * 0.76, ph * 0.84);
+    };
+    const site = (g, W, H) => {
+      const lw = Math.max(2.5, Math.min(W, H) * 0.008);
+      const x = W * 0.03, y = H * 0.05, w = W * 0.8, h = H * 0.82;
+      frame(g, x, y, w, h, lw);
+      const cx = x + w * 0.06, cw = w * 0.88, top = y + h * 0.16;
+      bar(g, cx, top, cw * 0.14, lw * 2.4);
+      for (let i = 0; i < 3; i++) bar(g, cx + cw * (0.55 + i * 0.12), top + lw * 0.4, cw * 0.08, lw * 1.4);
+      bar(g, cx, top + h * 0.12, cw * 0.42, h * 0.06);
+      bar(g, cx, top + h * 0.21, cw * 0.32, h * 0.06);
+      bar(g, cx, top + h * 0.32, cw * 0.38, lw * 1.4);
+      bar(g, cx, top + h * 0.36, cw * 0.3, lw * 1.4);
+      bar(g, cx, top + h * 0.43, cw * 0.16, h * 0.06);
+      rr(g, cx + cw * 0.52, top + h * 0.1, cw * 0.46, h * 0.4, lw * 3);
+      cut(g, () => circle(g, cx + cw * 0.66, top + h * 0.22, h * 0.06));
+      for (let i = 0; i < 3; i++) outline(g, cx + i * cw * 0.345, top + h * 0.57, cw * 0.31, h * 0.2, lw, lw * 3);
+      phoneAt(g, W, H, lw, (bx, by, bw, bh) => {
+        bar(g, bx, by, bw * 0.5, lw * 1.6);
+        rr(g, bx, by + bh * 0.1, bw, bh * 0.34, lw * 2);
+        bar(g, bx, by + bh * 0.5, bw * 0.9, lw * 1.8);
+        bar(g, bx, by + bh * 0.58, bw * 0.7, lw * 1.2);
+        bar(g, bx, by + bh * 0.86, bw, bh * 0.09);
+      });
+    };
+    const store = (g, W, H) => {
+      const lw = Math.max(2.5, Math.min(W, H) * 0.008);
+      const x = W * 0.03, y = H * 0.05, w = W * 0.8, h = H * 0.82;
+      frame(g, x, y, w, h, lw);
+      const cx = x + w * 0.06, cw = w * 0.88, top = y + h * 0.16;
+      bar(g, cx, top, cw * 0.14, lw * 2.4);
+      g.lineWidth = lw; g.beginPath(); g.arc(cx + cw * 0.96, top + lw, lw * 3.2, 0, Math.PI * 2); g.stroke();
+      bar(g, cx, top + h * 0.1, cw * 0.3, h * 0.05);
+      for (let i = 0; i < 3; i++) {
+        const px = cx + i * cw * 0.345, py = top + h * 0.2, pw = cw * 0.31, ph = h * 0.56;
+        outline(g, px, py, pw, ph, lw, lw * 3);
+        rr(g, px + lw * 3, py + lw * 3, pw - lw * 6, ph * 0.5, lw * 2);
+        bar(g, px + lw * 3, py + ph * 0.62, pw * 0.6, lw * 1.6);
+        bar(g, px + lw * 3, py + ph * 0.72, pw * 0.3, lw * 2.2);
+        bar(g, px + lw * 3, py + ph * 0.84, pw - lw * 6, ph * 0.1);
+      }
+      phoneAt(g, W, H, lw, (bx, by, bw, bh) => {
+        bar(g, bx, by, bw * 0.6, lw * 1.6);
+        for (let i = 0; i < 3; i++) { rr(g, bx, by + bh * (0.12 + i * 0.17), bw * 0.28, bh * 0.12, lw); bar(g, bx + bw * 0.36, by + bh * (0.15 + i * 0.17), bw * 0.6, lw * 1.3); }
+        bar(g, bx, by + bh * 0.68, bw, lw * 1.2);
+        bar(g, bx, by + bh * 0.86, bw, bh * 0.09);
+      });
+    };
+    const dash = (g, W, H) => {
+      const lw = Math.max(2.5, Math.min(W, H) * 0.008);
+      const x = W * 0.03, y = H * 0.05, w = W * 0.8, h = H * 0.82;
+      frame(g, x, y, w, h, lw);
+      const top = y + h * 0.14;
+      rr(g, x + lw * 3, top, w * 0.16, h * 0.82, lw * 2);
+      cut(g, () => { for (let i = 0; i < 5; i++) bar(g, x + w * 0.035, top + h * (0.08 + i * 0.1), w * 0.1, lw * 1.4); });
+      const cx = x + w * 0.22, cw = w * 0.74;
+      for (let i = 0; i < 3; i++) {
+        const kx = cx + i * cw * 0.34;
+        outline(g, kx, top, cw * 0.3, h * 0.18, lw, lw * 3);
+        bar(g, kx + lw * 3, top + h * 0.05, cw * 0.12, lw * 1.2);
+        bar(g, kx + lw * 3, top + h * 0.1, cw * 0.18, h * 0.045);
+      }
+      outline(g, cx, top + h * 0.24, cw * 0.98, h * 0.54, lw, lw * 3);
+      const pts = [0.85, 0.7, 0.75, 0.55, 0.5, 0.32, 0.38, 0.18];
+      g.lineWidth = lw * 1.4; g.lineJoin = 'round'; g.beginPath();
+      pts.forEach((v, i) => { const px = cx + cw * 0.05 + i * cw * 0.125, py = top + h * 0.26 + v * h * 0.46; if (i) g.lineTo(px, py); else g.moveTo(px, py); });
+      g.stroke();
+      pts.forEach((v, i) => circle(g, cx + cw * 0.05 + i * cw * 0.125, top + h * 0.26 + v * h * 0.46, lw * 1.8));
+      phoneAt(g, W, H, lw, (bx, by, bw, bh) => {
+        bar(g, bx, by, bw * 0.5, lw * 1.6);
+        for (let i = 0; i < 4; i++) { outline(g, bx, by + bh * (0.12 + i * 0.18), bw, bh * 0.14, lw * 0.8, lw * 2); bar(g, bx + lw * 2.5, by + bh * (0.17 + i * 0.18), bw * 0.5, lw * 1.2); }
+      });
+    };
+    return { monitor, bag, nodes, braces, magnifier, layers, venn, grid, site, store, dash };
+  }
+
+  startScene() {
+    const c = this.canvas, root = this.rootEl;
+    if (!c || !root || !c.getContext) return;
+    const ctx = c.getContext('2d');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = (w) => this.textSrc(w);
+    const S = this.shapeSrcs();
+    const MAXN = 6000;
+
+    const cfg = {}; // particle animation is used on the homepage only
+    Object.keys(cfg).forEach((k) => { const o = cfg[k]; o.wi = 0; o.last = 0; o.morph = -1e9; o.lastSi = -1; });
+
+    // violet -> blue -> white, additive on black
+    const SHADES = [[11, 70, 80], [21, 117, 117], [11, 70, 80], [11, 70, 80], [21, 117, 117], [11, 70, 80]];
+    const ALPHA = [1, 0.7];
+    const INK = [[247, 244, 236], [226, 239, 239], [247, 244, 236], [255, 255, 255], [247, 244, 236], [226, 239, 239]];
+    const INK_A = [1, 0.7];
+    let lightEls = [];
+
+    const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    const sample = (src, w, h) => {
+      const o = document.createElement('canvas');
+      o.width = w; o.height = h;
+      const g = o.getContext('2d');
+      g.fillStyle = '#000'; g.strokeStyle = '#000';
+      src(g, w, h);
+      const d = g.getImageData(0, 0, w, h).data;
+      const step = Math.max(2, Math.round(Math.sqrt(w * h) / 210));
+      const pts = [];
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          if (d[(y * w + x) * 4 + 3] > 128) pts.push([x + (Math.random() - 0.5) * step, y + (Math.random() - 0.5) * step, -1]);
+        }
+      }
+      shuffle(pts);
+      if (pts.length > MAXN) pts.length = MAXN;
+      return pts.length ? pts : [[w / 2, h / 2, -1]];
+    };
+
+    let slots = [], cache = {}, parts = [], vw = 0, vh = 0, raf = 0, dominant = null, lastHolder = -1;
+    const mouse = { x: -9999, y: -9999, nx: 0, ny: 0 };
+
+    const prep = () => {
+      vw = window.innerWidth; vh = window.innerHeight;
+      const dpr = vh > 1400 ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      slots = [];
+      lightEls = Array.prototype.slice.call(root.querySelectorAll('[data-dark]'));
+      Array.prototype.forEach.call(root.querySelectorAll('[data-pslot]'), (el) => {
+        const id = el.getAttribute('data-pslot'), k = cfg[id];
+        const w = Math.round(el.clientWidth), h = Math.round(el.clientHeight);
+        if (!k || !w || !h) return;
+        if (!k.dyn) {
+          const cur = cache[id];
+          if (!cur || cur.w !== w || cur.h !== h) cache[id] = { w, h, pts: k.sources.map((s) => sample(s, w, h)) };
+        }
+        slots.push({ id, el, k });
+      });
+      while (parts.length < MAXN) {
+        const r = Math.random();
+        parts.push({
+          x: vw * 0.6 + gauss() * 260, y: vh + 160 + Math.abs(gauss()) * 260, px: 0, py: 0, vx: 0, vy: 0,
+          tone: r < 0.12 ? 1 : r < 0.27 ? 2 : r < 0.62 ? 3 : r < 0.84 ? 4 : 5, al: Math.random() < 0.55 ? 0 : 1,
+          seed: Math.random() * 6.283, gx: gauss(), gy: gauss()
+        });
+      }
+      parts.forEach((p) => { p.px = p.x; p.py = p.y; });
+    };
+
+    const targetsFor = (slot, r, time, isDom) => {
+      const k = slot.k;
+      if (k.dyn) return { pts: k.dyn(r.width, r.height, time), ox: r.left, oy: r.top, flow: 0 };
+      const cc = cache[slot.id];
+      let si;
+      if (k.sync) si = k.sync() % k.sources.length;
+      else {
+        if (isDom && !reduce && time - k.last > k.interval) {
+          k.wi = (k.wi + 1) % k.sources.length; k.last = time;
+          if (k.onMorph) k.onMorph(k.wi);
+        }
+        si = k.wi;
+      }
+      if (si !== k.lastSi) { if (k.lastSi !== -1) k.morph = time; k.lastSi = si; }
+      const m = Math.min(1, Math.max(0, (time - k.morph) / 1100));
+      return { pts: cc.pts[si], ox: r.left, oy: r.top, flow: m < 1 ? Math.sin(Math.PI * m) : 0 };
+    };
+
+    const buckets = [];
+    for (let b = 0; b < 24; b++) buckets.push([]);
+
+    const frame = (time) => {
+      raf = requestAnimationFrame(frame);
+      if (!slots.length) return;
+      const rects = slots.map((s) => s.el.getBoundingClientRect());
+      const lights = [];
+      for (const el of lightEls) { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) lights.push(r); }
+      const f = vh * 0.5;
+      const cs = rects.map((r) => (r.top + r.bottom) / 2);
+      const last = slots.length - 1;
+      let ia = 0, ib = 0, s = 0, far = false;
+      if (f >= cs[last]) { ia = ib = last; }
+      else if (f > cs[0]) {
+        for (let i = 0; i < last; i++) {
+          if (cs[i] <= f && f <= cs[i + 1]) {
+            ia = i; ib = i + 1;
+            const gap = cs[i + 1] - cs[i];
+            const t = (f - cs[i]) / Math.max(1, gap);
+            far = gap > vh * 1.25;
+            if (far) s = t < 0.5 ? 0 : 1;
+            else { const u = Math.min(1, Math.max(0, (t - 0.22) / 0.56)); s = u * u * (3 - 2 * u); }
+            break;
+          }
+        }
+      }
+      let jump = false;
+      const holder = s < 0.5 ? ia : ib;
+      if (holder !== lastHolder) {
+        const hr = rects[holder];
+        jump = lastHolder !== -1 && (hr.bottom < -60 || hr.top > vh + 60);
+        lastHolder = holder;
+      }
+      const domIdx = s < 0.5 ? ia : ib;
+      if (dominant !== domIdx) { slots[domIdx].k.last = time; dominant = domIdx; }
+      const A = targetsFor(slots[ia], rects[ia], time, domIdx === ia);
+      const B = ib === ia ? A : targetsFor(slots[ib], rects[ib], time, domIdx === ib);
+      const travel = far ? 0 : Math.sin(Math.PI * s);
+      const amp = reduce ? 0 : Math.max(travel, (A.flow * (1 - s) + B.flow * s) * 0.45);
+      const lenA = A.pts.length, lenB = B.pts.length;
+      const R = 100, R2 = R * R;
+      for (const bk of buckets) bk.length = 0;
+
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        const a = A.pts[i % lenA], b = B.pts[i % lenB];
+        let tx = (A.ox + a[0]) * (1 - s) + (B.ox + b[0]) * s;
+        let ty = (A.oy + a[1]) * (1 - s) + (B.oy + b[1]) * s;
+        if (amp > 0.002) {
+          tx += (Math.sin(ty * 0.006 + time * 0.0009 + p.seed) * 180 + p.gx * 80) * amp;
+          ty += (Math.cos(tx * 0.005 + time * 0.0007 + p.seed) * 130 + p.gy * 70) * amp;
+        }
+        p.px = p.x; p.py = p.y;
+        if (reduce || jump) { p.x = tx; p.y = ty; p.vx = 0; p.vy = 0; p.px = tx; p.py = ty; }
+        else {
+          p.vx += (tx - p.x) * 0.075;
+          p.vy += (ty - p.y) * 0.075;
+          const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < R2 && d2 > 0.01) { const dd = Math.sqrt(d2), fo = (1 - dd / R) * 6; p.vx += (dx / dd) * fo; p.vy += (dy / dd) * fo; }
+          p.vx *= 0.76; p.vy *= 0.76;
+          p.x += p.vx + Math.sin(time * 0.0021 + p.seed) * 0.2;
+          p.y += p.vy + Math.cos(time * 0.0017 + p.seed) * 0.2;
+        }
+        if (p.x < -40 || p.y < -40 || p.x > vw + 40 || p.y > vh + 40) continue;
+        const tsrc = s < 0.5 ? a[2] : b[2];
+        const tone = tsrc >= 0 ? tsrc : p.tone;
+        let x0 = p.px, y0 = p.py;
+        const sx = p.x - x0, sy = p.y - y0, sl = sx * sx + sy * sy;
+        if (sl > 1600) { const k = 40 / Math.sqrt(sl); x0 = p.x - sx * k; y0 = p.y - sy * k; }
+        let lt = 0;
+        for (let q = 0; q < lights.length; q++) { const r = lights[q]; if (p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom) { lt = 12; break; } }
+        buckets[lt + tone * 2 + p.al].push(x0, y0, p.x + 0.01, p.y);
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, vw, vh);
+      ctx.lineWidth = 1.6;
+      for (let b = 12; b < 24; b++) {
+        const seg = buckets[b];
+        if (!seg.length) continue;
+        const cc = INK[((b - 12) / 2) | 0];
+        ctx.strokeStyle = 'rgba(' + cc[0] + ',' + cc[1] + ',' + cc[2] + ',' + INK_A[b % 2] + ')';
+        ctx.beginPath();
+        for (let j = 0; j < seg.length; j += 4) { ctx.moveTo(seg[j], seg[j + 1]); ctx.lineTo(seg[j + 2], seg[j + 3]); }
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      for (let b = 0; b < 12; b++) {
+        const seg = buckets[b];
+        if (!seg.length) continue;
+        const cc = SHADES[(b / 2) | 0];
+        ctx.strokeStyle = 'rgba(' + cc[0] + ',' + cc[1] + ',' + cc[2] + ',' + ALPHA[b % 2] + ')';
+        ctx.beginPath();
+        for (let j = 0; j < seg.length; j += 4) { ctx.moveTo(seg[j], seg[j + 1]); ctx.lineTo(seg[j + 2], seg[j + 3]); }
+        ctx.stroke();
+      }
+    };
+
+    const onMove = (e) => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      mouse.nx = vw ? (e.clientX / vw - 0.5) * 2 : 0;
+      mouse.ny = vh ? (e.clientY / vh - 0.5) * 2 : 0;
+    };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; mouse.nx = 0; mouse.ny = 0; };
+    let rt;
+    const onResize = () => { clearTimeout(rt); rt = setTimeout(prep, 150); };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+    window.addEventListener('resize', onResize);
+    let ro = null;
+    if ('ResizeObserver' in window) { ro = new ResizeObserver(onResize); ro.observe(root); }
+
+    const go = () => { prep(); raf = requestAnimationFrame(frame); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+
+    this.cleanups.push(() => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('resize', onResize);
+      if (ro) ro.disconnect();
+    });
+  }
+
+  submit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = e && e.target ? e.target : null;
+    if (!f || !f.elements) return;
+    const v = (n) => (f.elements[n] && f.elements[n].value ? String(f.elements[n].value).trim() : '');
+    const needEl = f.querySelector('input[name="need"]:checked');
+    const errors = {};
+    if (!v('name')) errors.name = true;
+    if (!v('business')) errors.business = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) errors.email = true;
+    if (!needEl) errors.need = true;
+    if (Object.keys(errors).length) {
+      this.setState({ errors });
+      const first = f.querySelector(errors.name ? '[name="name"]' : errors.business ? '[name="business"]' : errors.email ? '[name="email"]' : 'input[name="need"]');
+      if (first && first.focus) first.focus();
+      return;
+    }
+    this.setState({ errors: {}, sent: true, sentName: v('name').split(' ')[0] });
+  }
+
+  renderVals() {
+    const st = this.state;
+    const er = st.errors || {};
+    const cls = (k) => (er[k] ? 'in err' : 'in');
+    return {
+      setCanvas: this.setCanvas,
+      setRoot: this.setRoot,
+      navOpen: st.navOpen,
+      navOpenStr: st.navOpen ? 'true' : 'false',
+      menuOpen: st.menuOpen,
+      menuOpenStr: st.menuOpen ? 'true' : 'false',
+      toggleNav: () => this.setState({ navOpen: !st.navOpen }),
+      toggleMenu: () => this.setState({ menuOpen: !st.menuOpen }),
+      sols: this.solData.map((s, i) => ({
+        n: '0' + (i + 1), name: s.name, who: s.who, outcome: s.outcome, items: s.items, cta: s.cta,
+        on: i === st.sol, off: i !== st.sol,
+        cls: i === st.sol ? 'sol' : 'sol sol-off',
+        isLaunch: s.key === 'isLaunch', isRedesign: s.key === 'isRedesign', isExpand: s.key === 'isExpand',
+        pick: () => this.setState({ sol: i })
+      })),
+      submit: (e) => this.submit(e),
+      reset: () => this.setState({ sent: false, errors: {} }),
+      sent: st.sent, notSent: !st.sent, sentName: st.sentName || 'there',
+      errName: cls('name'), errBiz: cls('business'), errEmail: cls('email'),
+      invName: er.name ? 'true' : 'false', invBiz: er.business ? 'true' : 'false', invEmail: er.email ? 'true' : 'false',
+      eName: !!er.name, eBiz: !!er.business, eEmail: !!er.email, eNeed: !!er.need
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global navigation · Touch menu · RivoraTech</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.tm{background:#F7F4EC;color:#0B4650;font-family:Inter,system-ui,sans-serif;padding:24px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.k{color:#0B4650}
+.tm-h h1{margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.tm-h p{margin:8px 0 0;font-size:14px;color:#3A4A4E;line-height:1.55}
+.rc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border:1px dashed #C8D3D1;border-radius:14px;background:repeating-linear-gradient(135deg,#E2EFEF 0 12px,#E2EFEF 12px 24px)}
+.rc-k{width:100%;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#3A4A4E}
+.ch{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #C8D3D1;background:#E2EFEF;color:#3A4A4E;font-family:inherit;font-size:13px;cursor:pointer}
+.ch.on{border-color:#0B4650;background:rgba(255,194,61,.14);color:#0B4650}
+.ch:focus-visible{outline:2px solid #157575;outline-offset:2px}
+.scr{position:relative;height:844px;border-radius:34px;overflow:hidden;border:1px solid #C8D3D1;background:radial-gradient(circle at 20% 20%,rgba(255,194,61,.18),transparent 55%),#F7F4EC}
+.ph .cta{display:none}
+@media (min-width:420px){.ph .cta{display:inline-flex}}
+.ph{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:64px;padding:0 16px;background:rgba(247,244,236,.84);backdrop-filter:blur(14px);border-bottom:1px solid #E2DED5}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#0B4650;text-decoration:none;display:inline-flex;align-items:center;gap:9px;margin-right:auto;border-radius:8px;min-height:44px}
+.logo-mark{width:24px;height:24px;border-radius:7px;background:#FFFFFF;border:1px solid #C8D3D1;display:inline-flex;align-items:center;justify-content:center}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#0B4650;color:#F7F4EC;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s ease}
+.cta:active{transform:scale(.97)}
+.mbtn{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid #C8D3D1;background:transparent;color:#0B4650;font-family:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.mbtn i{display:flex;flex-direction:column;gap:4px}.mbtn i b{display:block;width:16px;height:2px;border-radius:2px;background:#0B4650}
+.pg{position:absolute;left:0;right:0;top:64px;padding:40px 20px;display:flex;flex-direction:column;gap:16px}
+.pg h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1;font-weight:600;letter-spacing:-.04em}
+.pg p{margin:0;font-size:16px;color:#3A4A4E;line-height:1.55}
+.pg .cb{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3A4A4E}
+.ov{position:absolute;inset:0;z-index:10;background:#F7F4EC;display:flex;flex-direction:column;animation:ovIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ovIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.ov-top{display:flex;align-items:center;gap:10px;height:64px;padding:0 16px;border-bottom:1px solid #E2DED5;flex:0 0 auto}
+.xbtn{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #C8D3D1;background:#FFFFFF;color:#0B4650;font-family:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.xbtn span{font-size:18px;line-height:1}
+.ov-sc{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 16px 24px}
+.ov-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ov-l>li{border-bottom:1px solid #E2DED5;animation:liIn .36s cubic-bezier(.2,.8,.2,1) both}
+.ov-l>li:nth-child(2){animation-delay:.03s}.ov-l>li:nth-child(3){animation-delay:.06s}.ov-l>li:nth-child(4){animation-delay:.09s}.ov-l>li:nth-child(5){animation-delay:.12s}.ov-l>li:nth-child(6){animation-delay:.15s}
+@keyframes liIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top-i{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:0 4px;background:transparent;border:0;color:#0B4650;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none;cursor:pointer;text-align:left;border-radius:10px}
+.top-i .pm{width:32px;height:32px;border-radius:50%;border:1px solid #C8D3D1;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:18px;font-weight:400;transition:transform .28s ease,background .2s ease}
+.top-i[aria-expanded="true"] .pm{transform:rotate(45deg);background:#0B4650;border-color:#0B4650;color:#F7F4EC}
+.top-i.cur{color:#157575}
+.top-i.cur::after{content:"Current";font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#2A7530;border:1px solid rgba(42,117,48,.4);border-radius:99px;padding:2px 8px}
+.top-i:focus-visible,.si:focus-visible,.sl:focus-visible,.cta:focus-visible,.xbtn:focus-visible,.mbtn:focus-visible,.logo:focus-visible,.all:focus-visible{outline:2px solid #157575;outline-offset:2px}
+.acc{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.acc.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1)}
+.acc>div{overflow:hidden}
+.acc-in{padding:2px 0 16px;display:flex;flex-direction:column;gap:14px}
+.grp{display:flex;flex-direction:column;gap:2px}
+.grp-h{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#157575;padding:6px 4px}
+.sg{display:grid;grid-template-columns:1fr;gap:2px}
+.si{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;align-items:center;padding:10px 8px;min-height:56px;border-radius:12px;color:#0B4650;text-decoration:none}
+.si:active{background:#FFFFFF}
+.si-ic{grid-row:1/span 2;width:36px;height:36px;border-radius:10px;background:#FFFFFF;border:1px solid #C8D3D1;color:#157575;display:flex;align-items:center;justify-content:center}
+.si b{font-size:15px;font-weight:600}
+.si small{font-size:12.5px;color:#3A4A4E;line-height:1.4}
+.all{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:#157575;font-weight:600;font-size:15px;text-decoration:none;border-radius:8px}
+.sp{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#E2EFEF;border:1px solid #E2DED5}
+.sp+.sp{margin-top:8px}
+.sp-e{display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#157575}
+.sp-e i{width:7px;height:7px;border-radius:50%;background:#0B4650}
+.sp.ag .sp-e{color:#157575}.sp.ag .sp-e i{background:#FFC23D}
+.sl{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 4px;color:#0B4650;text-decoration:none;font-size:15px;border-top:1px solid #E2DED5;border-radius:6px}
+.sl:first-of-type{border-top:0}
+.sl .arr{color:#0B4650}
+.sp.ag .sl .arr{color:#FFC23D}
+.sl.main{font-weight:600}
+.ov-b{flex:0 0 auto;padding:14px 16px 22px;border-top:1px solid #E2DED5;background:#E2EFEF;display:flex;flex-direction:column;gap:8px}
+.ov-b .cta{min-height:52px;font-size:16px;width:100%}
+.ov-b span{font-size:12px;color:#5F6E70;text-align:center}
+.spec{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #E2DED5;border-radius:18px}
+.spec b{font-size:14px}
+.spec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;color:#3A4A4E}
+.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:700px){
+.tm{padding:32px 28px 48px;gap:20px}
+.tm-h h1{font-size:40px}
+.scr{height:1112px;border-radius:30px}
+.ph,.ov-top{height:76px;padding:0 28px}
+.pg{top:76px;padding:60px 40px}
+.pg h2{font-size:64px}
+.ov-sc{padding:16px 28px 28px}
+.top-i{font-size:30px;min-height:72px}
+.sg{grid-template-columns:1fr 1fr;gap:4px 16px}
+.acc-in{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.acc-in .all{grid-column:1/-1}
+.sol-in{grid-template-columns:1fr 1fr}
+.sol-in .sp+.sp{margin-top:0}
+.ov-b{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 28px 26px}
+.ov-b .cta{width:auto;padding:0 30px}
+.ctl-tab{display:inline-flex}
+}
+
+/* Cogent-style colour use: orange only as a small accent, navy bands with cream type, monochrome particles */
+.label::before{background:#FFC23D!important}
+.glow{display:none!important}
+.btn-violet{background:transparent!important;color:#0B4650!important;border:1px solid #0B4650!important;box-shadow:none!important}
+.btn-violet:hover{background:#0B4650!important;color:#F7F4EC!important}
+.navy{background:#0B4650!important;color:#F7F4EC;border-color:transparent!important}
+.navy .btn-violet{color:#F7F4EC!important;border-color:#F7F4EC!important}
+.navy .btn-violet:hover{background:#F7F4EC!important;color:#0B4650!important}
+.navy .label::before{background:#FFC23D!important}
+.navy .tm{background:#0B4650;color:#F7F4EC}
+.navy .k{color:#F7F4EC}
+.navy .tm-h p{color:rgba(247,244,236,.66)}
+.navy .rc{border:1px dashed rgba(247,244,236,.22);background:repeating-linear-gradient(135deg,rgba(247,244,236,.05) 0 12px,rgba(247,244,236,.05) 12px 24px)}
+.navy .rc-k{color:rgba(247,244,236,.66)}
+.navy .ch{border:1px solid rgba(247,244,236,.22);background:rgba(247,244,236,.05);color:rgba(247,244,236,.66)}
+.navy .ch.on{border-color:#F7F4EC;background:rgba(255,194,61,.14);color:#F7F4EC}
+.navy .ch:focus-visible{outline:2px solid rgba(247,244,236,.62)}
+.navy .scr{border:1px solid rgba(247,244,236,.22);background:radial-gradient(circle at 20% 20%,rgba(255,194,61,.18),transparent 55%),#0B4650}
+.navy .ph{background:rgba(11,70,80,.84);border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .logo{color:#F7F4EC}
+.navy .logo-mark{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.22)}
+.navy .cta{background:#F7F4EC;color:#0B4650}
+.navy .mbtn{border:1px solid rgba(247,244,236,.22);color:#F7F4EC}
+.navy .mbtn i b{background:#F7F4EC}
+.navy .pg p{color:rgba(247,244,236,.85)}
+.navy .pg .cb{color:rgba(247,244,236,.66)}
+.navy .ov{background:#0B4650}
+.navy .ov-top{border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .xbtn{border:1px solid rgba(247,244,236,.22);background:rgba(247,244,236,.06);color:#F7F4EC}
+.navy .ov-l>li{border-bottom:1px solid rgba(247,244,236,.14)}
+.navy .top-i{color:#F7F4EC}
+.navy .top-i .pm{border:1px solid rgba(247,244,236,.22)}
+.navy .top-i[aria-expanded="true"] .pm{background:#F7F4EC;border-color:#F7F4EC;color:#0B4650}
+.navy .top-i.cur{color:rgba(247,244,236,.62)}
+.navy .top-i:focus-visible,.navy .si:focus-visible,.navy .sl:focus-visible,.navy .cta:focus-visible,.navy .xbtn:focus-visible,.navy .mbtn:focus-visible,.navy .logo:focus-visible,.navy .all:focus-visible{outline:2px solid rgba(247,244,236,.62)}
+.navy .grp-h{color:rgba(247,244,236,.62)}
+.navy .si{color:#F7F4EC}
+.navy .si:active{background:rgba(247,244,236,.06)}
+.navy .si-ic{background:rgba(247,244,236,.06);border:1px solid rgba(247,244,236,.22);color:rgba(247,244,236,.62)}
+.navy .si small{color:rgba(247,244,236,.66)}
+.navy .all{color:rgba(247,244,236,.62)}
+.navy .sp{background:rgba(247,244,236,.05);border:1px solid rgba(247,244,236,.14)}
+.navy .sp-e{color:rgba(247,244,236,.62)}
+.navy .sp-e i{background:#F7F4EC}
+.navy .sp.ag .sp-e{color:rgba(247,244,236,.62)}
+.navy .sl{color:#F7F4EC;border-top:1px solid rgba(247,244,236,.14)}
+.navy .sl .arr{color:#F7F4EC}
+.navy .ov-b{border-top:1px solid rgba(247,244,236,.14);background:rgba(247,244,236,.05)}
+.navy .ov-b span{color:rgba(247,244,236,.62)}
+.navy .spec{border:1px solid rgba(247,244,236,.14)}
+.navy .spec ul{color:rgba(247,244,236,.85)}
+/* buttons matched to the homepage */
+.btn-pri,.btn-blue{background:#0B4650!important;color:#FFFFFF!important;border:0!important;font-weight:700}
+.btn-pri:hover,.btn-blue:hover{background:#FFC23D!important;color:#0B4650!important;box-shadow:0 10px 24px rgba(255,194,61,.35)!important}
+.btn-sec{background:transparent!important;color:#0B4650!important;border:1.5px solid #0B4650!important}
+.btn-sec:hover{background:#0B4650!important;color:#FFFFFF!important}
+.navy .btn-pri,.navy .btn-blue{background:#FFC23D!important;color:#0B4650!important}
+.navy .btn-pri:hover,.navy .btn-blue:hover{background:#FFC23D!important;color:#0B4650!important}
+.navy .btn-sec{color:#F7F4EC!important;border-color:#F7F4EC!important}
+.navy .btn-sec:hover{background:#F7F4EC!important;color:#0B4650!important}
+</style>
+</helmet>
+<div class="tm {{ rootCls }}" ref="{{ setRoot }}" onKeyDown="{{ onKey }}"><div class="tm-h"><span class="mono k">RT-G01 · Touch navigation · {{ devName }}</span><h1>Full-screen menu, no hover needed.</h1><p>Tap "Menu" to open it. Services and Solutions expand in place, the list scrolls on its own, and "Let's Talk" stays pinned at the bottom.</p></div><div class="rc" role="region" aria-label="Design review controls, not part of the live page"><span class="rc-k">Review controls · not on the live site</span><button type="button" class="ch {{ st_closed }}" aria-pressed="{{ stP_closed }}" onClick="{{ stS_closed }}">Menu closed</button><button type="button" class="ch {{ st_open }}" aria-pressed="{{ stP_open }}" onClick="{{ stS_open }}">Menu open</button><button type="button" class="ch {{ st_services }}" aria-pressed="{{ stP_services }}" onClick="{{ stS_services }}">Services expanded</button><button type="button" class="ch {{ st_solutions }}" aria-pressed="{{ stP_solutions }}" onClick="{{ stS_solutions }}">Solutions expanded</button><button type="button" class="ch {{ pg_home }}" aria-pressed="{{ pgP_home }}" onClick="{{ pgS_home }}">Home</button><button type="button" class="ch {{ pg_insights }}" aria-pressed="{{ pgP_insights }}" onClick="{{ pgS_insights }}">On Insights</button><button type="button" class="ch {{ pg_work }}" aria-pressed="{{ pgP_work }}" onClick="{{ pgS_work }}">On Work</button><button type="button" class="ch {{ rmCls }}" aria-pressed="{{ rmP }}" onClick="{{ toggleRm }}">Reduced motion</button></div><div class="scr"><header class="ph"><a href="Home.dc.html" class="logo" aria-label="RivoraTech home"><span class="logo-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B4650" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V5h8a4.5 4.5 0 0 1 0 9H8l9 6"></path></svg></span>RivoraTech</a><a href="LocContact.dc.html" class="cta">Let's Talk</a><button type="button" class="mbtn" data-menu-btn aria-expanded="{{ openStr }}" aria-controls="mnav" onClick="{{ openMenu }}"><i aria-hidden="true"><b></b><b></b><b></b></i>Menu</button></header><div class="pg" aria-hidden="{{ openStr }}"><span class="cb">{{ crumbTxt }}</span><h2>{{ pageH }}</h2><p>Example page content behind the menu.</p></div><sc-if value="{{ isOpen }}" hint-placeholder-val="{{ true }}"><div id="mnav" class="ov" role="dialog" aria-modal="true" aria-label="Site menu"><div class="ov-top"><a href="Home.dc.html" class="logo" aria-label="RivoraTech home"><span class="logo-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B4650" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V5h8a4.5 4.5 0 0 1 0 9H8l9 6"></path></svg></span>RivoraTech</a><button type="button" class="xbtn" ref="{{ setClose }}" onClick="{{ closeMenu }}" aria-label="Close menu"><span aria-hidden="true">×</span>Close</button></div><nav class="ov-sc" aria-label="Main"><ul class="ov-l"><li><button type="button" class="top-i" aria-expanded="{{ svcStr }}" aria-controls="acc-svc" onClick="{{ toggleSvc }}">Services<span class="pm" aria-hidden="true">+</span></button><div id="acc-svc" class="acc {{ svcCls }}"><div><div class="acc-in svc-in"><div class="grp" role="group" aria-label="Web &amp; Commerce"><span class="grp-h" aria-hidden="true">Web &amp; Commerce</span><div class="sg"><a href="LocWeb.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><b>Web Development</b><small>Fast, clear websites that turn visitors into inquiries.</small></a><a href="LocCommerce.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><b>E-commerce</b><small>Online stores that are easy to shop and easy to run.</small></a></div></div><div class="grp" role="group" aria-label="Software &amp; Products"><span class="grp-h" aria-hidden="true">Software &amp; Products</span><div class="sg"><a href="LocSoftware.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b>Custom Software</b><small>Portals, dashboards and internal tools that fit how you work.</small></a><a href="LocMobileApp.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><b>Mobile App Development</b><small>iOS and Android apps for your customers and your team.</small></a><a href="LocMvp.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><b>MVP Development</b><small>Turn a product idea into a working first version.</small></a></div></div><div class="grp" role="group" aria-label="Intelligence &amp; Architecture"><span class="grp-h" aria-hidden="true">Intelligence &amp; Architecture</span><div class="sg"><a href="LocAutomation.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/></svg></span><b>AI &amp; Automation</b><small>Less repetitive work, with your tools connected.</small></a><a href="LocCms.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><b>Headless CMS</b><small>Edit content once and publish it to your site and apps.</small></a></div></div><div class="grp" role="group" aria-label="Digital Growth"><span class="grp-h" aria-hidden="true">Digital Growth</span><div class="sg"><a href="LocSeo.dc.html" class="si"><span class="si-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><path d="M7 12l2-2 2 1 2-3"/></svg></span><b>SEO &amp; Digital Growth</b><small>Get found, measure what works, keep improving.</small></a></div></div><a href="Services.dc.html" class="all">Explore all eight services <span aria-hidden="true">→</span></a></div></div></div></li><li><button type="button" class="top-i" aria-expanded="{{ solStr }}" aria-controls="acc-sol" onClick="{{ toggleSol }}">Solutions<span class="pm" aria-hidden="true">+</span></button><div id="acc-sol" class="acc {{ solCls }}"><div><div class="acc-in sol-in"><div class="sp"><span class="sp-e"><i></i>For Businesses</span><a href="LocBusiness.dc.html#solutions" class="sl">Launch a website <span class="arr" aria-hidden="true">→</span></a><a href="LocBusiness.dc.html#solutions" class="sl">Redesign an existing experience <span class="arr" aria-hidden="true">→</span></a><a href="LocBusiness.dc.html#build" class="sl">Expand digital capabilities <span class="arr" aria-hidden="true">→</span></a><a href="LocBusiness.dc.html" class="sl main">Business Solutions <span class="arr" aria-hidden="true">→</span></a></div><div class="sp ag"><span class="sp-e"><i></i>For Agencies</span><a href="LocAgency.dc.html#models" class="sl">White-label development <span class="arr" aria-hidden="true">→</span></a><a href="LocAgency.dc.html#models" class="sl">Overflow development <span class="arr" aria-hidden="true">→</span></a><a href="LocAgency.dc.html#capabilities" class="sl">Specialist technical support <span class="arr" aria-hidden="true">→</span></a><a href="LocAgency.dc.html" class="sl main">Agency Partnerships <span class="arr" aria-hidden="true">→</span></a></div></div></div></div></li><li><a href="LocWork.dc.html" class="top-i {{ workCur }}" aria-current="{{ workAc }}">Work</a></li><li><a href="Home.dc.html#why" class="top-i">About</a></li><li><a href="LocInsights.dc.html" class="top-i {{ insCur }}" aria-current="{{ insAc }}">Insights</a></li><li><a href="LocContact.dc.html" class="top-i">Contact</a></li></ul></nav><div class="ov-b"><a href="LocContact.dc.html" class="cta">Let's Talk <span aria-hidden="true">→</span></a><span>Tell us what you need. We reply to every inquiry.</span></div></div></sc-if></div><div class="spec"><b>Touch and focus</b><ul><li>Opening moves focus to "Close"; Tab stays inside the menu; Escape or "Close" returns focus to "Menu".</li><li>Page behind is hidden from screen readers and cannot scroll while the menu is open.</li><li>Every row is at least 44px tall; top-level rows are 60px.</li><li>Accordions are buttons with aria-expanded; collapsed content cannot be tabbed into.</li></ul></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1420}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: true, svc: true, sol: false, pg: 'home', rm: false };
+    this.setRoot = (el) => { this.rootEl = el; };
+    this.setClose = (el) => { this.closeEl = el; };
+  }
+
+  focusClose() { setTimeout(() => { if (this.closeEl) this.closeEl.focus(); }, 0); }
+
+  focusMenuBtn() { setTimeout(() => { const b = this.rootEl && this.rootEl.querySelector('[data-menu-btn]'); if (b) b.focus(); }, 0); }
+
+  renderVals() {
+    const st = this.state;
+    const set = (k) => {
+      if (k === 'closed') this.setState({ open: false, svc: false, sol: false });
+      else this.setState({ open: true, svc: k === 'services', sol: k === 'solutions' });
+    };
+    const cur = !st.open ? 'closed' : st.svc && !st.sol ? 'services' : st.sol && !st.svc ? 'solutions' : !st.svc && !st.sol ? 'open' : '';
+    const v = {
+      setRoot: this.setRoot, setClose: this.setClose,
+      rootCls: st.rm ? 'rm' : '', rmCls: st.rm ? 'on' : '', rmP: st.rm ? 'true' : 'false', toggleRm: () => this.setState({ rm: !st.rm }),
+      devName: (typeof window !== 'undefined' && window.innerWidth >= 700) ? 'Tablet' : 'Mobile',
+      isOpen: st.open, openStr: st.open ? 'true' : 'false',
+      openMenu: () => { this.setState({ open: true }); this.focusClose(); },
+      closeMenu: () => { this.setState({ open: false }); this.focusMenuBtn(); },
+      svcStr: st.svc ? 'true' : 'false', solStr: st.sol ? 'true' : 'false',
+      svcCls: st.svc ? 'open' : '', solCls: st.sol ? 'open' : '',
+      toggleSvc: () => this.setState({ svc: !st.svc }), toggleSol: () => this.setState({ sol: !st.sol }),
+      workCur: st.pg === 'work' ? 'cur' : '', workAc: st.pg === 'work' ? 'page' : 'false',
+      insCur: st.pg === 'insights' ? 'cur' : '', insAc: st.pg === 'insights' ? 'page' : 'false',
+      crumbTxt: st.pg === 'insights' ? '← Home' : st.pg === 'work' ? '← Home' : 'RivoraTech',
+      pageH: st.pg === 'insights' ? 'Insights' : st.pg === 'work' ? 'Selected work' : 'Websites and software that grow with you.',
+      onKey: (e) => {
+        if (!this.state.open) return;
+        if (e.key === 'Escape') { e.preventDefault(); this.setState({ open: false }); this.focusMenuBtn(); return; }
+        if (e.key === 'Tab' && this.rootEl) {
+          const ov = this.rootEl.querySelector('#mnav');
+          if (!ov) return;
+          const f = Array.prototype.slice.call(ov.querySelectorAll('a,button')).filter((el) => el.offsetParent !== null && !(el.closest('.acc') && !el.closest('.acc.open')));
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+    };
+    ['closed', 'open', 'services', 'solutions'].forEach((k) => { v['st_' + k] = cur === k ? 'on' : ''; v['stP_' + k] = cur === k ? 'true' : 'false'; v['stS_' + k] = () => set(k); });
+    ['home', 'insights', 'work'].forEach((k) => { v['pg_' + k] = st.pg === k ? 'on' : ''; v['pgP_' + k] = st.pg === k ? 'true' : 'false'; v['pgS_' + k] = () => this.setState({ pg: k }); });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

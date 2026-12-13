@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agency homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#157575}a:hover{color:#0B4650}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic}
+.rv{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,0,.2,1) 1.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dot-pulse{animation:dotp 1.8s ease-in-out infinite}
+@keyframes dotp{50%{opacity:.35;transform:scale(.7)}}
+.cta{transition:transform .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,194,61,.35)}
+.cta-pulse{animation:ctap 2.4s ease-out infinite}
+@keyframes ctap{0%{box-shadow:0 0 0 0 rgba(255,194,61,.55)}70%{box-shadow:0 0 0 16px rgba(255,194,61,0)}100%{box-shadow:0 0 0 0 rgba(255,194,61,0)}}
+.ghost{transition:background .2s ease,color .2s ease}
+.ghost:hover{background:#0B4650;color:#FFFFFF}
+.marq{display:flex;gap:40px;width:max-content;animation:marq 38s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.pain-in{animation:painin .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes painin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ring{animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.rk-you{animation:rkyou 7s cubic-bezier(.6,0,.2,1) infinite}
+.rk-a{animation:rka 7s cubic-bezier(.6,0,.2,1) infinite}
+.rk-b{animation:rkb 7s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes rkyou{0%,25%{transform:translateY(136px)}42%,85%{transform:translateY(0)}100%{transform:translateY(136px)}}
+@keyframes rka{0%,25%{transform:translateY(0)}42%,85%{transform:translateY(68px)}100%{transform:translateY(0)}}
+@keyframes rkb{0%,25%{transform:translateY(68px)}42%,85%{transform:translateY(136px)}100%{transform:translateY(68px)}}
+.svc{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+.svc:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(11,70,80,.12);border-color:#1C8C8C}
+.svc .arr{display:inline-block;transition:transform .25s ease}
+.svc:hover .arr{transform:translateX(6px)}
+.bar{transform-origin:bottom;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.line-draw{transform-origin:left;animation:linex 1.6s cubic-bezier(.6,0,.2,1) .3s both}
+@keyframes linex{from{transform:scaleX(0)}}
+@supports (animation-timeline: view()){
+.reveal{animation:fadeup linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+.line-draw{animation:linex linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+.bar{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details .plus{transition:transform .25s ease}
+details[open] .plus{transform:rotate(45deg)}
+.navlinks{display:flex}
+@media (max-width:820px){.navlinks{display:none}.hide-sm{display:none}}
+.navlink{color:#0B4650;text-decoration:none;font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px}
+.navlink:hover{background:#E2EFEF;color:#0B4650}
+.cta-teal{background:#0B4650;color:#FFFFFF;transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.cta-teal:hover{background:#FFC23D;color:#0B4650}
+.chip{font-size:14px;font-weight:600;color:#0B4650;background:#FFFFFF;border:1px solid #E2DED5;padding:7px 14px;border-radius:999px}
+.trust{display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #E8E3D9;border-radius:14px;padding:14px 16px;font-size:15px;color:#3A4A4E}
+.trust strong{color:#0B4650}
+.tick{color:#2A7530;font-weight:800}
+.h2{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(32px,3.8vw,50px);line-height:1.08;letter-spacing:-0.02em}
+.darkcard{background:#0F5560;border:1px solid #1E6470;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.dk-num{margin:0;font-family:ui-monospace,monospace;font-size:13px;color:#FFC23D}
+.dk-h{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;color:#FFFFFF}
+.dk-p{margin:0;font-size:15px;line-height:1.6;color:#D3E6E6}
+a.svc,.svc{text-decoration:none;color:#0B4650;background:#FFFFFF;border:1.5px solid #E8E3D9;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.svc-ic{width:52px;height:52px;border-radius:14px;background:#E2EFEF;display:flex;align-items:center;justify-content:center}
+.svc-tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#157575}
+.svc-h{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:24px;line-height:1.2}
+.ind-h{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;line-height:1.3}
+.svc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px;line-height:1.5;color:#3A4A4E;flex:1}
+.svc-list li{display:flex;gap:10px}
+.svc-list li::before{content:"";flex:0 0 6px;height:6px;margin-top:8px;border-radius:50%;background:#1C8C8C}
+.svc-list.dk{color:#D3E6E6}.svc-list.dk li::before{background:#FFC23D}
+.sec-dk .step{color:#0B4650}
+.sec-dk .step-n{border-color:#0B4650}
+.sec-dk .line-draw{background:#8FD3D0!important}
+.sec-dk .svc:hover{box-shadow:0 18px 40px rgba(0,0,0,.3);border-color:#8FD3D0}
+.svc-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600;font-size:15px;border-top:1px solid #EEEBE4;padding-top:14px;margin-top:4px}
+.th{padding:18px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;text-align:center;border-bottom:1.5px solid #E8E3D9}
+.td-h{padding:16px 20px;text-align:left;font-weight:600;border-bottom:1px solid #EEEBE4}
+.td{padding:16px 20px;text-align:center;color:#3A4A4E;border-bottom:1px solid #EEEBE4}
+.td.us{background:#EAF4F3;color:#0B4650;font-weight:700}
+.step{display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1.5px solid #E8E3D9;border-radius:22px;padding:28px;position:relative}
+.step-n{width:64px;height:64px;border-radius:50%;background:#0B4650;color:#FFFFFF;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-top:-60px;border:6px solid #F7F4EC}
+.step-when{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#157575}
+.step-h{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px}
+.step-p{margin:0;font-size:16px;line-height:1.6;color:#3A4A4E}
+.li-c{display:flex;gap:12px;align-items:flex-start}
+.kpi{background:#F7F4EC;border-radius:14px;padding:14px}
+.kpi-l{margin:0;font-size:13px;color:#3A4A4E}
+.kpi-v{margin:4px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:26px}
+.rrow{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#3A4A4E;padding:10px 0;border-bottom:1px solid #EEEBE4}
+.rrow strong{color:#0B4650;text-align:right}
+.quote{margin:0;background:#F7F4EC;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.q-text{margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:22px;line-height:1.4;color:#0B4650}
+.q-by{display:flex;gap:12px;align-items:center;font-size:14px;color:#3A4A4E}
+.q-by strong{color:#0B4650}
+.q-av{width:44px;height:44px;border-radius:50%;background:#0B4650;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.plan{background:#FFFFFF;border:1.5px solid #E8E3D9;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.plan-h{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px}
+.plan-s{margin:0;font-size:15px;line-height:1.5;color:#3A4A4E}
+.plan-p{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px}
+.plan-p span{font-size:16px;font-weight:500;color:#3A4A4E}
+.plan-btn{margin-top:auto;border:1.5px solid #0B4650;color:#0B4650;text-decoration:none;font-weight:700;min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.faq{border-bottom:1px solid #E8E3D9;padding:22px 0}
+.faq summary{display:flex;justify-content:space-between;gap:16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px}
+.faq .plus{color:#1C8C8C;font-size:26px;line-height:1}
+.faq p{margin:12px 0 0;font-size:16px;line-height:1.6;color:#3A4A4E}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0B4650}
+.in{font:inherit;font-weight:400;font-size:16px;color:#0B4650;background:#F7F4EC;border:1.5px solid #E2DED5;border-radius:12px;min-height:48px;padding:0 14px;box-sizing:border-box;width:100%}
+.in:focus{outline:2px solid #1C8C8C;outline-offset:1px;border-color:#1C8C8C}
+.fcol{display:flex;flex-direction:column;gap:10px}
+.fcol a{color:#D3E6E6;text-decoration:none}
+.fcol a:hover{color:#FFFFFF}
+.fh{margin:0 0 4px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#FFFFFF}
+@media (max-width:820px){.step-n{margin-top:0}}
+.svc:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(11,70,80,.12);border-color:#1C8C8C}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}
+}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" style="background: #F7F4EC; color: #0B4650; font-family: Inter, system-ui, sans-serif; overflow-x: hidden">
+  <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; display: block"></canvas>
+
+  <div style="background: #0B4650; color: #D3E6E6; font-size: 14px; position: relative; z-index: 21">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; flex-wrap: wrap">
+      <span><strong style="color: #FFFFFF">Free local audit:</strong> see how you rank on Google Maps vs. your top 3 competitors.</span>
+      <span class="hide-sm">Mon–Fri · [YOUR US HOURS] ET · <a href="tel:[PHONE]" style="color: #FFFFFF">[PHONE]</a></span>
+    </div>
+  </div>
+
+  <header style="position: sticky; top: 0; z-index: 20; background: rgba(247,244,236,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid #E8E3D9">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px">
+      <a href="#top" style="text-decoration: none; color: #0B4650; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Rivora<span style="color: #1C8C8C">.</span></a>
+      <nav class="navlinks" aria-label="Main" style="gap: 4px; border: 1px solid #E8E3D9; border-radius: 999px; padding: 6px">
+        <a href="#services" class="navlink">Services</a>
+        <a href="#industries" class="navlink">Industries</a>
+        <a href="#how" class="navlink">Process</a>
+        <a href="#results" class="navlink">Results</a>
+        <a href="#pricing" class="navlink">Pricing</a>
+        <a href="#faq" class="navlink">FAQ</a>
+      </nav>
+      <a href="#audit" class="cta cta-teal" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px">Free local audit <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <section id="top" style="padding: 40px 0 64px">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+      <div data-pslot="hero" aria-hidden="true" style="height: 280px"></div>
+      <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #0B4650; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px"><span class="dot-pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #FFC23D; display: inline-block"></span>Digital growth for US local businesses</span>
+      <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(38px, 5.2vw, 68px); line-height: 1.06; letter-spacing: -0.025em; max-width: 1000px">
+        <span class="rv" style="animation-delay: 0.05s">We</span> <span class="rv" style="animation-delay: 0.1s">help</span> <span class="rv" style="animation-delay: 0.15s">local</span> <span class="rv" style="animation-delay: 0.2s">businesses</span> <span class="rv" style="animation-delay: 0.25s">get</span> <span class="rv" style="animation-delay: 0.3s">found,</span> <span class="rv" style="animation-delay: 0.35s">get</span> <span class="rv" style="animation-delay: 0.4s">calls</span> <span class="rv" style="animation-delay: 0.45s">and</span> <span class="rv" style="animation-delay: 0.5s">get</span> <span class="rv" style="animation-delay: 0.55s">booked,</span>
+        <span class="serif" style="display: block; font-size: 1.08em; color: #1C8C8C; letter-spacing: -0.01em"><span class="rv" style="animation-delay: 0.7s">without</span> <span class="rv" style="animation-delay: 0.78s">the</span> <span class="rv" style="animation-delay: 0.86s">agency</span> <span class="rv" style="animation-delay: 0.94s; position: relative">runaround.<svg aria-hidden="true" viewBox="0 0 200 14" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -6px; width: 100%; height: 14px; overflow: visible"><path class="draw" pathLength="1" d="M3 10 C 45 3, 110 2, 197 8" fill="none" stroke="#FFC23D" stroke-width="4" stroke-linecap="round"></path></svg></span></span>
+      </h1>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; border-top: 1px solid #E2DED5; padding-top: 28px">
+        <div style="display: flex; flex-direction: column; gap: 18px; max-width: 600px">
+          <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3A4A4E">Websites, mobile apps, Google Maps, paid ads and social media, all handled by one team. Every month you get one plain-English report showing the calls, bookings and leads we brought in, and what we'll do next.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span class="chip">Web design</span><span class="chip">Mobile apps</span><span class="chip">Local SEO</span><span class="chip">Google &amp; Meta ads</span><span class="chip">Social media</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a href="#audit" class="cta cta-pulse cta-teal" style="text-decoration: none; font-weight: 700; font-size: 16px; padding: 0 26px; min-height: 54px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">Get my free local audit <span aria-hidden="true">→</span></a>
+            <a href="#how" class="ghost" style="border: 1.5px solid #0B4650; color: #0B4650; text-decoration: none; font-weight: 600; font-size: 16px; padding: 0 24px; min-height: 54px; border-radius: 999px; display: inline-flex; align-items: center; box-sizing: border-box">See how it works</a>
+          </div>
+          <p class="serif" style="margin: 0; font-size: 17px; color: #3A4A4E">Free 15-minute call. Month-to-month. You own everything.</p>
+        </div>
+      </div>
+      <ul style="list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+        <li class="trust"><span style="color: #C98A00; letter-spacing: 2px" aria-hidden="true">★★★★★</span><span><strong>[RATING]</strong> from [NUMBER] Google reviews</span></li>
+        <li class="trust"><span class="tick" aria-hidden="true">✓</span><span><strong>No long contracts.</strong> Cancel any month.</span></li>
+        <li class="trust"><span class="tick" aria-hidden="true">✓</span><span><strong>You own it all:</strong> site, ads and data.</span></li>
+        <li class="trust"><span class="tick" aria-hidden="true">✓</span><span><strong>US-hours support</strong> from one contact.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-label="Industries we help" style="border-top: 1px solid #D3E6E6; border-bottom: 1px solid #D3E6E6; padding: 26px 0; overflow: hidden; background: #E2EFEF">
+    <div class="marq" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 30px; color: #0B4650; white-space: nowrap">
+      <span>Plumbers</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>HVAC</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Roofers</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Dentists</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Med spas</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Salons</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Restaurants</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Auto repair</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Landscapers</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span>Law firms</span><span aria-hidden="true" style="color: #1C8C8C">✦</span>
+      <span aria-hidden="true">Plumbers</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">HVAC</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Roofers</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Dentists</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Med spas</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Salons</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Restaurants</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Auto repair</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Landscapers</span><span aria-hidden="true" style="color: #1C8C8C">✦</span><span aria-hidden="true">Law firms</span><span aria-hidden="true" style="color: #1C8C8C">✦</span>
+    </div>
+  </section>
+
+  <section data-dark style="background: #0B4650; color: #FFFFFF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 72px">
+      <div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+        <div class="reveal" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+          <p class="serif" style="margin: 0; font-size: 20px; color: #8FD3D0; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 32px; height: 1.5px; background: #FFC23D; display: inline-block"></span>Sound familiar?</p>
+          <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.02em">You're great at your work. <span class="serif" style="font-weight: 400; color: #D3E6E6">Getting found online shouldn't be your second job.</span></h2>
+          <div style="border-left: 3px solid #FFC23D; padding: 4px 0 4px 22px; min-height: 96px">
+            <sc-for list="{{ pains }}" as="p" hint-placeholder-count="1">
+              <sc-if value="{{ p.active }}" hint-placeholder-val="{{ true }}">
+                <p class="pain-in" style="margin: 0; font-size: 22px; line-height: 1.45; color: #FFFFFF">{{ p.text }}</p>
+              </sc-if>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px">
+            <span style="font-family: ui-monospace, monospace; font-size: 14px; color: #D3E6E6">{{ counter }}</span>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{ pains }}" as="p" hint-placeholder-count="4">
+                <sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ p.pick }}" aria-label="{{ p.label }}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center"><span style="width: 44px; height: 4px; border-radius: 2px; background: #FFC23D; display: block"></span></button></sc-if>
+                <sc-if value="{{ p.off }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ p.pick }}" aria-label="{{ p.label }}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center"><span style="width: 44px; height: 4px; border-radius: 2px; background: #2E6C76; display: block"></span></button></sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div data-pslot="pain" aria-hidden="true" style="flex: 1 1 420px; min-width: 0; height: 400px"></div>
+      </div>
+
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 24px">
+        <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px">What it's quietly costing you</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+          <div class="darkcard"><p class="dk-num">01</p><h4 class="dk-h">Missed "near me" searches</h4><p class="dk-p">If you're not in Google's top 3 map results, most searchers call someone who is.</p></div>
+          <div class="darkcard"><p class="dk-num">02</p><h4 class="dk-h">Visitors who never call</h4><p class="dk-p">A slow site with no clear phone button loses people on their phones within seconds.</p></div>
+          <div class="darkcard"><p class="dk-num">03</p><h4 class="dk-h">Ad money with no tracking</h4><p class="dk-p">Without call tracking, you can't tell which ads bring customers and which just burn budget.</p></div>
+          <div class="darkcard"><p class="dk-num">04</p><h4 class="dk-h">Reviews left unanswered</h4><p class="dk-p">Few recent reviews and no replies make new customers pick the shop down the street.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+          <p class="serif" style="margin: 0; font-size: 20px; color: #157575">What we do</p>
+          <h2 class="h2">Five services. <span class="serif" style="font-weight: 400">One goal:</span> more customers through your door.</h2>
+        </div>
+        <p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: #3A4A4E">Use one service or combine them. Each one is built to bring in calls and bookings, not just traffic.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <div data-dark class="reveal" style="background: #0B4650; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-sizing: border-box">
+          <div data-pslot="services" aria-hidden="true" style="width: 100%; height: 250px; flex: 1"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <span class="pain-in" style="display: inline-flex; align-items: center; gap: 8px; background: #FFC23D; color: #0B4650; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #0B4650"></span>{{ shapeLabel }}</span>
+            <span style="font-family: ui-monospace, monospace; font-size: 13px; color: #D3E6E6">{{ shapeCount }}</span>
+          </div>
+        </div>
+
+        <a href="#audit" class="svc reveal">
+          <span class="svc-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>
+          <span class="svc-tag">Local SEO + Google Maps</span>
+          <span class="svc-h">Show up first when neighbors search.</span>
+          <ul class="svc-list"><li>Google Business Profile setup and weekly posts</li><li>Review requests and reply management</li><li>Service-area pages for every town you cover</li><li>Citations on Yelp, Apple Maps, Bing and more</li></ul>
+          <span class="svc-foot"><span>From [YOUR PRICE]/mo</span><span>Learn more <span class="arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a href="#audit" class="svc reveal">
+          <span class="svc-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18M8 21h8"></path></svg></span>
+          <span class="svc-tag">Website development</span>
+          <span class="svc-h">A website that turns visitors into calls.</span>
+          <ul class="svc-list"><li>Mobile-first design that loads in under 2.5s</li><li>Tap-to-call, quote forms and online booking</li><li>On-page SEO built in from day one</li><li>Hosting, security and updates handled</li></ul>
+          <span class="svc-foot"><span>From [YOUR PRICE]</span><span>Learn more <span class="arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a href="#audit" class="svc reveal">
+          <span class="svc-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.8" fill="#1C8C8C"></circle></svg></span>
+          <span class="svc-tag">PPC · Google &amp; Meta ads</span>
+          <span class="svc-h">Pay for leads, not just clicks.</span>
+          <ul class="svc-list"><li>Google Search, Local Services and Meta ads</li><li>Targeting by ZIP code and service area</li><li>Call tracking on every ad and landing page</li><li>Weekly bid and budget tuning</li></ul>
+          <span class="svc-foot"><span>From [YOUR PRICE]/mo + ad spend</span><span>Learn more <span class="arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a href="#audit" class="svc reveal">
+          <span class="svc-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"></path></svg></span>
+          <span class="svc-tag">Social media marketing</span>
+          <span class="svc-h">Stay top of mind in your town.</span>
+          <ul class="svc-list"><li>Monthly content calendar you approve</li><li>Facebook, Instagram and Google posts</li><li>Before-and-after, team and review spotlights</li><li>Comment and message monitoring</li></ul>
+          <span class="svc-foot"><span>From [YOUR PRICE]/mo</span><span>Learn more <span class="arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a href="#audit" class="svc reveal">
+          <span class="svc-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg></span>
+          <span class="svc-tag">Mobile app development</span>
+          <span class="svc-h">Your own app, in your customers' pockets.</span>
+          <ul class="svc-list"><li>iOS and Android from one codebase</li><li>Bookings, reorders and loyalty rewards</li><li>Push notifications for offers and reminders</li><li>App Store and Google Play launch handled</li></ul>
+          <span class="svc-foot"><span>Quoted per project</span><span>Learn more <span class="arr" aria-hidden="true">→</span></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="why" style="background: #E2EFEF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 44px">
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
+        <p class="serif" style="margin: 0; font-size: 20px; color: #157575">Why owners switch to us</p>
+        <h2 class="h2">Compare your options <span class="serif" style="font-weight: 400">honestly.</span></h2>
+      </div>
+      <div class="reveal" style="overflow-x: auto; background: #FFFFFF; border: 1.5px solid #E8E3D9; border-radius: 22px">
+        <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 16px">
+          <thead>
+            <tr>
+              <th scope="col" class="th" style="text-align: left">What you get</th>
+              <th scope="col" class="th" style="background: #0B4650; color: #FFFFFF">Rivora</th>
+              <th scope="col" class="th">Typical agency</th>
+              <th scope="col" class="th">Doing it yourself</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" class="td-h">Contract</th><td class="td us">Month-to-month</td><td class="td">6–12 month lock-in</td><td class="td">None</td></tr>
+            <tr><th scope="row" class="td-h">Who owns the website and ad accounts</th><td class="td us">You do</td><td class="td">Often the agency</td><td class="td">You do</td></tr>
+            <tr><th scope="row" class="td-h">Web, apps, SEO, ads and social in one place</th><td class="td us">Yes, one team</td><td class="td">Usually split across vendors</td><td class="td">All on you</td></tr>
+            <tr><th scope="row" class="td-h">Calls and leads tracked</th><td class="td us">Every call and form</td><td class="td">Clicks and impressions</td><td class="td">Rarely</td></tr>
+            <tr><th scope="row" class="td-h">Monthly report</th><td class="td us">Plain English, plus a call</td><td class="td">Long PDF of jargon</td><td class="td">None</td></tr>
+            <tr><th scope="row" class="td-h">Your time each month</th><td class="td us">About 30 minutes</td><td class="td">Varies</td><td class="td">10+ hours</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="sec-dk" data-dark style="background: #0B4650; color: #FFFFFF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+        <div class="reveal" style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+          <p class="serif" style="margin: 0; font-size: 20px; color: #8FD3D0">How it works</p>
+          <h2 class="h2">Three steps. <span class="serif" style="font-weight: 400">You run your business,</span> we handle the rest.</h2>
+        </div>
+        <div data-pslot="how" aria-hidden="true" style="flex: 1 1 320px; min-width: 0; height: 210px"></div>
+      </div>
+      <div style="position: relative">
+        <div class="line-draw hide-sm" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 40px; height: 2px; background: #1C8C8C"></div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; position: relative">
+          <li class="reveal step">
+            <span class="step-n">01</span>
+            <span class="step-when">Day 1 · 15 minutes</span>
+            <h3 class="step-h">Free local audit</h3>
+            <p class="step-p">We look at your Google listing, website, reviews and ads, and show you exactly where customers are slipping away.</p>
+            <ul class="svc-list"><li>Map ranking vs. your top 3 competitors</li><li>Website speed and mobile check</li><li>Your 3 quickest wins</li></ul>
+          </li>
+          <li class="reveal step">
+            <span class="step-n">02</span>
+            <span class="step-when">Weeks 1–4</span>
+            <h3 class="step-h">30-day launch plan</h3>
+            <p class="step-p">We fix the basics first, then launch what will bring calls fastest. You approve every step before it goes live.</p>
+            <ul class="svc-list"><li>Profile, site and tracking set up</li><li>Ads or content launched</li><li>A weekly 5-minute update by email</li></ul>
+          </li>
+          <li class="reveal step">
+            <span class="step-n" style="background: #FFC23D; color: #0B4650">03</span>
+            <span class="step-when">Every month</span>
+            <h3 class="step-h">Report, call, improve</h3>
+            <p class="step-p">A plain-English report and a short call: what worked, what didn't, and next month's plan.</p>
+            <ul class="svc-list"><li>Calls, leads and rankings</li><li>Cost per lead for every channel</li><li>Next month's priorities</li></ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #F7F4EC; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+      <div class="reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <p class="serif" style="margin: 0; font-size: 20px; color: #157575">Full transparency</p>
+        <h2 class="h2" style="font-size: clamp(30px, 3.4vw, 44px)">You'll always know exactly what you're paying for.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4A4E">Every client gets a live dashboard and a monthly report. It covers:</p>
+        <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; font-size: 16px">
+          <li class="li-c"><span class="tick" aria-hidden="true">✓</span>Phone calls, with recordings</li>
+          <li class="li-c"><span class="tick" aria-hidden="true">✓</span>Form leads and bookings</li>
+          <li class="li-c"><span class="tick" aria-hidden="true">✓</span>Google Maps ranking by area</li>
+          <li class="li-c"><span class="tick" aria-hidden="true">✓</span>Ad spend and cost per lead</li>
+          <li class="li-c"><span class="tick" aria-hidden="true">✓</span>New reviews and rating</li>
+          <li class="li-c"><span class="tick" aria-hidden="true">✓</span>Work completed this month</li>
+        </ul>
+        <div data-pslot="report" aria-hidden="true" style="height: 190px"></div>
+      </div>
+      <div class="reveal" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 24px 60px rgba(11,70,80,0.12)">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px">Monthly report · [MONTH]</span>
+          <span style="font-size: 13px; font-weight: 600; color: #2A7530; background: #E3F4EA; padding: 6px 12px; border-radius: 999px">Sample</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <div class="kpi"><p class="kpi-l">Phone calls</p><p class="kpi-v">[X]</p></div>
+          <div class="kpi"><p class="kpi-l">Form leads</p><p class="kpi-v">[X]</p></div>
+          <div class="kpi"><p class="kpi-l">Cost per lead</p><p class="kpi-v">$[X]</p></div>
+        </div>
+        <div aria-hidden="true" style="height: 160px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1.5px solid #E8E3D9; padding: 0 4px">
+          <div class="bar" style="flex: 1; height: 28%; background: #D3E6E6; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 36%; background: #D3E6E6; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 33%; background: #D3E6E6; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 48%; background: #A5D6A7; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 57%; background: #A5D6A7; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 70%; background: #43A047; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 84%; background: #43A047; border-radius: 6px 6px 0 0"></div>
+          <div class="bar" style="flex: 1; height: 96%; background: #43A047; border-radius: 6px 6px 0 0"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div class="rrow"><span>Top lead source</span><strong>[Google Maps]</strong></div>
+          <div class="rrow"><span>Average Map Pack position</span><strong>#[X]</strong></div>
+          <div class="rrow"><span>New Google reviews</span><strong>[X]</strong></div>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #3A4A4E">Illustrative layout. Real numbers come from your call tracking, Google Business Profile and ad accounts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="industries" style="background: #E2EFEF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 44px">
+      <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+          <p class="serif" style="margin: 0; font-size: 20px; color: #157575">Who we help</p>
+          <h2 class="h2">Built for businesses <span class="serif" style="font-weight: 400">that serve their neighborhood.</span></h2>
+        </div>
+        <p style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.6; color: #3A4A4E">Every industry wins customers differently. Here's what we focus on for each.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <a href="#audit" class="svc reveal ind"><span class="svc-tag">Home services</span><span class="ind-h">Plumbers, HVAC, roofers, electricians</span><ul class="svc-list"><li>Emergency "near me" searches</li><li>Google Local Services Ads</li><li>Service-area pages for each town</li></ul><span class="svc-foot"><span></span><span>See the plan <span class="arr" aria-hidden="true">→</span></span></span></a>
+        <a href="#audit" class="svc reveal ind"><span class="svc-tag">Restaurants &amp; cafés</span><span class="ind-h">Dine-in, takeout and catering</span><ul class="svc-list"><li>Menus that rank and convert</li><li>Online ordering and reservations</li><li>Instagram and TikTok content</li></ul><span class="svc-foot"><span></span><span>See the plan <span class="arr" aria-hidden="true">→</span></span></span></a>
+        <a href="#audit" class="svc reveal ind"><span class="svc-tag">Salons, spas &amp; med spas</span><span class="ind-h">Hair, nails, aesthetics, wellness</span><ul class="svc-list"><li>Online booking front and center</li><li>Before-and-after social content</li><li>Rebooking reminders through your app</li></ul><span class="svc-foot"><span></span><span>See the plan <span class="arr" aria-hidden="true">→</span></span></span></a>
+        <a href="#audit" class="svc reveal ind"><span class="svc-tag">Dental &amp; medical</span><span class="ind-h">Dentists, chiropractors, clinics</span><ul class="svc-list"><li>New-patient landing pages</li><li>Review generation after visits</li><li>Insurance and service pages for SEO</li></ul><span class="svc-foot"><span></span><span>See the plan <span class="arr" aria-hidden="true">→</span></span></span></a>
+        <a href="#audit" class="svc reveal ind"><span class="svc-tag">Auto &amp; repair shops</span><span class="ind-h">Mechanics, tire shops, detailers</span><ul class="svc-list"><li>"Open now" Maps visibility</li><li>Quote request forms that get used</li><li>Seasonal promos on Google and Meta</li></ul><span class="svc-foot"><span></span><span>See the plan <span class="arr" aria-hidden="true">→</span></span></span></a>
+        <a href="#audit" class="svc reveal ind"><span class="svc-tag">Legal &amp; professional</span><span class="ind-h">Law firms, accountants, real estate</span><ul class="svc-list"><li>Practice-area pages that build trust</li><li>Consultation booking flows</li><li>Search ads on high-intent keywords</li></ul><span class="svc-foot"><span></span><span>See the plan <span class="arr" aria-hidden="true">→</span></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="sec-dk" data-dark style="background: #0B4650; color: #FFFFFF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+        <div class="reveal" style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+          <p class="serif" style="margin: 0; font-size: 20px; color: #8FD3D0">Client results</p>
+          <h2 class="h2">Real businesses. <span class="serif" style="font-weight: 400">Real phones ringing.</span></h2>
+        </div>
+        <div data-pslot="results" aria-hidden="true" style="flex: 1 1 320px; min-width: 0; height: 210px"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <article class="svc reveal" style="cursor: default">
+          <span class="svc-tag" style="color: #3A4A4E">[INDUSTRY] · [CITY, STATE]</span>
+          <p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 52px; color: #2A7530; line-height: 1">+[X]%</p>
+          <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px">more calls from Google Maps</h3>
+          <div class="rrow"><span>The problem</span><strong>[Not in the map top 3]</strong></div>
+          <div class="rrow"><span>What we did</span><strong>[Profile + reviews + pages]</strong></div>
+          <div class="rrow"><span>Time to result</span><strong>[X] months</strong></div>
+        </article>
+        <article class="svc reveal" style="cursor: default">
+          <span class="svc-tag" style="color: #3A4A4E">[INDUSTRY] · [CITY, STATE]</span>
+          <p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 52px; color: #2A7530; line-height: 1">[X]×</p>
+          <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px">more online bookings</h3>
+          <div class="rrow"><span>The problem</span><strong>[Old site, no booking]</strong></div>
+          <div class="rrow"><span>What we did</span><strong>[New site + Meta ads]</strong></div>
+          <div class="rrow"><span>Time to result</span><strong>[X] weeks</strong></div>
+        </article>
+        <article data-dark class="reveal" style="background: #0F5560; border: 1px solid #1E6470; color: #FFFFFF; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8FD3D0">Your business here</span>
+          <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1.2">The next success story could be yours.</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D3E6E6; flex: 1">Book a free audit and see exactly how many customers you're missing every month.</p>
+          <a href="#audit" class="cta" style="align-self: flex-start; background: #FFC23D; color: #0B4650; text-decoration: none; font-weight: 700; font-size: 16px; padding: 0 22px; min-height: 50px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px">Get my free audit <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <figure class="reveal quote"><span aria-hidden="true" style="color: #C98A00; letter-spacing: 2px">★★★★★</span><blockquote class="q-text">"[Real client quote about results, communication or speed.]"</blockquote><figcaption class="q-by"><span class="q-av" aria-hidden="true">[A]</span><span><strong>[Client name]</strong><br>[Business], [City]</span></figcaption></figure>
+        <figure class="reveal quote"><span aria-hidden="true" style="color: #C98A00; letter-spacing: 2px">★★★★★</span><blockquote class="q-text">"[Real client quote about results, communication or speed.]"</blockquote><figcaption class="q-by"><span class="q-av" aria-hidden="true">[B]</span><span><strong>[Client name]</strong><br>[Business], [City]</span></figcaption></figure>
+        <figure class="reveal quote"><span aria-hidden="true" style="color: #C98A00; letter-spacing: 2px">★★★★★</span><blockquote class="q-text">"[Real client quote about results, communication or speed.]"</blockquote><figcaption class="q-by"><span class="q-av" aria-hidden="true">[C]</span><span><strong>[Client name]</strong><br>[Business], [City]</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+        <div class="reveal" style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+          <p class="serif" style="margin: 0; font-size: 20px; color: #157575">Simple packages</p>
+          <h2 class="h2">Clear prices. <span class="serif" style="font-weight: 400">No long contracts.</span></h2>
+        </div>
+        <div data-pslot="pricing" aria-hidden="true" style="flex: 1 1 320px; min-width: 0; height: 210px"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; align-items: stretch">
+        <div class="reveal plan">
+          <h3 class="plan-h">Get Found</h3>
+          <p class="plan-s">For businesses that need to show up on Google Maps.</p>
+          <p class="plan-p">[YOUR PRICE]<span>/mo</span></p>
+          <ul class="svc-list"><li>Google Business Profile management</li><li>Review requests and replies</li><li>Up to [X] service-area pages</li><li>Citation cleanup</li><li>Monthly report and call</li></ul>
+          <a href="#audit" class="ghost plan-btn">Start with an audit</a>
+        </div>
+        <div data-dark class="reveal plan" style="background: #0B4650; color: #FFFFFF; border-color: #0B4650; position: relative">
+          <span style="position: absolute; top: -14px; left: 32px; background: #FFC23D; color: #0B4650; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px">Most popular</span>
+          <h3 class="plan-h">Get Calls</h3>
+          <p class="plan-s" style="color: #D3E6E6">For businesses ready to grow lead flow fast.</p>
+          <p class="plan-p">[YOUR PRICE]<span style="color: #D3E6E6">/mo</span></p>
+          <ul class="svc-list dk"><li>Everything in Get Found</li><li>Website rebuild or refresh</li><li>Google Search or Local Services Ads</li><li>Call tracking and recordings</li><li>Live lead dashboard</li></ul>
+          <a href="#audit" class="cta plan-btn" style="background: #FFC23D; color: #0B4650; border-color: #FFC23D">Start with an audit</a>
+        </div>
+        <div class="reveal plan">
+          <h3 class="plan-h">Grow</h3>
+          <p class="plan-s">For multi-location or fast-growing businesses.</p>
+          <p class="plan-p">[YOUR PRICE]<span>/mo</span></p>
+          <ul class="svc-list"><li>Everything in Get Calls</li><li>Social media management</li><li>Meta (Facebook and Instagram) ads</li><li>Landing pages for every campaign</li><li>Priority support and a quarterly strategy session</li></ul>
+          <a href="#audit" class="ghost plan-btn">Start with an audit</a>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #3A4A4E">Ad spend is paid directly to Google or Meta and is separate from these fees. Setup fee: [YOUR PRICE]. Custom websites and mobile apps are quoted per project.</p>
+    </div>
+  </section>
+
+  <section id="faq" style="background: #E2EFEF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px">
+      <div class="reveal" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+        <p class="serif" style="margin: 0; font-size: 20px; color: #157575">Questions</p>
+        <h2 class="h2" style="font-size: clamp(30px, 3.4vw, 44px)">What's the catch?</h2>
+        <p class="serif" style="margin: 0; font-size: 20px; color: #3A4A4E">There isn't one. Here are honest answers.</p>
+        <div data-pslot="faq" aria-hidden="true" style="height: 220px"></div>
+      </div>
+      <div style="flex: 2 1 520px; display: flex; flex-direction: column">
+        <details class="faq"><summary>Do I have to sign a long contract?<span class="plus" aria-hidden="true">+</span></summary><p>No. Every plan is month-to-month, and you keep your website, accounts and data if you leave.</p></details>
+        <details class="faq"><summary>How fast will I see results?<span class="plus" aria-hidden="true">+</span></summary><p>Ads can bring calls within a few weeks. Google Maps and SEO build over a few months. We tell you what to expect in your audit, before you pay anything.</p></details>
+        <details class="faq"><summary>How much should I spend on ads?<span class="plus" aria-hidden="true">+</span></summary><p>It depends on your area and industry. We suggest a starting budget in your audit and only raise it once the cost per lead makes sense.</p></details>
+        <details class="faq"><summary>I already have a website. Do I need a new one?<span class="plus" aria-hidden="true">+</span></summary><p>Not always. If yours is fast and gets calls, we'll improve it. If it's slowing you down, we'll show you why before suggesting a rebuild.</p></details>
+        <details class="faq"><summary>Do you build mobile apps for small businesses?<span class="plus" aria-hidden="true">+</span></summary><p>Yes, when an app makes sense: bookings, reorders, loyalty or memberships. If a website would do the job better, we'll tell you.</p></details>
+        <details class="faq"><summary>Who will I talk to?<span class="plus" aria-hidden="true">+</span></summary><p>One dedicated contact who knows your business, reachable during US business hours by phone, email or text.</p></details>
+        <details class="faq"><summary>Where is your team based?<span class="plus" aria-hidden="true">+</span></summary><p>We're a remote team that works with US businesses, with set hours that overlap your workday. [EDIT TO MATCH YOUR HOURS]</p></details>
+        <details class="faq"><summary>What do you need from me?<span class="plus" aria-hidden="true">+</span></summary><p>About an hour to get started (logins, photos, your services), then roughly 30 minutes a month for the report call.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit" data-dark style="background: #0B4650; color: #FFFFFF; padding: 120px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div data-pslot="cta" aria-hidden="true" style="width: 100%; height: 220px"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+        <div class="reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+          <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.025em">Find out where you're <span class="serif" style="font-weight: 400; color: #8FD3D0">losing customers.</span></h2>
+          <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D3E6E6">A free 15-minute audit of your Google listing, website and ads. No pitch if it's not a fit.</p>
+          <h3 style="margin: 8px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px">In your free audit you'll get:</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: #E2EFEF">
+            <li class="li-c"><span aria-hidden="true" style="color: #7ED98A; font-weight: 800">✓</span>Your Google Maps rank vs. your top 3 competitors</li>
+            <li class="li-c"><span aria-hidden="true" style="color: #7ED98A; font-weight: 800">✓</span>A speed and mobile check of your website</li>
+            <li class="li-c"><span aria-hidden="true" style="color: #7ED98A; font-weight: 800">✓</span>A review of your ads and tracking, if you run any</li>
+            <li class="li-c"><span aria-hidden="true" style="color: #7ED98A; font-weight: 800">✓</span>3 fixes you can make this week, even if you never hire us</li>
+          </ul>
+        </div>
+        <form class="reveal" aria-label="Request a free local audit" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #0B4650; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 80px rgba(0,0,0,0.35)">
+          <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px">Book my free audit</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+            <label class="fl">Your name<input class="in" type="text" name="name" autocomplete="name"></label>
+            <label class="fl">Business name<input class="in" type="text" name="business" autocomplete="organization"></label>
+            <label class="fl">Website (if you have one)<input class="in" type="url" name="website" placeholder="https://"></label>
+            <label class="fl">Phone<input class="in" type="tel" name="phone" autocomplete="tel"></label>
+          </div>
+          <label class="fl">What do you need most?
+            <select class="in" name="need">
+              <option>More calls from Google Maps</option>
+              <option>A new website</option>
+              <option>Google or Meta ads</option>
+              <option>Social media</option>
+              <option>A mobile app</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <button type="button" class="cta cta-pulse" style="border: 0; cursor: pointer; background: #FFC23D; color: #0B4650; font-weight: 700; font-size: 17px; min-height: 56px; border-radius: 999px; font-family: inherit">Book my free audit →</button>
+          <p style="margin: 0; font-size: 14px; color: #3A4A4E; text-align: center">We reply within 1 business day. No spam, ever.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer data-dark style="background: #06333B; color: #D3E6E6; padding: 72px 0 40px">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; font-size: 15px">
+        <div style="display: flex; flex-direction: column; gap: 12px; grid-column: span 2; min-width: 0">
+          <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; color: #FFFFFF">Rivora<span style="color: #FFC23D">.</span></span>
+          <span style="line-height: 1.6; max-width: 340px">Websites, mobile apps, local SEO, ads and social media for US local businesses. One team, one report, no lock-in.</span>
+          <a href="#audit" class="cta" style="align-self: flex-start; margin-top: 8px; background: #FFC23D; color: #0B4650; text-decoration: none; font-weight: 700; padding: 0 20px; min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center">Free local audit →</a>
+        </div>
+        <nav aria-label="Services" class="fcol"><h4 class="fh">Services</h4><a href="#services">Website development</a><a href="#services">Mobile apps</a><a href="#services">Local SEO</a><a href="#services">Google &amp; Meta ads</a><a href="#services">Social media</a></nav>
+        <nav aria-label="Industries" class="fcol"><h4 class="fh">Industries</h4><a href="#industries">Home services</a><a href="#industries">Restaurants</a><a href="#industries">Salons &amp; spas</a><a href="#industries">Dental &amp; medical</a><a href="#industries">Auto shops</a></nav>
+        <div class="fcol"><h4 class="fh">Contact</h4><a href="tel:[PHONE]">[PHONE]</a><a href="mailto:[EMAIL]">[EMAIL]</a><span>Mon–Fri · [YOUR US HOURS] ET</span><span>Serving clients across the US</span></div>
+      </div>
+      <div style="border-top: 1px solid #1E6470; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #9DBCBD">
+        <span>© 2026 Rivora. All rights reserved.</span>
+        <span style="display: flex; gap: 20px"><a href="#top" style="color: #9DBCBD">Privacy policy</a><a href="#top" style="color: #9DBCBD">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, counts: [0, 0, 0, 0], shapeIdx: 0 };
+    this.cleanups = [];
+    this.shapeLabels = ['Local SEO + Google Maps', 'Website development', 'PPC ads', 'Social media', 'Mobile apps'];
+    this.pains = [
+      'You paid an agency last year and still don’t know what you got.',
+      'Customers search “near me” and find your competitors first.',
+      'You post on Facebook, but the phone isn’t ringing.',
+      'Your website looks fine, but it doesn’t turn visitors into calls.'
+    ];
+    this.statDefs = [
+      { to: 15, suffix: ' min', label: 'Free local audit call' },
+      { to: 30, suffix: ' days', label: 'From audit to launch' },
+      { to: 5, suffix: '', label: 'Services, one team' },
+      { to: 100, suffix: '%', label: 'Your accounts, owned by you' }
+    ];
+    this.setCanvas = (el) => { this.canvas = el; };
+    this.setRoot = (el) => { this.rootEl = el; };
+    this.setStats = (el) => { this.statsEl = el; };
+  }
+
+  componentDidMount() {
+    this.painTimer = setInterval(() => {
+      this.setState({ idx: (this.state.idx + 1) % this.pains.length });
+    }, 3200);
+    this.startScene();
+    this.watchStats();
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.painTimer);
+    cancelAnimationFrame(this.countRaf);
+    this.cleanups.forEach((fn) => fn());
+    if (this.io) this.io.disconnect();
+  }
+
+  watchStats() {
+    const run = () => {
+      if (this.counted) return;
+      this.counted = true;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / 1600);
+        const e = 1 - Math.pow(1 - t, 3);
+        this.setState({ counts: this.statDefs.map((s) => Math.round(s.to * e)) });
+        if (t < 1) this.countRaf = requestAnimationFrame(tick);
+      };
+      this.countRaf = requestAnimationFrame(tick);
+    };
+    if (this.statsEl && 'IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) run();
+      }, { threshold: 0.3 });
+      this.io.observe(this.statsEl);
+    } else {
+      run();
+    }
+  }
+
+  textSrc(word) {
+    return (g, W, H) => {
+      const fs = Math.min(H * 0.95, W / (Math.max(word.length, 1.6) * 0.58));
+      g.font = '800 ' + fs + 'px "Plus Jakarta Sans", sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(word, W / 2, H / 2 + fs * 0.03);
+    };
+  }
+
+  shapeSrcs() {
+    const geo = (W, H) => ({ cx: W / 2, cy: H / 2, r: Math.min(W, H) * 0.4 });
+    const circle = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+    const rr = (g, x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); };
+    const cut = (g, fn) => { g.globalCompositeOperation = 'destination-out'; fn(); g.globalCompositeOperation = 'source-over'; };
+    const pin = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const R = r * 0.62, py = cy - r * 0.3;
+      circle(g, cx, py, R);
+      g.beginPath(); g.moveTo(cx - R * 0.88, py + R * 0.45); g.lineTo(cx + R * 0.88, py + R * 0.45); g.lineTo(cx, cy + r * 0.95); g.closePath(); g.fill();
+      cut(g, () => circle(g, cx, py, R * 0.42));
+    };
+    const monitor = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const w = r * 2.3, h = r * 1.45, x = cx - w / 2, y = cy - r * 0.95;
+      rr(g, x, y, w, h, r * 0.1);
+      cut(g, () => rr(g, x + r * 0.12, y + r * 0.12, w - r * 0.24, h - r * 0.24, r * 0.04));
+      rr(g, x + r * 0.32, y + r * 0.34, w * 0.5, r * 0.14, r * 0.05);
+      rr(g, x + r * 0.32, y + r * 0.6, w * 0.34, r * 0.1, r * 0.04);
+      rr(g, x + r * 0.32, y + r * 0.86, r * 0.5, r * 0.2, r * 0.08);
+      rr(g, cx - r * 0.12, y + h, r * 0.24, r * 0.3, 0);
+      rr(g, cx - r * 0.5, y + h + r * 0.3, r, r * 0.12, r * 0.06);
+    };
+    const target = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      circle(g, cx, cy, r);
+      cut(g, () => circle(g, cx, cy, r * 0.76));
+      circle(g, cx, cy, r * 0.52);
+      cut(g, () => circle(g, cx, cy, r * 0.3));
+      circle(g, cx, cy, r * 0.13);
+    };
+    const chat = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const w = r * 2.2, h = r * 1.45, x = cx - w / 2, y = cy - r * 0.9;
+      rr(g, x, y, w, h, r * 0.32);
+      g.beginPath(); g.moveTo(x + w * 0.22, y + h - 2); g.lineTo(x + w * 0.14, y + h + r * 0.45); g.lineTo(x + w * 0.46, y + h - 2); g.closePath(); g.fill();
+      cut(g, () => { circle(g, cx - r * 0.55, y + h / 2, r * 0.15); circle(g, cx, y + h / 2, r * 0.15); circle(g, cx + r * 0.55, y + h / 2, r * 0.15); });
+    };
+    const phone = (g, W, H) => {
+      const { cx, cy, r } = geo(W, H);
+      const w = r * 1.2, h = r * 2.15, x = cx - w / 2, y = cy - h / 2;
+      rr(g, x, y, w, h, r * 0.2);
+      cut(g, () => rr(g, x + r * 0.1, y + r * 0.24, w - r * 0.2, h - r * 0.48, r * 0.06));
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) rr(g, x + r * 0.24 + i * r * 0.42, y + r * 0.42 + j * r * 0.42, r * 0.3, r * 0.3, r * 0.08);
+    };
+    const stars = (g, W, H) => {
+      const r = Math.min(H * 0.32, W / 12);
+      const gap = r * 2.3, x0 = W / 2 - gap * 2, cy = H / 2;
+      for (let k = 0; k < 5; k++) {
+        const cx = x0 + gap * k;
+        g.beginPath();
+        for (let q = 0; q < 10; q++) {
+          const a = -Math.PI / 2 + q * Math.PI / 5, rad = q % 2 ? r * 0.45 : r;
+          const px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+          if (q) g.lineTo(px, py); else g.moveTo(px, py);
+        }
+        g.closePath(); g.fill();
+      }
+    };
+    const chart = (g, W, H) => {
+      const base = H * 0.9, bw = Math.min(W / 9, H * 0.22), gap = bw * 0.55;
+      const total = bw * 6 + gap * 5, x0 = W / 2 - total / 2;
+      const hs = [0.22, 0.34, 0.3, 0.5, 0.66, 0.84];
+      hs.forEach((t, k) => { const h = H * 0.78 * t; rr(g, x0 + k * (bw + gap), base - h, bw, h, bw * 0.18); });
+      rr(g, x0 - bw * 0.3, base + 2, total + bw * 0.6, Math.max(3, H * 0.025), 2);
+    };
+    return { pin, monitor, target, chat, phone, stars, chart };
+  }
+
+  startScene() {
+    const c = this.canvas, root = this.rootEl;
+    if (!c || !root || !c.getContext) return;
+    const ctx = c.getContext('2d');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = (w) => this.textSrc(w);
+    const S = this.shapeSrcs();
+    const cfg = {
+      hero: { sources: ['found.', 'calls.', 'booked.'].map(T), interval: 3600 },
+      pain: { sources: [T('$?'), S.pin, S.chat, S.monitor], sync: true },
+      services: { sources: [S.pin, S.monitor, S.target, S.chat, S.phone], interval: 3000, onMorph: (i) => this.setState({ shapeIdx: i }) },
+      how: { sources: [T('1 · 2 · 3'), T('easy.')], interval: 3600 },
+      report: { sources: [S.chart, T('100%')], interval: 3800 },
+      results: { sources: [S.stars, T('results.')], interval: 3800 },
+      pricing: { sources: [T('$'), T('fair.')], interval: 3800 },
+      faq: { sources: [T('?'), T('honest.')], interval: 3800 },
+      cta: { sources: ['your turn.', 'let’s grow.'].map(T), interval: 3800 }
+    };
+    Object.keys(cfg).forEach((k) => { const o = cfg[k]; o.wi = 0; o.last = 0; o.morph = -1e9; o.lastSi = -1; });
+
+    // light-background palette, dark-background palette: [main, sea, gold]
+    const PAL = [
+      [[11, 70, 80], [28, 140, 140], [224, 160, 20]],
+      [[247, 244, 236], [143, 211, 208], [255, 194, 61]]
+    ];
+    const ALPHA = [1, 0.5];
+    const MAXN = 7000;
+
+    const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    const sample = (src, w, h) => {
+      const o = document.createElement('canvas');
+      o.width = w; o.height = h;
+      const g = o.getContext('2d');
+      g.fillStyle = '#000';
+      src(g, w, h);
+      const d = g.getImageData(0, 0, w, h).data;
+      const step = Math.max(2, Math.round(Math.sqrt(w * h) / 220));
+      const pts = [];
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          if (d[(y * w + x) * 4 + 3] > 128) pts.push([x + (Math.random() - 0.5) * step, y + (Math.random() - 0.5) * step]);
+        }
+      }
+      shuffle(pts);
+      if (pts.length > MAXN) pts.length = MAXN;
+      return pts.length ? pts : [[w / 2, h / 2]];
+    };
+
+    let slots = [], darkEls = [], cache = {}, parts = [], vw = 0, vh = 0, raf = 0, dominant = null;
+    const mouse = { x: -9999, y: -9999 };
+
+    const prep = () => {
+      vw = window.innerWidth; vh = window.innerHeight;
+      const dpr = vh > 1400 ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      darkEls = Array.prototype.slice.call(root.querySelectorAll('[data-dark]'));
+      slots = [];
+      Array.prototype.forEach.call(root.querySelectorAll('[data-pslot]'), (el) => {
+        const id = el.getAttribute('data-pslot'), k = cfg[id];
+        const w = Math.round(el.clientWidth), h = Math.round(el.clientHeight);
+        if (!k || !w || !h) return;
+        const cur = cache[id];
+        if (!cur || cur.w !== w || cur.h !== h) cache[id] = { w, h, pts: k.sources.map((s) => sample(s, w, h)) };
+        slots.push({ id, el, k });
+      });
+      while (parts.length < MAXN) {
+        const r = Math.random();
+        parts.push({
+          x: Math.random() * vw, y: Math.random() * vh, px: 0, py: 0, vx: 0, vy: 0,
+          tone: r < 0.7 ? 0 : r < 0.92 ? 1 : 2, al: Math.random() < 0.5 ? 0 : 1,
+          seed: Math.random() * 6.283, gx: gauss(), gy: gauss()
+        });
+      }
+      parts.forEach((p) => { p.px = p.x; p.py = p.y; });
+    };
+
+    const targetsFor = (slot, r, time, isDom) => {
+      const k = slot.k, cc = cache[slot.id];
+      let si;
+      if (k.sync) {
+        si = this.state.idx % k.sources.length;
+      } else {
+        if (isDom && !reduce && time - k.last > k.interval) {
+          k.wi = (k.wi + 1) % k.sources.length; k.last = time;
+          if (k.onMorph) k.onMorph(k.wi);
+        }
+        si = k.wi;
+      }
+      if (si !== k.lastSi) { if (k.lastSi !== -1) k.morph = time; k.lastSi = si; }
+      const m = Math.min(1, Math.max(0, (time - k.morph) / 1100));
+      const flow = m < 1 ? Math.sin(Math.PI * m) : 0;
+      return { pts: cc.pts[si], ox: r.left, oy: r.top, flow, size: Math.min(cc.w, cc.h) };
+    };
+
+    const buckets = [];
+    for (let b = 0; b < 12; b++) buckets.push([]);
+
+    const frame = (time) => {
+      raf = requestAnimationFrame(frame);
+      if (!slots.length) return;
+      const rects = slots.map((s) => s.el.getBoundingClientRect());
+      const darks = [];
+      for (const el of darkEls) { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) darks.push(r); }
+      const f = vh * 0.5;
+      const cs = rects.map((r) => (r.top + r.bottom) / 2);
+      const last = slots.length - 1;
+      let ia = 0, ib = 0, s = 0;
+      if (f >= cs[last]) { ia = ib = last; }
+      else if (f > cs[0]) {
+        for (let i = 0; i < last; i++) {
+          if (cs[i] <= f && f <= cs[i + 1]) {
+            ia = i; ib = i + 1;
+            const t = (f - cs[i]) / Math.max(1, cs[i + 1] - cs[i]);
+            const u = Math.min(1, Math.max(0, (t - 0.22) / 0.56));
+            s = u * u * (3 - 2 * u);
+            break;
+          }
+        }
+      }
+      const domIdx = s < 0.5 ? ia : ib;
+      if (dominant !== domIdx) { slots[domIdx].k.last = time; dominant = domIdx; }
+      const A = targetsFor(slots[ia], rects[ia], time, domIdx === ia);
+      const B = ib === ia ? A : targetsFor(slots[ib], rects[ib], time, domIdx === ib);
+      const travel = Math.sin(Math.PI * s);
+      const morphAmp = (A.flow * (1 - s) + B.flow * s) * 0.45;
+      const amp = reduce ? 0 : Math.max(travel, morphAmp);
+      const lenA = A.pts.length, lenB = B.pts.length;
+      const R = 90, R2 = R * R;
+      for (const bk of buckets) bk.length = 0;
+
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        const a = A.pts[i % lenA], b = B.pts[i % lenB];
+        let tx = (A.ox + a[0]) * (1 - s) + (B.ox + b[0]) * s;
+        let ty = (A.oy + a[1]) * (1 - s) + (B.oy + b[1]) * s;
+        if (amp > 0.002) {
+          tx += (Math.sin(ty * 0.006 + time * 0.0009 + p.seed) * 170 + p.gx * 70) * amp;
+          ty += (Math.cos(tx * 0.005 + time * 0.0007 + p.seed) * 120 + p.gy * 60) * amp;
+        }
+        p.px = p.x; p.py = p.y;
+        if (reduce) { p.x = tx; p.y = ty; }
+        else {
+          p.vx += (tx - p.x) * 0.07;
+          p.vy += (ty - p.y) * 0.07;
+          const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < R2 && d2 > 0.01) { const dd = Math.sqrt(d2), fo = (1 - dd / R) * 6; p.vx += (dx / dd) * fo; p.vy += (dy / dd) * fo; }
+          p.vx *= 0.76; p.vy *= 0.76;
+          p.x += p.vx + Math.sin(time * 0.0021 + p.seed) * 0.22;
+          p.y += p.vy + Math.cos(time * 0.0017 + p.seed) * 0.22;
+        }
+        if (p.x < -40 || p.y < -40 || p.x > vw + 40 || p.y > vh + 40) continue;
+        let dark = 0;
+        for (let q = 0; q < darks.length; q++) {
+          const r = darks[q];
+          if (p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom) { dark = 1; break; }
+        }
+        let x0 = p.px, y0 = p.py;
+        const sx = p.x - x0, sy = p.y - y0, sl = sx * sx + sy * sy;
+        if (sl > 1600) { const k = 40 / Math.sqrt(sl); x0 = p.x - sx * k; y0 = p.y - sy * k; }
+        const bk = buckets[dark * 6 + p.tone * 2 + p.al];
+        bk.push(x0, y0, p.x + 0.01, p.y);
+      }
+
+      ctx.clearRect(0, 0, vw, vh);
+      ctx.lineWidth = 1.6;
+      for (let b = 0; b < 12; b++) {
+        const seg = buckets[b];
+        if (!seg.length) continue;
+        const dark = (b / 6) | 0, tone = ((b % 6) / 2) | 0, al = b % 2;
+        const cc = PAL[dark][tone];
+        ctx.strokeStyle = 'rgba(' + cc[0] + ',' + cc[1] + ',' + cc[2] + ',' + ALPHA[al] + ')';
+        ctx.beginPath();
+        for (let j = 0; j < seg.length; j += 4) { ctx.moveTo(seg[j], seg[j + 1]); ctx.lineTo(seg[j + 2], seg[j + 3]); }
+        ctx.stroke();
+      }
+    };
+
+    const onMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
+    let rt;
+    const onResize = () => { clearTimeout(rt); rt = setTimeout(prep, 150); };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+    window.addEventListener('resize', onResize);
+    let ro = null;
+    if ('ResizeObserver' in window) { ro = new ResizeObserver(onResize); ro.observe(root); }
+
+    const go = () => { prep(); raf = requestAnimationFrame(frame); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+
+    this.cleanups.push(() => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('resize', onResize);
+      if (ro) ro.disconnect();
+    });
+  }
+
+  renderVals() {
+    const idx = this.state.idx;
+    return {
+      setCanvas: this.setCanvas,
+      setRoot: this.setRoot,
+      setStats: this.setStats,
+      shapeLabel: this.shapeLabels[this.state.shapeIdx],
+      shapeCount: '0' + (this.state.shapeIdx + 1) + ' / 05',
+      counter: '0' + (idx + 1) + ' / 0' + this.pains.length,
+      pains: this.pains.map((text, i) => ({
+        text,
+        active: i === idx,
+        on: i <= idx,
+        off: i > idx,
+        label: 'Show point ' + (i + 1),
+        pick: () => this.setState({ idx: i })
+      })),
+      stats: this.statDefs.map((s, i) => ({ value: String(this.state.counts[i]), suffix: s.suffix, label: s.label }))
+    };
+  }
+}
+</script>
+</body>
+</html>
