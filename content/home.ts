@@ -22,6 +22,9 @@ export const announcement = {
   text: "see how you rank on Google Maps vs. your top 3 competitors.",
 };
 
+/** A hero trust badge: "rating" shows stars, "check" shows a tick. */
+export type TrustItem = { kind: "rating" | "check"; strong: string; text: string };
+
 export const hero = {
   badge: "Digital growth for US local businesses",
   headline: "We help local businesses get found, get calls and get booked,",
@@ -37,7 +40,7 @@ export const hero = {
     { kind: "check", strong: "No long contracts.", text: "Cancel any month." },
     { kind: "check", strong: "You own it all:", text: "site, ads and data." },
     { kind: "check", strong: "US-hours support", text: "from one contact." },
-  ] satisfies { kind: "rating" | "check"; strong: string; text: string }[],
+  ] as TrustItem[],
 };
 
 export const industriesMarquee = [
@@ -315,41 +318,121 @@ export const industries = {
   href: string;
 };
 
+export type PortfolioItem = {
+  title: string;
+  /** Short label above the title, e.g. the platform. */
+  tag: string;
+  /** True only for work done for a paying client (shown as "Client project"). */
+  client?: boolean;
+  text: string;
+  stack: string[];
+  /** Screenshot in /public. */
+  image: string;
+  imageAlt: string;
+  /** Live site, when there is one. */
+  href?: string;
+};
+
+export type Review = {
+  project: string;
+  date: string;
+  rating: number;
+  /** The client's written review, word for word. Leave out when they only left a rating. */
+  quote?: string;
+  /** Shown when there's no written review. */
+  summary?: string;
+  author?: string;
+};
+
+/**
+ * Real work and reviews, taken from the Upwork profile (Dec 2026).
+ * Update the numbers here when the profile changes.
+ */
 export const results = {
   intro: { eyebrow: "Client results", title: "Real businesses.", titleAccent: "Real phones ringing." },
-  cases: [
+  upwork: {
+    profileUrl: "https://www.upwork.com/freelancers/~013c40061828ffba29",
+    linkLabel: "See my Upwork profile",
+    stats: [
+      { value: "100%", label: "Job Success on Upwork" },
+      { value: "4.5/5", label: "Average client rating (4 reviews)" },
+      { value: "7", label: "Upwork jobs completed" },
+      { value: "93", label: "Hours billed on Upwork" },
+    ],
+  },
+  work: [
     {
-      meta: "[INDUSTRY] · [CITY, STATE]",
-      metric: "+[X]%",
-      outcome: "more calls from Google Maps",
-      rows: [
-        { label: "The problem", value: "[Not in the map top 3]" },
-        { label: "What we did", value: "[Profile + reviews + pages]" },
-        { label: "Time to result", value: "[X] months" },
-      ],
+      title: "Hicksville Barbershop",
+      tag: "WordPress website",
+      client: true,
+      text: "Turned the client's PSD design into a responsive WordPress site, built component by component, so it looks right on every phone and screen.",
+      stack: ["WordPress", "Elementor", "Responsive design"],
+      image: "/portfolio/hicksville-barbershop.webp",
+      imageAlt: "Hicksville Barbershop website showing the services price list",
+      href: "https://hicksvillebarbershop.com/",
     },
     {
-      meta: "[INDUSTRY] · [CITY, STATE]",
-      metric: "[X]×",
-      outcome: "more online bookings",
-      rows: [
-        { label: "The problem", value: "[Old site, no booking]" },
-        { label: "What we did", value: "[New site + Meta ads]" },
-        { label: "Time to result", value: "[X] weeks" },
-      ],
+      title: "Varona Fashion",
+      tag: "Shopify store",
+      text: "A fast-loading, SEO-friendly Shopify store for a fashion brand, with women's and men's collections.",
+      stack: ["Shopify", "Speed optimisation", "SEO"],
+      image: "/portfolio/shopify-fashion-store.webp",
+      imageAlt: "Varona Fashion Shopify store home page",
     },
-  ],
+    {
+      title: "Aurelia",
+      tag: "Headless e-commerce",
+      text: "A fine-jewelry store with categories, collections, product pages and editorial content, built on Next.js with a headless CMS.",
+      stack: ["Next.js", "Headless CMS", "Tailwind CSS"],
+      image: "/portfolio/headless-jewelry-store.webp",
+      imageAlt: "Aurelia jewelry store showing the shop by category section",
+      href: "https://gregarious-hummingbird-42cc17.netlify.app/",
+    },
+    {
+      title: "Petal & Verse",
+      tag: "Headless e-commerce",
+      text: "A flower shop with product listings, collections and editorial content, managed in Sanity CMS.",
+      stack: ["React", "Sanity CMS", "E-commerce"],
+      image: "/portfolio/headless-flower-store.webp",
+      imageAlt: "Petal & Verse flower shop home page",
+      href: "https://luminous-kleicha-949da0.netlify.app/",
+    },
+  ] satisfies PortfolioItem[],
   promo: {
     eyebrow: "Your business here",
     title: "The next success story could be yours.",
     text: "Book a free audit and see exactly how many customers you're missing every month.",
     cta: { label: "Get my free audit", href: "#audit" },
   },
-  testimonials: [
-    { quote: "[Real client quote about results, communication or speed.]", initials: "[A]", name: "[Client name]", business: "[Business], [City]" },
-    { quote: "[Real client quote about results, communication or speed.]", initials: "[B]", name: "[Client name]", business: "[Business], [City]" },
-    { quote: "[Real client quote about results, communication or speed.]", initials: "[C]", name: "[Client name]", business: "[Business], [City]" },
-  ],
+  reviewsTitle: "What clients said on Upwork",
+  reviews: [
+    {
+      project: "WordPress posting assistance",
+      date: "Jan 2021",
+      rating: 5,
+      quote:
+        "It has been a pleasure working with Muhammad Rafiq. His work has been of the highest quality and he always delivered on time. He has kept his commitments and showed great work ethics and courtesy. I strongly recommend him for IT related and other Upwork projects",
+      author: "Shahid A.",
+    },
+    {
+      project: "Web page",
+      date: "May 2025",
+      rating: 5,
+      summary: "Built a minimal holding page for the client's website.",
+    },
+    {
+      project: "Website",
+      date: "Dec 2024",
+      rating: 4.4,
+      summary: "Designed and built a website for the client's business.",
+    },
+    {
+      project: "Instagram influencer research",
+      date: "Feb 2019",
+      rating: 5,
+      quote: "Thank you",
+    },
+  ] satisfies Review[],
 };
 
 export type Plan = {
